@@ -118,7 +118,6 @@ services:
       - MAIL_SMTPADDR=${MAIL_SMTPADDR:-127.0.0.1}
       - MAIL_PORT=${MAIL_PORT:-25}
       - MAIL_FROM=${MAIL_FROM:-root@daloradius.example.com}
-      - MAIL_AUTH=${MAIL_AUTH:-}
       # LDAP URI and allowed groups are JSON arrays; do not split on commas.
       - DALORADIUS_OPERATOR_AUTH_LOCAL_ENABLED=${DALORADIUS_OPERATOR_AUTH_LOCAL_ENABLED:-true}
       - DALORADIUS_OPERATOR_AUTH_LDAP_ENABLED=${DALORADIUS_OPERATOR_AUTH_LDAP_ENABLED:-false}

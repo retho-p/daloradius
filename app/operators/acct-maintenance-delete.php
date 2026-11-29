@@ -39,7 +39,7 @@
     
     
     require_once __DIR__ . '/library/accounting_advanced_pdo.php';
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     $username = $startdate = $enddate = '';
     $mindate = $maxdate = '';
     $valid_usernames = array();

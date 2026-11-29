@@ -26,7 +26,7 @@
     $operator = $_SESSION['operator_user'];
     include('library/check_operator_perm.php');
     require_once __DIR__ . '/library/operator_reports_pdo.php';
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     try {
         dalo_accounting_validate_request($_GET);
         foreach (array('batch_name','radiusReply') as $key) {
@@ -37,7 +37,7 @@
     }
     if (isset($_REQUEST['page']) && !is_string($_REQUEST['page'])) { $_REQUEST['page'] = '1'; }
 
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery']);
+    unset($_SESSION['reportExport']);
     
     include_once("lang/main.php");
     include("../common/includes/validation.php");
@@ -128,7 +128,6 @@
 
     if ($batch_id > 0) {
 
-        $_SESSION['reportParams']['batch_id'] = $batch_id;
         $_SESSION['reportType'] = "reportsBatchActiveUsers";
         $_SESSION['reportExport'] = array(
             'source' => 'rep-batch-details',
@@ -472,7 +471,7 @@
     // TotalUsers override, even when the user-filtered table is empty.
     $validEmptyBatch = !empty($summaryRows) && ($failureMsg ?? '') === 'No active users in this batch';
     if (!$validEmptyBatch && (isset($failureMsg) || empty($numrows))) {
-        unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+        unset($_SESSION['reportExport'], $_SESSION['reportType']);
     }
     unset($reportPDO, $reportRows);
     print_footer_and_html_epilogue();

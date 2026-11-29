@@ -26,7 +26,7 @@
     $operator = $_SESSION['operator_user'];
     include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LIBRARY'], 'check_operator_perm.php' ]);
     require_once __DIR__ . '/library/operator_reports_pdo.php';
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     try {
         dalo_accounting_validate_request($_GET);
         foreach (array('batch_name','radiusReply') as $key) {
@@ -38,7 +38,7 @@
     if (isset($_REQUEST['page']) && !is_string($_REQUEST['page'])) { $_REQUEST['page'] = '1'; }
 
     // Clear any export state from a previous page before processing this page.
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery']);
+    unset($_SESSION['reportExport']);
 
     include_once implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_LANG'], 'main.php' ]);
     include implode(DIRECTORY_SEPARATOR, [ $configValues['COMMON_INCLUDES'], 'validation.php' ]);
@@ -389,7 +389,7 @@
 
     include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_INCLUDE_CONFIG'], 'logging.php' ]);
     if (isset($failureMsg) || empty($numrows)) {
-        unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+        unset($_SESSION['reportExport'], $_SESSION['reportType']);
     }
     unset($reportPDO, $reportRows);
     print_footer_and_html_epilogue();

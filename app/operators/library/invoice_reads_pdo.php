@@ -40,7 +40,7 @@ function dalo_invoice_read_failure(Throwable $error) {
     global $failureMsg, $logAction;
     $failureMsg = 'Unable to read invoice data';
     $logAction .= 'Invoice read failed [' . get_class($error) . '] on page: ';
-    unset($_SESSION['reportExport'], $_SESSION['reportQuery'], $_SESSION['reportTable']);
+    unset($_SESSION['reportExport']);
 }
 
 function dalo_invoice_read_inputs($get, $fields) {

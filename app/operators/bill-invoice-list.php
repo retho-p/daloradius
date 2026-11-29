@@ -29,7 +29,7 @@
     include_once("lang/main.php");
     include("../common/includes/layout.php");
 
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery']);
+    unset($_SESSION['reportExport']);
     // init logging variables
     $log = "visited page: ";
     $logQuery = "performed query on page: ";

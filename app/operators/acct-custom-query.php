@@ -37,7 +37,7 @@
     $logDebugSQL = "";
 
     require_once __DIR__ . '/library/accounting_advanced_pdo.php';
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     $accountingPDO = null;
     try {
         dalo_accounting_validate_request($_GET);

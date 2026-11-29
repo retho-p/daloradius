@@ -30,7 +30,7 @@
     include implode(DIRECTORY_SEPARATOR, [ $configValues['COMMON_INCLUDES'], 'validation.php' ]);
     include implode(DIRECTORY_SEPARATOR, [ $configValues['COMMON_INCLUDES'], 'layout.php' ]);
     require_once __DIR__ . '/library/accounting_pages_pdo.php';
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     try {
         dalo_accounting_validate_request($_GET);
     } catch (Throwable $exception) {
@@ -98,14 +98,13 @@
     include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_INCLUDE_MANAGEMENT'], 'pages_common.php' ]);
 
 
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery']);
+    unset($_SESSION['reportExport']);
     $_SESSION['reportType'] = "accountingGeneric";
     $_SESSION['reportExport'] = array(
         'source' => 'acct-ipaddress',
         'type' => 'accountingGeneric',
         'filters' => array('ipaddress' => $ipaddress),
     );
-    unset($_SESSION['reportTable'], $_SESSION['reportQuery']);
 
     $accountingPDO = null;
     $accountingRows = array();
@@ -297,7 +296,7 @@
         include implode(DIRECTORY_SEPARATOR, [ $configValues['OPERATORS_INCLUDE_MANAGEMENT'], 'actionMessages.php' ]);
     }
     if (empty($numrows) || isset($failureMsg)) {
-        unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+        unset($_SESSION['reportExport'], $_SESSION['reportType']);
     }
     unset($accountingRows, $accountingPDO);
     print_footer_and_html_epilogue();

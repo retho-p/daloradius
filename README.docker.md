@@ -49,7 +49,6 @@ FREERADIUS_SQL_TLS=disabled
 MAIL_SMTPADDR=127.0.0.1
 MAIL_PORT=25
 MAIL_FROM=root@daloradius.example.com
-MAIL_AUTH=
 ```
 
 Validate the Compose file and environment:

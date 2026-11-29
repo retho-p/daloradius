@@ -115,7 +115,7 @@ function dalo_accounting_rows(PDO $pdo, $sql, $bindings, $source, $orderBy, $ord
 
 function dalo_accounting_failure(Throwable $exception) {
     global $failureMsg;
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     $failureMsg = 'Unable to read accounting records';
     error_log('Accounting read failed (' . get_class($exception) . ')');
 }

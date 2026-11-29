@@ -27,7 +27,7 @@
     include('library/check_operator_perm.php');
     include_once('../common/includes/config_read.php');
 
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery']);
+    unset($_SESSION['reportExport']);
 
     include_once("lang/main.php");
     include_once("../common/includes/validation.php");

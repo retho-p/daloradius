@@ -32,7 +32,7 @@
     include("../common/includes/layout.php");
 
     require_once __DIR__ . '/library/accounting_advanced_pdo.php';
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+    unset($_SESSION['reportExport'], $_SESSION['reportType']);
     try {
         dalo_accounting_validate_request($_GET);
         if (isset($_GET['planname'])) { dalo_accounting_scalar($_GET, 'planname'); }
@@ -111,7 +111,7 @@
     include_once('include/management/pages_common.php');
 
 	
-    unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery']);
+    unset($_SESSION['reportExport']);
     $_SESSION['reportType'] = "reportsPlansUsage";
     $_SESSION['reportExport'] = array(
         'source' => 'acct-plans-usage',
@@ -123,7 +123,6 @@
             'enddate' => $enddate,
         ),
     );
-    unset($_SESSION['reportTable'], $_SESSION['reportQuery']);
 
     $partial_query_params = array();
     foreach (array('username'=>$username,'planname'=>$planname,'startdate'=>$startdate,'enddate'=>$enddate) as $key=>$value) {
@@ -265,7 +264,7 @@
                      ? "window.onload = function() { setupAccordion() };" : "";
     
     if (empty($numrows) || isset($failureMsg)) {
-        unset($_SESSION['reportExport'], $_SESSION['reportTable'], $_SESSION['reportQuery'], $_SESSION['reportType']);
+        unset($_SESSION['reportExport'], $_SESSION['reportType']);
     }
     unset($accountingPDO, $accountingRows);
     print_footer_and_html_epilogue($inline_extra_js);

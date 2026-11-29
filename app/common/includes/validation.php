@@ -201,17 +201,8 @@ $valid_attributeTypes = array_merge($datalist_attributeTypes, array(
 
 $valid_db_engines = array(
                             "mysql" => "MySQL",
-                            "pgsql" => "PostgreSQL",
-                            "odbc" => "ODBC",
-                            "mssql" => "MsSQL",
                             "mysqli" => "MySQLi",
-                            "msql" => "MsQL",
-                            "sybase" => "Sybase",
-                            "sqlite" => "Sqlite",
-                            "oci8" => "Oci8",
-                            "ibase" => "ibase",
-                            "fbsql" => "fbsql",
-                            "informix" => "informix"
+                            "pgsql" => "PostgreSQL",
                          );
 
 // values taken from an instance of freeradius 3.0.21

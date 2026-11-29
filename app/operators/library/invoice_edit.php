@@ -11,7 +11,7 @@ function dalo_replace_invoice_items(PDO $pdo, $config, $invoiceId, $changes, $it
         throw new RuntimeException('Could not start invoice edit transaction');
     }
     try {
-        // Recheck the invoice on the write connection; PEAR's earlier display
+        // Recheck and lock the invoice on the write connection; the earlier display
         // lookup cannot prevent concurrent deletion or bind this transaction.
         $check = $pdo->prepare("SELECT id FROM $invoiceTable WHERE id = :id FOR UPDATE");
         $check->execute(array(':id' => $invoiceId));
