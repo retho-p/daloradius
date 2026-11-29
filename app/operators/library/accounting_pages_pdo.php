@@ -6,7 +6,6 @@ if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/accounting_pages_pdo.php') !== 
 }
 require_once dirname(__DIR__, 2) . '/common/includes/pdo_connection.php';
 require_once __DIR__ . '/report_export.php';
-require_once __DIR__ . '/report_export_accounting.php';
 
 function dalo_accounting_scalar($input, $key, $default = '') {
     $value = $input[$key] ?? $default;

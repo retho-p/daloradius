@@ -1,1897 +1,844 @@
 <?php
-/*
- *********************************************************************************************************
- * daloRADIUS - RADIUS Web Platform
- * Copyright (C) 2007 - Liran Tal <liran@lirantal.com> All Rights Reserved.
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
- *********************************************************************************************************
- *
- * Description:    German language file
- *
- * Authors:        Liran Tal <liran@lirantal.com>
- *                 Filippo Lauria <filippo.lauria@iit.cnr.it>
- *                 Mike
- *
- *********************************************************************************************************
- */
-
-// prevent this file to be directly accessed
-if (strpos($_SERVER['PHP_SELF'], '/lang/de.php') !== false) {
-    header("Location: ../index.php");
-    exit;
-}
-
-$l['all']['daloRADIUS'] = sprintf("daloRADIUS %s", $configValues['DALORADIUS_VERSION']);
-$l['all']['daloRADIUSVersion'] = sprintf("version %s ", $configValues['DALORADIUS_VERSION']);
-$l['all']['copyright1'] = 'RADIUS Management, Reporting, Accounting and Billing by <a target="_blank" href="https://github.com/lirantal/daloradius">Liran Tal</a>';
-$l['all']['copyright2'] = 'daloRADIUS - Copyright &copy; 2007-' . date('Y') . <<<EOF
- <span class="d-inline-block" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-content="Follow @filippolauria on GitHub">
-  <a target="_blank" href="https://github.com/filippolauria">Filippo Lauria</a>
-</span>  and <a target="_blank" href="https://github.com/lirantal/daloradius">Liran Tal</a>.
-EOF;
-
-$l['all']['ID'] = "ID";
-$l['all']['PoolName'] = "Pool-Name";
-$l['all']['CalledStationId'] = "CalledStationId";
-$l['all']['CallingStationID'] = "CallingStationID";
-$l['all']['ExpiryTime'] = "Ablaufzeit";
-$l['all']['PoolKey'] = "Pool-Key";
-
-/********************************************************************************/
-/* Vendor Attributes related translation                                        */
-/********************************************************************************/
-$l['all']['Dictionary'] = "Wörterbuch";
-$l['all']['VendorID'] = "Hersteller-ID";
-$l['all']['VendorName'] = "Hersteller-Name";
-$l['all']['VendorAttribute'] = "Hersteller-Attribut";
-$l['all']['RecommendedOP'] = "Empfohlener Operator";
-$l['all']['RecommendedTable'] = "Empfohlene Tabelle";
-$l['all']['RecommendedTooltip'] = "Empfohlener Tooltip";
-$l['all']['RecommendedHelper'] = "Empfohlene Hilfsfunktion";
-/********************************************************************************/
-
-$l['all']['CSVData'] = "CSV-formatierte Daten";
-
-$l['all']['CPU'] = "CPU";
-
-/* radius related text */
-$l['all']['RADIUSDictionaryPath'] = "RADIUS Wörterbuch-Pfad";
-
-
-$l['all']['DashboardSecretKey'] = "Dashboard Secret-Key";
-$l['all']['DashboardDebug'] = "Debug";
-$l['all']['DashboardDelaySoft'] = "Zeit in Minuten ein 'weiches' Verzögerungslimit in Betracht zu ziehen";
-$l['all']['DashboardDelayHard'] = "Zeit in Minuten ein 'hartes' Verzögerungslimit in Betracht zu ziehen";
-
-
-
-$l['all']['SendWelcomeNotification'] = "Sende Willkommens-Benachrichtigung";
-$l['all']['SMTPServerAddress'] = "SMTP Server-Adresse";
-$l['all']['SMTPServerPort'] = "SMTP Server-Port";
-$l['all']['SMTPServerFromEmail'] = "Absender Email-Adresse (from)";
-
-$l['all']['customAttributes'] = "Benutzerdefinierte Attribute";
-
-$l['all']['UserType'] = "Benutzertyp";
-
-$l['all']['BatchName'] = "Batch-Name";
-$l['all']['BatchStatus'] = "Batch-Status";
-
-$l['all']['Users'] = "Benutzer";
-
-$l['all']['Compare'] = "Vergleiche";
-$l['all']['Never'] = "Nie";
-
-
-$l['all']['Section'] = "Abschnitt";
-$l['all']['Item'] = "Artikel";
-
-$l['all']['Megabytes'] = "Megabytes";
-$l['all']['Gigabytes'] = "Gigabytes";
-
-$l['all']['Daily'] = "Täglich";
-$l['all']['Weekly'] = "Wöchentlich";
-$l['all']['Monthly'] = "Monatlich";
-$l['all']['Yearly'] = "Jährlich";
-
-$l['all']['Month'] = "Monat";
-
-$l['all']['RemoveRadacctRecords'] = "Accounting-Datensätze löschen";
-
-$l['all']['CleanupSessions'] = "Bereinige Sessions älter als";
-$l['all']['DeleteSessions'] = "Lösche Sessions älter als";
-
-$l['all']['StartingDate'] = "Startdatum";
-$l['all']['EndingDate'] = "Enddatum";
-
-$l['all']['Realm'] = "Realm";
-$l['all']['RealmName'] = "Realm-Name";
-$l['all']['RealmSecret'] = "Realm-Secret";
-$l['all']['AuthHost'] = "Auth-Host";
-$l['all']['AcctHost'] = "Acct-Host";
-$l['all']['Ldflag'] = "ldflag";
-$l['all']['Nostrip'] = "nostrip";
-$l['all']['Notrealm'] = "notrealm";
-$l['all']['Hints'] = "Hinweise";
-
-$l['all']['Proxy'] = "Proxy";
-$l['all']['ProxyName'] = "Proxy-Name";
-$l['all']['ProxySecret'] = "Proxy-Secret";
-$l['all']['DeadTime'] = "Dead-Time";
-$l['all']['RetryDelay'] = "Retry-Delay";
-$l['all']['RetryCount'] = "Retry-Count";
-$l['all']['DefaultFallback'] = "Default-Fallback";
-
-
-$l['all']['Firmware'] = "Firmware";
-$l['all']['NASMAC'] = "NAS-MAC";
-
-$l['all']['WanIface'] = "WAN-Interface";
-$l['all']['WanMAC'] = "WAN-MAC";
-$l['all']['WanIP'] = "WAN-IP";
-$l['all']['WanGateway'] = "WAN-Gateway";
-
-$l['all']['LanIface'] = "LAN-Interface";
-$l['all']['LanMAC'] = "LAN-MAC";
-$l['all']['LanIP'] = "LAN-IP";
-
-$l['all']['WifiIface'] = "WLAN-Interface";
-$l['all']['WifiMAC'] = "WLAN-MAC";
-$l['all']['WifiIP'] = "WLAN-IP";
-
-$l['all']['WifiSSID'] = "WLAN-SSID";
-$l['all']['WifiKey'] = "WLAN-Key";
-$l['all']['WifiChannel'] = "WLAN-Kanal";
-
-$l['all']['CheckinTime'] = "Zuletzt eingeloggt";
-
-$l['all']['FramedIPAddress'] = "Framed-IP-Address";
-$l['all']['SimultaneousUse'] = "Simultaneous-Use";
-$l['all']['HgID'] = "HG ID";
-$l['all']['Hg'] = "HG ";
-$l['all']['HgIPHost'] = "HG IP/Host";
-$l['all']['HgGroupName'] = "HG GroupName";
-$l['all']['HgPortId'] = "HG Port-ID";
-$l['all']['NasID'] = "NAS-ID";
-$l['all']['Nas'] = "NAS ";
-$l['all']['NasIPHost'] = "NAS-IP/Host";
-$l['all']['NasShortname'] = "NAS-Kurzname";
-$l['all']['NasType'] = "NAS-Type";
-$l['all']['NasPorts'] = "NAS-Ports";
-$l['all']['NasSecret'] = "NAS-Secret";
-$l['all']['NasVirtualServer'] = "NAS Virtual-Server";
-$l['all']['NasCommunity'] = "NAS-Community";
-$l['all']['NasDescription'] = "NAS-Beschreibung";
-$l['all']['PacketType'] = "Packet-Type";
-$l['all']['HotSpot'] = "Hotspot";
-$l['all']['HotSpots'] = "Hotspots";
-$l['all']['HotSpotName'] = "Hotspot-Name";
-$l['all']['Name'] = "Name";
-$l['all']['Username'] = "Benutzername";
-$l['all']['Password'] = "Passwort";
-$l['all']['PasswordType'] = "Passworttyp";
-$l['all']['IPAddress'] = "IP-Adresse";
-$l['all']['Profile'] = "Profil";
-$l['all']['Group'] = "Gruppe";
-$l['all']['Groupname'] = "Gruppenname";
-$l['all']['ProfilePriority'] = "Profil-Priorität";
-$l['all']['GroupPriority'] = "Gruppen-Priorität";
-$l['all']['CurrentGroupname'] = "Aktueller Gruppenname";
-$l['all']['NewGroupname'] = "Neuer Gruppenname";
-$l['all']['Priority'] = "Priorität";
-$l['all']['Attribute'] = "Attribut";
-$l['all']['Operator'] = "Operator";
-$l['all']['Value'] = "Wert";
-$l['all']['NewValue'] = "Neuer Wert";
-$l['all']['MaxTimeExpiration'] = "Maximalzeit / Ablaufzeit";
-$l['all']['UsedTime'] = "Verwendete Zeit";
-$l['all']['Status'] = "Status";
-$l['all']['Usage'] = "Nutzung";
-$l['all']['StartTime'] = "Startzeit";
-$l['all']['StopTime'] = "Stoppzeit";
-$l['all']['TotalTime'] = "Gesamtzeit";
-$l['all']['TotalTraffic'] = "Gesamt-Traffic";
-$l['all']['Bytes'] = "Bytes";
-$l['all']['Upload'] = "Upload";
-$l['all']['Download'] = "Download";
-$l['all']['Rollback'] = "Rollback";
-$l['all']['Termination'] = "Beendigung";
-$l['all']['NASIPAddress'] = "NAS IP-Adresse";
-$l['all']['NASShortName'] = "NAS Kurzname";
-$l['all']['Action'] = "Aktion";
-$l['all']['UniqueUsers'] = "Einzelne Nutzer";
-$l['all']['TotalHits'] = "Gesamtanzahl der Anfragen";
-$l['all']['AverageTime'] = "Durchschnittliche Zeit";
-$l['all']['Records'] = "Datensätze";
-$l['all']['Summary'] = "Zusammenfassung";
-$l['all']['Statistics'] = "Statistiken";
-$l['all']['Credit'] = "Guthaben";
-$l['all']['Used'] = "Verbraucht";
-$l['all']['LeftTime'] = "Verbleibende Zeit";
-$l['all']['LeftPercent'] = "Verbleibende Zeit (%)";
-$l['all']['TotalSessions'] = "Gesamte Sessions";
-$l['all']['LastLoginTime'] = "Letzter Login";
-$l['all']['TotalSessionTime'] = "Gesamt-Sessiondauer";
-$l['all']['RateName'] = "Tarifsatz-Name";
-$l['all']['RateType'] = "Tarifsatz-Art";
-$l['all']['RateCost'] = "Tarifsatz-Kosten";
-$l['all']['Billed'] = "Abrechnungsrelevant";
-$l['all']['TotalUsers'] = "Gesamtbenutzer";
-$l['all']['ActiveUsers'] = "Aktive Benutzer";
-$l['all']['TotalBilled'] = "Gesamt abgerechnet";
-$l['all']['TotalPayed'] = "Gesamt bezahlt";
-$l['all']['Balance'] = "Kontostand";
-$l['all']['CardBank'] = "Kartenbank";
-$l['all']['Type'] = "Typ";
-$l['all']['MACAddress'] = "MAC-Adresse";
-$l['all']['Geocode'] = "Geocode";
-$l['all']['PINCode'] = "PIN-Code";
-$l['all']['CreationDate'] = "Erstellungsdatum";
-$l['all']['CreationBy'] = "Erstellt von";
-$l['all']['UpdateDate'] = "Änderungsdatum";
-$l['all']['UpdateBy'] = "Geändert von";
-
-$l['all']['Discount'] = "Rabatt";
-$l['all']['BillAmount'] = "Abrechnungsbetrag";
-$l['all']['BillAction'] = "Abrechnungsaktion";
-$l['all']['BillPerformer'] = "Abrechnender";
-$l['all']['BillReason'] = "Abrechnungsgrund";
-$l['all']['Lead'] = "Lead";
-$l['all']['Coupon'] = "Gutschein";
-$l['all']['OrderTaker'] = "Auftragnehmer";
-$l['all']['BillStatus'] = "Rechnungsstatus";
-$l['all']['LastBill'] = "Letzte Rechnung";
-$l['all']['NextBill'] = "Nächste Rechnung";
-$l['all']['BillDue'] = "Fälligkeit der Rechnung";
-$l['all']['NextInvoiceDue'] = "Nächste Rechnungsfälligkeit";
-$l['all']['PostalInvoice'] = "Postrechnung";
-$l['all']['FaxInvoice'] = "Faxrechnung";
-$l['all']['EmailInvoice'] = "E-Mail-Rechnung";
-
-$l['all']['ClientName'] = "Kundenname";
-$l['all']['Date'] = "Datum";
-
-$l['all']['edit'] = "Bearbeiten";
-$l['all']['del'] = "Löschen";
-$l['all']['groupslist'] = "Gruppenliste";
-$l['all']['TestUser'] = "Benutzer testen";
-$l['all']['Accounting'] = "Accounting";
-$l['all']['RADIUSReply'] = "RADIUS-Reply";
-
-$l['all']['Disconnect'] = "Trennen";
-
-$l['all']['Debug'] = "Debug";
-$l['all']['Timeout'] = "Timeout";
-$l['all']['Retries'] = "Wiederholungsversuche";
-$l['all']['Count'] = "Anzahl";
-$l['all']['Requests'] = "Anfragen";
-
-$l['all']['DatabaseHostname'] = "Datenbank-Hostname";
-$l['all']['DatabasePort'] = "Datenbank-Port";
-$l['all']['DatabaseUser'] = "Datenbank-Benutzer";
-$l['all']['DatabasePass'] = "Datenbank-Passwort";
-$l['all']['DatabaseName'] = "Datenbank-Name";
-
-$l['all']['PrimaryLanguage'] = "Primäre Sprache";
-
-$l['all']['PagesLogging'] = "Seitenaufrufe loggen";
-$l['all']['QueriesLogging'] = "Abfragen loggen (z. B. Berichte, Diagramme, etc.)";
-$l['all']['ActionsLogging'] = "Aktionen loggen (z. B. Formularübermittlungen)";
-$l['all']['FilenameLogging'] = "Log-Datei (absoluter Pfad)";
-$l['all']['LoggingDebugOnPages'] = "Debug-Informationen loggen (auf Seiten)";
-$l['all']['LoggingDebugInfo'] = "Debug-Informationen loggen";
-
-$l['all']['PasswordHidden'] = "Passwörter verstecken (es werden Asterisks angezeigt)";
-$l['all']['TablesListing'] = "Zeilen/Datensätze pro Tabellenübersichtsseite";
-$l['all']['TablesListingNum'] = "Nummerierung der Tabellenübersicht aktivieren";
-$l['all']['AjaxAutoComplete'] = "Ajax-Autovervollständigung aktivieren";
-
-$l['all']['RadiusServer'] = "Radius-Server";
-$l['all']['RadiusPort'] = "Radius-Port";
-
-$l['all']['UsernamePrefix'] = "Benutzernamen-Präfix";
-
-$l['all']['batchName'] = "Batch-Id/Name";
-$l['all']['batchDescription'] = "Batch-Beschreibung";
-
-$l['all']['NumberInstances'] = "Anzahl zu erstellender Instanzen";
-$l['all']['UsernameLength'] = "Länge des Benutzernamens";
-$l['all']['PasswordLength'] = "Länge des Passworts";
-
-$l['all']['Expiration'] = "Expiration";
-$l['all']['MaxAllSession'] = "Max-All-Session";
-$l['all']['SessionTimeout'] = "Session Timeout";
-$l['all']['IdleTimeout'] = "Idle Timeout";
-
-$l['all']['DBEngine'] = "Datenbank-Engine";
-$l['all']['radcheck'] = "radcheck";
-$l['all']['radreply'] = "radreply";
-$l['all']['radgroupcheck'] = "radgroupcheck";
-$l['all']['radgroupreply'] = "radgroupreply";
-$l['all']['usergroup'] = "usergroup";
-$l['all']['radacct'] = "radacct";
-$l['all']['operators'] = "operators";
-$l['all']['operators_acl'] = "operators_acl";
-$l['all']['operators_acl_files'] = "operators_acl_files";
-$l['all']['billingrates'] = "billing rates";
-$l['all']['hotspots'] = "hotspots";
-$l['all']['node'] = "node";
-$l['all']['nas'] = "nas";
-$l['all']['hunt'] = "radhuntgroup";
-$l['all']['radpostauth'] = "radpostauth";
-$l['all']['radippool'] = "radippool";
-$l['all']['userinfo'] = "userinfo";
-$l['all']['dictionary'] = "dictionary";
-$l['all']['realms'] = "realms";
-$l['all']['proxys'] = "proxys";
-$l['all']['billingpaypal'] = "billing paypal";
-$l['all']['billingmerchant'] = "billing merchant";
-$l['all']['billingplans'] = "billing plans";
-$l['all']['billinghistory'] = "billing history";
-$l['all']['billinginfo'] = "billing user info";
-
-
-$l['all']['CreateIncrementingUsers'] = "Benutzer mit fortlaufender Nummerierung erstellen";
-$l['all']['CreateRandomUsers'] = "Zufällige Benutzer erstellen";
-$l['all']['StartingIndex'] = "Startindex";
-$l['all']['EndingIndex'] = "Endindex";
-$l['all']['RandomChars'] = "Erlaubte Zufallszeichen";
-$l['all']['Memfree'] = "Freier Speicher";
-$l['all']['Uptime'] = "Betriebszeit";
-$l['all']['BandwidthUp'] = "Upstream-Bandbreite";
-$l['all']['BandwidthDown'] = "Downstream-Bandbreite";
-
-$l['all']['BatchCost'] = "Batch-Gebühr";
-
-$l['all']['PaymentStatus'] = "Zahlungsstatus";
-$l['all']['FirstName'] = "Vorname";
-$l['all']['LastName'] = "Nachname";
-$l['all']['VendorType'] = "Zahlungsanbieter";
-$l['all']['PayerStatus'] = "Zahlerstatus";
-$l['all']['PaymentAddressStatus'] = "Zahlungsadressen-Status";
-$l['all']['PayerEmail'] = "Zahler-E-Mail";
-$l['all']['TxnId'] = "Transaktions-ID";
-$l['all']['PlanActive'] = "Tarif aktiv";
-$l['all']['PlanTimeType'] = "Tarif-Zeittyp";
-$l['all']['PlanTimeBank'] = "Tarif-Zeitguthaben";
-$l['all']['PlanTimeRefillCost'] = "Tarif-Nachfüllkosten (Zeit)";
-$l['all']['PlanTrafficRefillCost'] = "Tarif-Nachfüllkosten (Traffic)";
-$l['all']['PlanBandwidthUp'] = "Tarif-Upstream-Bandbreite";
-$l['all']['PlanBandwidthDown'] = "Tarif-Downstream-Bandbreite";
-$l['all']['PlanTrafficTotal'] = "Tarif-Datentraffic";
-$l['all']['PlanTrafficDown'] = "Tarif-Downstream-Traffic";
-$l['all']['PlanTrafficUp'] = "Tarif-Upstream-Traffic";
-$l['all']['PlanRecurring'] = "Wiederkehrender Tarif";
-$l['all']['PlanRecurringPeriod'] = "Tarif-Abrechnungsintervall";
-$l['all']['planRecurringBillingSchedule'] = "Tarif-Abrechnungsplan (wiederkehrend)";
-$l['all']['PlanCost'] = "Tarifkosten";
-$l['all']['PlanSetupCost'] = "Tarif-Einrichtungskosten";
-$l['all']['PlanTax'] = "Tarif-Steuer";
-$l['all']['PlanCurrency'] = "Tarif-Währung";
-$l['all']['PlanGroup'] = "Tarifprofil (Gruppe)";
-$l['all']['PlanType'] = "Tarifart";
-$l['all']['PlanName'] = "Tarifname";
-$l['all']['PlanId'] = "Tarif-ID";
-
-$l['all']['UserId'] = "Benutzer-ID";
-
-$l['all']['Invoice'] = "Rechnung";
-$l['all']['InvoiceID'] = "Rechnungs-ID";
-$l['all']['InvoiceItems'] = "Rechnungsposten";
-$l['all']['InvoiceStatus'] = "Rechnungsstatus";
-
-$l['all']['InvoiceType'] = "Rechnungstyp";
-$l['all']['Amount'] = "Betrag";
-$l['all']['Total'] = "Gesamtbetrag";
-$l['all']['TotalInvoices'] = "Gesamtrechnungen";
-
-$l['all']['PayTypeName'] = "Name der Zahlungsart";
-$l['all']['PayTypeNotes'] = "Beschreibung der Zahlungsart";
-$l['all']['payment_type'] = "Zahlungsarten";
-$l['all']['payments'] = "Zahlungen";
-$l['all']['PaymentId'] = "Zahlungs-ID";
-$l['all']['PaymentInvoiceID'] = "Rechnungs-ID";
-$l['all']['PaymentAmount'] = "Zahlungsbetrag";
-$l['all']['PaymentDate'] = "Zahlungsdatum";
-$l['all']['PaymentType'] = "Zahlungsart";
-$l['all']['PaymentNotes'] = "Zahlungshinweise";
-
-
-$l['all']['Quantity'] = "Menge";
-$l['all']['ReceiverEmail'] = "Empfänger E-Mail";
-$l['all']['Business'] = "Unternehmen";
-$l['all']['Tax'] = "Steuer";
-$l['all']['Cost'] = "Kosten";
-$l['all']['TotalCost'] = "Gesamtkosten";
-$l['all']['TransactionFee'] = "Transaktionsgebühr";
-$l['all']['PaymentCurrency'] = "Zahlungswährung";
-$l['all']['AddressRecipient'] = "Adressat";
-$l['all']['Street'] = "Straße";
-$l['all']['Country'] = "Land";
-$l['all']['CountryCode'] = "Ländercode";
-$l['all']['City'] = "Stadt";
-$l['all']['State'] = "Bundesland";
-$l['all']['Zip'] = "Postleitzahl";
-
-$l['all']['BusinessName'] = "Firmenname";
-$l['all']['BusinessPhone'] = "Geschäfts-Telefonnummer";
-$l['all']['BusinessAddress'] = "Geschäftsadresse";
-$l['all']['BusinessWebsite'] = "Firmenwebseite";
-$l['all']['BusinessEmail'] = "Geschäfts-E-Mail";
-$l['all']['BusinessContactPerson'] = "Ansprechpartner";
-$l['all']['DBPasswordEncryption'] = "Datenbank-Passwortverschlüsselungstyp";
-
-$l['all']['Calling Station ID'] = "Calling Station ID";
-$l['all']['Framed IP Address'] = "Framed IP Address";
-
-/* **********************************************************************************
- * Tooltips
- * Helper information such as tooltip text for mouseover events and popup tooltips
- ************************************************************************************/
-
-$l['Tooltip']['batchNameTooltip'] = "Geben Sie einen Bezeichnernamen für diese Batch-Erstellung an";
-$l['Tooltip']['batchDescriptionTooltip'] = "Geben Sie eine allgemeine Beschreibung für diese Batch-Erstellung an";
-
-$l['Tooltip']['hotspotTooltip'] = "Wählen Sie den Hotspot aus, mit dem diese Batch-Instanz verknüpft werden soll";
-
-$l['Tooltip']['startingIndexTooltip'] = "Geben Sie den Startindex an, ab dem die Benutzer erstellt werden sollen";
-$l['Tooltip']['planTooltip'] = "Wählen Sie einen Tarif aus, der dem Benutzer zugewiesen werden soll";
-
-$l['Tooltip']['InvoiceEdit'] = "Rechnung bearbeiten";
-$l['Tooltip']['invoiceTypeTooltip'] = "";
-$l['Tooltip']['invoiceStatusTooltip'] = "";
-$l['Tooltip']['invoiceID'] = "Geben Sie die Rechnungs-ID ein";
-$l['Tooltip']['user_idTooltip'] = "Benutzer-ID";
-
-$l['Tooltip']['amountTooltip'] = "";
-$l['Tooltip']['taxTooltip'] = "";
-
-$l['Tooltip']['PayTypeName'] = "Geben Sie den Namen der Zahlungsart ein";
-$l['Tooltip']['EditPayType'] = "Zahlungsart bearbeiten";
-$l['Tooltip']['RemovePayType'] = "Zahlungsart entfernen";
-$l['Tooltip']['paymentTypeTooltip'] = "Der benutzerfreundliche Name der Zahlungsart, <br/>um den Zweck der Zahlung zu beschreiben";
-$l['Tooltip']['paymentTypeNotesTooltip'] = "Die Beschreibung der Zahlungsart, <br/>um die Funktionsweise zu erläutern";
-$l['Tooltip']['EditPayment'] = "Zahlung bearbeiten";
-$l['Tooltip']['PaymentId'] = "Die Zahlungs-ID";
-$l['Tooltip']['RemovePayment'] = "Zahlung entfernen";
-$l['Tooltip']['paymentInvoiceTooltip'] = "Die mit dieser Zahlung verknüpfte Rechnung";
-
-
-
-$l['Tooltip']['Username'] = "Geben Sie den Benutzernamen ein";
-$l['Tooltip']['BatchName'] = "Geben Sie den Batch-Namen ein";
-$l['Tooltip']['UsernameWildcard'] = "Hinweis: Ein Platzhalter (Wildcard) wird automatisch an die eingegebene Zeichenfolge angehängt.";
-$l['Tooltip']['HotspotName'] = "Geben Sie den Hotspot-Namen ein";
-$l['Tooltip']['NasName'] = "Geben Sie den NAS-Namen ein";
-$l['Tooltip']['GroupName'] = "Geben Sie den Gruppennamen ein";
-$l['Tooltip']['AttributeName'] = "Geben Sie den Name des Attributs ein";
-$l['Tooltip']['VendorName'] = "Wählen Sie den Hersteller-Namen aus";
-$l['Tooltip']['PoolName'] = "Geben Sie den Pool-Namen ein";
-$l['Tooltip']['IPAddress'] = "Geben Sie die IP-Adresse ein";
-$l['Tooltip']['Filter'] = "Geben Sie eine alphanumerische Zeichenkette ein oder lassen Sie das Feld leer, um alle anzuzeigen";
-$l['Tooltip']['Date'] = "Wählen Sie ein Datum aus";
-$l['Tooltip']['RateName'] = "Geben Sie den Tarifsatz-Namen ein";
-$l['Tooltip']['OperatorName'] = "Geben Sie den Operatornamen ein";
-$l['Tooltip']['BillingPlanName'] = "Geben Sie den Abrechnungstarifnamen ein";
-$l['Tooltip']['PlanName'] = "Geben Sie den Tarifnamen ein";
-
-$l['Tooltip']['EditRate'] = "Tarifsatz bearbeiten";
-$l['Tooltip']['RemoveRate'] = "Tarifsatz entfernen";
-
-$l['Tooltip']['rateNameTooltip'] = "Der benutzerfreundliche Name des Tarifsatzes, <br/>um den Zweck des Tarifs zu beschreiben";
-$l['Tooltip']['rateTypeTooltip'] = "Der Tarifsatz-Typ, um die Funktionsweise <br/>des Tarifs zu beschreiben";
-$l['Tooltip']['rateCostTooltip'] = "Die Kosten des Tarifsatzes";
-
-$l['Tooltip']['planNameTooltip'] = "Der Name des Tarifs. Dies ist ein benutzerfreundlicher Name, <br/>der die Eigenschaften des Tarifs beschreibt";
-$l['Tooltip']['planIdTooltip'] = "";
-$l['Tooltip']['planTimeTypeTooltip'] = "";
-$l['Tooltip']['planTimeBankTooltip'] = "";
-$l['Tooltip']['planTimeRefillCostTooltip'] = "";
-$l['Tooltip']['planTrafficRefillCostTooltip'] = "";
-$l['Tooltip']['planBandwidthUpTooltip'] = "";
-$l['Tooltip']['planBandwidthDownTooltip'] = "";
-$l['Tooltip']['planTrafficTotalTooltip'] = "";
-$l['Tooltip']['planTrafficDownTooltip'] = "";
-$l['Tooltip']['planTrafficUpTooltip'] = "";
-
-$l['Tooltip']['planRecurringTooltip'] = "";
-$l['Tooltip']['planRecurringBillingScheduleTooltip'] = "";
-$l['Tooltip']['planRecurringPeriodTooltip'] = "";
-$l['Tooltip']['planCostTooltip'] = "";
-$l['Tooltip']['planSetupCostTooltip'] = "";
-$l['Tooltip']['planTaxTooltip'] = "";
-$l['Tooltip']['planCurrencyTooltip'] = "";
-$l['Tooltip']['planGroupTooltip'] = "";
-
-$l['Tooltip']['EditIPPool'] = "IP-Pool bearbeiten";
-$l['Tooltip']['RemoveIPPool'] = "IP-Pool entfernen";
-$l['Tooltip']['EditIPAddress'] = "IP-Adresse bearbeiten";
-$l['Tooltip']['RemoveIPAddress'] = "IP-Adresse entfernen";
-
-$l['Tooltip']['BusinessNameTooltip'] = "";
-$l['Tooltip']['BusinessPhoneTooltip'] = "";
-$l['Tooltip']['BusinessAddressTooltip'] = "";
-$l['Tooltip']['BusinessWebsiteTooltip'] = "";
-$l['Tooltip']['BusinessEmailTooltip'] = "";
-$l['Tooltip']['BusinessContactPersonTooltip'] = "";
-
-$l['Tooltip']['proxyNameTooltip'] = "Name des Proxys";
-$l['Tooltip']['proxyRetryDelayTooltip'] = "Die Wartezeit auf eine Antwort des Proxys (in Sekunden), bevor die weitergeleitete Anfrage erneut gesendet wird.";
-$l['Tooltip']['proxyRetryCountTooltip'] = "Die Anzahl der Wiederholungsversuche, bevor die Anfrage abgebrochen und eine Ablehnungsmeldung an den NAS gesendet wird.";
-$l['Tooltip']['proxyDeadTimeTooltip'] = "Wenn der Proxy-Server auf keine der Wiederholungsanfragen antwortet, "
-                                      . "stoppt FreeRADIUS das Senden von Proxy-Anfragen an diesen Server und markiert ihn als 'dead'.";
-$l['Tooltip']['proxyDefaultFallbackTooltip'] = "Falls keine exakt passenden Realms antworten, kann ein Fallback versucht werden.";
-$l['Tooltip']['realmNameTooltip'] = "Name des Realms";
-$l['Tooltip']['realmTypeTooltip'] = "Auf 'radius' setzen für Standardkonfiguration";
-$l['Tooltip']['realmSecretTooltip'] = "Gemeinsames Secret des Realms";
-$l['Tooltip']['realmAuthhostTooltip'] = "Authentifizierungs-Host des Realms";
-$l['Tooltip']['realmAccthostTooltip'] = "Accounting-Host des Realms";
-$l['Tooltip']['realmLdflagTooltip'] = "Ermöglicht Loadbalancing. Zulässige Werte sind 'fail_over' und 'round_robin'.";
-$l['Tooltip']['realmNostripTooltip'] = "Legt fest, ob der Realm-Suffix entfernt wird oder nicht";
-$l['Tooltip']['realmHintsTooltip'] = "";
-$l['Tooltip']['realmNotrealmTooltip'] = "";
-
-
-$l['Tooltip']['vendorNameTooltip'] = "Der Name des Herstellers (z. B. Cisco, MikroTik, etc.).";
-$l['Tooltip']['typeTooltip'] = "Der Datentyp dieses Attributs (z. B. string, integer, date, ipaddr, etc.).";
-$l['Tooltip']['attributeTooltip'] = "Der Name des Attributs (z. B. Framed-IP-Address, Expiration, etc.).";
-
-$l['Tooltip']['RecommendedOPTooltip'] = "Der empfohlene Operator für dieses Attribut (z. B. :=, ==, !=, etc.).";
-$l['Tooltip']['RecommendedTableTooltip'] = "Die empfohlene Ziel-Tabelle für dieses Attribut (z. B. check oder reply).";
-$l['Tooltip']['RecommendedTooltipTooltip'] = "Der Text, der als Tooltip angezeigt wird, wenn dieses Attribut ausgewählt wird (z. B. die IP-Adresse des Benutzers).";
-$l['Tooltip']['RecommendedHelperTooltip'] = "Die Hilfsfunktion, die bei der Auswahl dieses Attributs verfügbar ist.";
-
-
-
-$l['Tooltip']['AttributeEdit'] = "Attribut bearbeiten";
-
-$l['Tooltip']['BatchDetails'] = "Batch-Details";
-
-$l['Tooltip']['UserEdit'] = "Benutzer bearbeiten";
-$l['Tooltip']['HotspotEdit'] = "Hotspot bearbeiten";
-$l['Tooltip']['EditNAS'] = "NAS bearbeiten";
-$l['Tooltip']['RemoveNAS'] = "NAS entfernen";
-$l['Tooltip']['EditHG'] = "HuntGroup bearbeiten";
-$l['Tooltip']['RemoveHG'] = "HuntGroup entfernen";
-$l['Tooltip']['hgNasIpAddress'] = "Geben Sie die Host- oder IP-Adresse ein";
-$l['Tooltip']['hgGroupName'] = "Geben Sie den Gruppennamen für den NAS ein";
-$l['Tooltip']['hgNasPortId'] = "Geben Sie die NAS-Port-ID ein";
-$l['Tooltip']['EditUserGroup'] = "Benutzergruppe bearbeiten";
-$l['Tooltip']['ListUserGroups'] = "Benutzergruppen auflisten";
-$l['Tooltip']['DeleteUserGroup'] = "Benutzer aus der Gruppe entfernen";
-
-$l['Tooltip']['EditProfile'] = "Profil bearbeiten";
-
-$l['Tooltip']['EditRealm'] = "Realm bearbeiten";
-$l['Tooltip']['EditProxy'] = "Proxy bearbeiten";
-
-$l['Tooltip']['EditGroup'] = "Gruppe bearbeiten";
-
-
-
-$l['FormField']['mngradnasnew.php']['ToolTip']['NasShortname'] = "(beschreibender Name)";
-
-$l['FormField']['mngradusergroupdel.php']['ToolTip']['Groupname'] = "Wenn Sie eine Gruppe angeben, wird nur der einzelne Datensatz entfernt, der sowohl zum Benutzernamen als auch zur angegebenen Gruppe passt. Wenn Sie die Gruppe weglassen, werden alle Datensätze für diesen Benutzernamen entfernt!";
-
-$l['Tooltip']['usernameTooltip'] = "Beispiel: max_mustermann. Der genaue Benutzername, den der Benutzer zur Anmeldung im System verwendet.";
-$l['Tooltip']['passwordTypeTooltip'] = "Beispiel: Cleartext-Password, MD5-Password, SHA1-Password, SHA2-Password. Der Passworttyp, der zur Authentifizierung des Benutzers im RADIUS verwendet wird.";
-$l['Tooltip']['passwordTooltip'] = "Beispiel: P@ssw0rt!. Das Passwort des Benutzers. Beachten Sie, dass manche Systeme zwischen Groß- und Kleinschreibung unterscheiden. Bitte achten Sie auf die genaue Eingabe.";
-$l['Tooltip']['groupTooltip'] = "Beispiel: Premium_Benutzer. Die Gruppe, der der Benutzer hinzugefügt wird. Durch das Hinzufügen zu einer bestimmten Gruppe erbt der Benutzer die Attribute dieser Gruppe.";
-$l['Tooltip']['macaddressTooltip'] = "Beispiel: 00:AA:BB:CC:DD:EE. Das MAC-Adressformat sollte dem Format entsprechen, das vom NAS gesendet wird. In der Regel ist das ohne Trennzeichen.";
-$l['Tooltip']['pincodeTooltip'] = "Beispiel: khrivnxufi101. Geben Sie den genauen PIN-Code ein, den der Benutzer verwenden wird. Es können alphanumerische Zeichen verwendet werden. Der PIN-Code unterscheidet zwischen Groß- und Kleinschreibung!";
-$l['Tooltip']['usernamePrefixTooltip'] = "Beispiel: TMP_, POP_, WIFI1_. Dieses Präfix wird dem generierten Benutzernamen vorangestellt.";
-$l['Tooltip']['instancesToCreateTooltip'] = "Beispiel: 100. Die Anzahl der mit dem angegebenen Profil zufällig zu erstellenden Benutzer.";
-$l['Tooltip']['lengthOfUsernameTooltip'] = "Beispiel: 8. Die Länge des zu erstellenden Benutzernamens. Empfohlener Bereich: 8–12 Zeichen.";
-$l['Tooltip']['lengthOfPasswordTooltip'] = "Beispiel: 8. Die Länge des zu erstellenden Passworts. Empfohlener Bereich: 8–12 Zeichen.";
-$l['Tooltip']['hotspotNameTooltip'] = "Beispiel: Hotel Adlon. Ein benutzerfreundlicher Name für den Hotspot.";
-$l['Tooltip']['hotspotMacaddressTooltip'] = "Beispiel: 00-aa-bb-cc-dd-ee. Die MAC-Adresse des NAS.";
-$l['Tooltip']['geocodeTooltip'] = "Beispiel: -1.002,-2.201. Dies sind die geographischen Koordinaten, um den Standort des Hotspots/NAS auf der Karte zu markieren (siehe GIS).";
-
-$l['Tooltip']['reassignplanprofiles'] = "Wenn aktiviert, werden beim Anwenden der Benutzerinformationen <br/>
-                    die im Tab 'Profile' aufgelisteten Profile ignoriert und <br/>
-                    die Profile werden basierend auf der Tarif-Profil Zuordnung neu zugewiesen.";
-
-/* ********************************************************************************** */
-
-
-
-
-/* **********************************************************************************
- * Links and Buttons
- ************************************************************************************/
-
-$l['button']['DashboardSettings'] = "Dashboard-Einstellungen";
-
-
-$l['button']['GenerateReport'] = "Bericht erstellen";
-
-$l['button']['ListPayTypes'] = "Zahlungsarten auflisten";
-$l['button']['NewPayType'] = "Neue Zahlungsart";
-$l['button']['EditPayType'] = "Zahlungsart bearbeiten";
-$l['button']['RemovePayType'] = "Zahlungsart entfernen";
-$l['button']['ListPayments'] = "Zahlungen auflisten";
-$l['button']['NewPayment'] = "Neue Zahlung";
-$l['button']['EditPayment'] = "Zahlung bearbeiten";
-$l['button']['RemovePayment'] = "Zahlung entfernen";
-
-$l['button']['NewUsers'] = "Neuer Benutzer";
-
-$l['button']['ClearSessions'] = "Sessions löschen";
-$l['button']['Dashboard'] = "Dashboard";
-$l['button']['MailSettings'] = "E-Mail-Einstellungen";
-
-$l['button']['Batch'] = "Batch";
-$l['button']['BatchHistory'] = "Batch-Verlauf";
-$l['button']['BatchDetails'] = "Batch-Details";
-
-$l['button']['ListRates'] = "Tarifsätze auflisten";
-$l['button']['NewRate'] = "Neuer Tarifsatz";
-$l['button']['EditRate'] = "Tarifsatz bearbeiten";
-$l['button']['RemoveRate'] = "Tarifsatz entfernen";
-
-$l['button']['ListPlans'] = "Tarife auflisten";
-$l['button']['NewPlan'] = "Neuer Tarif";
-$l['button']['EditPlan'] = "Tarif bearbeiten";
-$l['button']['RemovePlan'] = "Tarif entfernen";
-
-$l['button']['ListInvoices'] = "Rechnungen auflisten";
-$l['button']['NewInvoice'] = "Neue Rechnung";
-$l['button']['EditInvoice'] = "Rechnung bearbeiten";
-$l['button']['RemoveInvoice'] = "Rechnung entfernen";
-
-$l['button']['ListRealms'] = "Realms auflisten";
-$l['button']['NewRealm'] = "Neuer Realm";
-$l['button']['EditRealm'] = "Realm bearbeiten";
-$l['button']['RemoveRealm'] = "Realm entfernen";
-
-$l['button']['ListProxys'] = "Proxys auflisten";
-$l['button']['NewProxy'] = "Neuer Proxy";
-$l['button']['EditProxy'] = "Proxy bearbeiten";
-$l['button']['RemoveProxy'] = "Proxy entfernen";
-
-$l['button']['ListAttributesforVendor'] = "Attribute für Hersteller auflisten:";
-$l['button']['NewVendorAttribute'] = "Neues Hersteller-Attribut";
-$l['button']['EditVendorAttribute'] = "Hersteller-Attribut bearbeiten";
-$l['button']['SearchVendorAttribute'] = "Attribut suchen";
-$l['button']['RemoveVendorAttribute'] = "Hersteller-Attribut entfernen";
-$l['button']['ImportVendorDictionary'] = "Herstellerwörterbuch importieren";
-
-
-$l['button']['BetweenDates'] = "Zeitraum:";
-$l['button']['Where'] = "Filter:";
-$l['button']['AccountingFieldsinQuery'] = "Accounting-Felder in Abfrage:";
-$l['button']['OrderBy'] = "Sortieren nach:";
-$l['button']['HotspotAccounting'] = "Hotspot-Accounting";
-$l['button']['HotspotsComparison'] = "Hotspot-Vergleich";
-
-$l['button']['CleanupStaleSessions'] = "Stale-Sessions bereinigen";
-$l['button']['DeleteAccountingRecords'] = "Accounting-Datensätze löschen";
-$l['maintenance'] = [
-    'title' => 'Wartung offener Sitzungen',
-    'history' => 'Abrechnungsverlauf löschen (alle Datensätze)',
-    'help' => <<<'HTML'
-    <h2 class="fs-6">Vor dem Start</h2><p>Ein offener Abrechnungsdatensatz ist nicht zwangsläufig veraltet. Dieses Werkzeug prüft weder die Benutzeraktivität noch die Erreichbarkeit des NAS.</p><h2 class="fs-6">Aktionen</h2><ul><li><strong>Sitzungen schließen</strong> behält die erfasste Nutzung bei und markiert die ausgewählten Zeilen mit <code>Admin-Reset</code> als geschlossen. Benutzer werden dadurch nicht vom NAS getrennt.</li><li><strong>Datensätze löschen</strong> entfernt die ausgewählten offenen Zeilen und deren Nutzungsdaten dauerhaft.</li></ul><h2 class="fs-6">Umfang und Bestätigung</h2><p>Der Abgleich des Benutzernamens erfolgt exakt gemäß der Kollation der Datenbank. Ein Datum trifft Sitzungen, die vor dem Tagesbeginn dieses Datums in der Zeitzone der Abrechnungsdatenbank bzw. des Servers gestartet wurden.</p><p>Zeigen Sie jeden Vorgang vor der Bestätigung in der Vorschau an. Eine Vorschau enthält höchstens 100 Zeilen, läuft nach 10 Minuten ab und kann einmal verwendet werden. Geänderte oder nicht mehr zulässige Zeilen werden übersprungen.</p>
-    HTML,
-    'close' => 'Sitzungen schließen',
-    'delete' => 'Datensätze löschen',
-    'details' => 'Details',
-    'openWarning' => 'Offene Sitzungen können noch aktiv sein.',
-    'openHelp' => 'Berechtigt sind nur Datensätze mit fehlender Stoppzeit oder einer historischen Stoppzeit mit dem Wert null. Eine Erkennung von Inaktivität wird nicht durchgeführt.',
-    'dateHelp' => 'Der Datumsumfang bedeutet: Sitzungsstart VOR dem ausgewählten Datum, ausschließlich um 00:00:00 in der Zeitzone der Abrechnungsdatenbank bzw. des Servers (nicht in der Zeitzone Ihres Browsers). Dies ist keine Grenze für die letzte Aktivität.',
-    'selectTitle' => 'Sitzungen auswählen',
-    'closeSummary' => 'Abrechnungsdaten behalten und die ausgewählten Sitzungen als geschlossen markieren.',
-    'deleteSummary' => 'Die ausgewählten offenen Abrechnungsdatensätze dauerhaft entfernen.',
-    'closeHelp' => 'Die Datensätze werden jetzt mit dem manuellen Beendigungsgrund Admin-Reset geschlossen. Dadurch werden Benutzer nicht vom NAS getrennt. Die erfasste Dauer und die Datenverkehrszähler bleiben unverändert erhalten; künftige Abrechnungsaktualisierungen sind nicht garantiert.',
-    'deleteHelp' => 'Das Löschen kann nicht rückgängig gemacht werden. Die erfasste Nutzung wird dauerhaft entfernt, und Berichte oder Nutzungssummen können sich ändern. Die Historie geschlossener Sitzungen wird durch dieses Werkzeug nicht gelöscht.',
-    'scope' => 'Umfang auswählen',
-    'username' => 'Benutzername',
-    'date' => 'Sitzungsstart vor Datum',
-    'value' => 'Benutzername oder Datum (YYYY-MM-DD)',
-    'filterHelp' => 'Eine Änderung dieses Filters erfordert eine neue Vorschau.',
-    'filterDetails' => 'Der Abgleich des Benutzernamens folgt der Sortierung der Abrechnungsdatenbank; eine Suche mit Platzhaltern wird nicht unterstützt.',
-    'preview' => 'Übereinstimmende Datensätze in der Vorschau anzeigen',
-    'previewTitle' => 'Vorschau',
-    'previewDetails' => 'Vorschaudetails',
-    'count' => '%d übereinstimmende Datensätze zum Zeitpunkt der Zählung; %d Datensätze in dieser Vorschau. Höchstens %d pro Vorgang, nach Abrechnungs-ID sortiert. Nur angezeigte Datensätze können geändert werden. Für ein weiteres Paket die Vorschau wiederholen; die Anzahl kann sich während der Abrechnungsaktualisierungen ändern.',
-    'concurrency' => 'Die Bestätigung läuft nach 10 Minuten ab und kann nur einmal verwendet werden. Datensätze, die durch Interim-/Stop-Aktualisierungen geändert wurden oder nicht mehr berechtigt sind, werden übersprungen. Neu passende Datensätze werden diesem Vorgang niemals hinzugefügt.',
-    'id' => 'Abrechnungs-ID',
-    'nas' => 'NAS-Adresse',
-    'start' => 'Sitzungsstart',
-    'activity' => 'Erfasster Aktualisierungszeitpunkt',
-    'seconds' => 'Erfasste Sekunden',
-    'input' => 'Erfasste Eingangsbytes',
-    'output' => 'Erfasste Ausgangsbytes',
-    'activityHelp' => 'Der Aktualisierungszeitpunkt wird nur angezeigt, wenn das Abrechnungsschema acctupdatetime bereitstellt. Fehlende Werte werden als Gedankenstrich angezeigt. Diese Datenbankwerte belegen weder Inaktivität noch die Erreichbarkeit des NAS.',
-    'closeSelectionOne' => '%d Sitzung ausgewählt',
-    'closeSelectionMany' => '%d Sitzungen ausgewählt',
-    'deleteSelectionOne' => '%d Datensatz ausgewählt',
-    'deleteSelectionMany' => '%d Datensätze ausgewählt',
-    'closeConfirmOne' => '%d Sitzung schließen',
-    'closeConfirmMany' => '%d Sitzungen schließen',
-    'deleteConfirmOne' => '%d Datensatz dauerhaft löschen',
-    'deleteConfirmMany' => '%d Datensätze dauerhaft löschen',
-    'empty' => 'Keine passenden offenen Datensätze. Es wurde nichts geändert.',
-    'result' => '%s: %d tatsächlich betroffen, %d geänderte oder nicht mehr berechtigte Datensätze übersprungen, %d fehlgeschlagen. Vor jedem weiteren Vorgang erneut eine Vorschau anzeigen.',
-    'invalid' => 'Ungültige Anfrage, ungültiger Filter oder CSRF-Token oder abgelaufene Bestätigung. Es wurde nichts geändert. Erstellen Sie eine neue Vorschau.',
-    'error' => 'Abrechnungsdatensätze können nicht gelesen werden. Es wurde kein Vorgang ausgeführt.',
+return [
+  'all::PoolName' => 'Pool-Name',
+  'all::ExpiryTime' => 'Ablaufzeit',
+  'all::PoolKey' => 'Pool-Key',
+  'all::Dictionary' => 'Wörterbuch',
+  'all::VendorName' => 'Hersteller-Name',
+  'all::VendorAttribute' => 'Hersteller-Attribut',
+  'all::RecommendedOP' => 'Empfohlener Operator',
+  'all::RecommendedTable' => 'Empfohlene Tabelle',
+  'all::RecommendedTooltip' => 'Empfohlener Tooltip',
+  'all::RecommendedHelper' => 'Empfohlene Hilfsfunktion',
+  'all::CSVData' => 'CSV-formatierte Daten',
+  'all::RADIUSDictionaryPath' => 'RADIUS Wörterbuch-Pfad',
+  'all::DashboardSecretKey' => 'Dashboard Secret-Key',
+  'all::DashboardDelaySoft' => 'Zeit in Minuten ein \'weiches\' Verzögerungslimit in Betracht zu ziehen',
+  'all::DashboardDelayHard' => 'Zeit in Minuten ein \'hartes\' Verzögerungslimit in Betracht zu ziehen',
+  'all::SMTPServerAddress' => 'SMTP Server-Adresse',
+  'all::SMTPServerPort' => 'SMTP Server-Port',
+  'all::SMTPServerFromEmail' => 'Absender Email-Adresse (from)',
+  'all::customAttributes' => 'Benutzerdefinierte Attribute',
+  'all::BatchName' => 'Batch-Name',
+  'all::BatchStatus' => 'Batch-Status',
+  'all::Users' => 'Benutzer',
+  'all::Compare' => 'Vergleiche',
+  'all::Never' => 'Nie',
+  'all::Section' => 'Abschnitt',
+  'all::Item' => 'Artikel',
+  'all::Daily' => 'Täglich',
+  'all::Weekly' => 'Wöchentlich',
+  'all::Monthly' => 'Monatlich',
+  'all::Yearly' => 'Jährlich',
+  'all::Month' => 'Monat',
+  'all::RemoveRadacctRecords' => 'Accounting-Datensätze löschen',
+  'all::StartingDate' => 'Startdatum',
+  'all::EndingDate' => 'Enddatum',
+  'all::RealmName' => 'Realm-Name',
+  'all::AuthHost' => 'Auth-Host',
+  'all::AcctHost' => 'Acct-Host',
+  'all::Hints' => 'Hinweise',
+  'all::ProxyName' => 'Proxy-Name',
+  'all::DeadTime' => 'Dead-Time',
+  'all::RetryDelay' => 'Retry-Delay',
+  'all::RetryCount' => 'Retry-Count',
+  'all::DefaultFallback' => 'Default-Fallback',
+  'all::NASMAC' => 'NAS-MAC',
+  'all::WanIface' => 'WAN-Interface',
+  'all::WanMAC' => 'WAN-MAC',
+  'all::WanIP' => 'WAN-IP',
+  'all::WanGateway' => 'WAN-Gateway',
+  'all::LanIface' => 'LAN-Interface',
+  'all::LanMAC' => 'LAN-MAC',
+  'all::LanIP' => 'LAN-IP',
+  'all::WifiIface' => 'WLAN-Interface',
+  'all::WifiMAC' => 'WLAN-MAC',
+  'all::WifiIP' => 'WLAN-IP',
+  'all::WifiSSID' => 'WLAN-SSID',
+  'all::WifiKey' => 'WLAN-Key',
+  'all::WifiChannel' => 'WLAN-Kanal',
+  'all::CheckinTime' => 'Zuletzt eingeloggt',
+  'all::HgPortId' => 'HG Port-ID',
+  'all::NasID' => 'NAS-ID',
+  'all::Nas' => 'NAS ',
+  'all::NasIPHost' => 'NAS-IP/Host',
+  'all::NasShortname' => 'NAS-Kurzname',
+  'all::NasType' => 'NAS-Type',
+  'all::NasPorts' => 'NAS-Ports',
+  'all::NasSecret' => 'NAS-Secret',
+  'all::NasVirtualServer' => 'NAS Virtual-Server',
+  'all::NasCommunity' => 'NAS-Community',
+  'all::NasDescription' => 'NAS-Beschreibung',
+  'all::PacketType' => 'Packet-Type',
+  'all::HotSpot' => 'Hotspot',
+  'all::HotSpots' => 'Hotspots',
+  'all::HotSpotName' => 'Hotspot-Name',
+  'all::Username' => 'Benutzername',
+  'all::Password' => 'Passwort',
+  'all::PasswordType' => 'Passworttyp',
+  'all::IPAddress' => 'IP-Adresse',
+  'all::Profile' => 'Profil',
+  'all::Group' => 'Gruppe',
+  'all::Groupname' => 'Gruppenname',
+  'all::ProfilePriority' => 'Profil-Priorität',
+  'all::GroupPriority' => 'Gruppen-Priorität',
+  'all::Priority' => 'Priorität',
+  'all::Attribute' => 'Attribut',
+  'all::Value' => 'Wert',
+  'all::MaxTimeExpiration' => 'Maximalzeit / Ablaufzeit',
+  'all::UsedTime' => 'Verwendete Zeit',
+  'all::Usage' => 'Nutzung',
+  'all::StartTime' => 'Startzeit',
+  'all::StopTime' => 'Stoppzeit',
+  'all::TotalTime' => 'Gesamtzeit',
+  'all::TotalTraffic' => 'Gesamt-Traffic',
+  'all::Rollback' => 'Rollback',
+  'all::Termination' => 'Beendigung',
+  'all::NASIPAddress' => 'NAS IP-Adresse',
+  'all::Action' => 'Aktion',
+  'all::UniqueUsers' => 'Einzelne Nutzer',
+  'all::TotalHits' => 'Gesamtanzahl der Anfragen',
+  'all::AverageTime' => 'Durchschnittliche Zeit',
+  'all::Records' => 'Datensätze',
+  'all::Summary' => 'Zusammenfassung',
+  'all::Statistics' => 'Statistiken',
+  'all::Credit' => 'Guthaben',
+  'all::Used' => 'Verbraucht',
+  'all::LastLoginTime' => 'Letzter Login',
+  'all::TotalSessionTime' => 'Gesamt-Sessiondauer',
+  'all::RateName' => 'Tarifsatz-Name',
+  'all::RateType' => 'Tarifsatz-Art',
+  'all::RateCost' => 'Tarifsatz-Kosten',
+  'all::Billed' => 'Abrechnungsrelevant',
+  'all::TotalUsers' => 'Gesamtbenutzer',
+  'all::ActiveUsers' => 'Aktive Benutzer',
+  'all::TotalBilled' => 'Gesamt abgerechnet',
+  'all::TotalPayed' => 'Gesamt bezahlt',
+  'all::Balance' => 'Kontostand',
+  'all::Type' => 'Typ',
+  'all::MACAddress' => 'MAC-Adresse',
+  'all::PINCode' => 'PIN-Code',
+  'all::CreationDate' => 'Erstellungsdatum',
+  'all::CreationBy' => 'Erstellt von',
+  'all::UpdateDate' => 'Änderungsdatum',
+  'all::UpdateBy' => 'Geändert von',
+  'all::Discount' => 'Rabatt',
+  'all::BillAmount' => 'Abrechnungsbetrag',
+  'all::BillAction' => 'Abrechnungsaktion',
+  'all::BillPerformer' => 'Abrechnender',
+  'all::BillReason' => 'Abrechnungsgrund',
+  'all::Coupon' => 'Gutschein',
+  'all::OrderTaker' => 'Auftragnehmer',
+  'all::BillStatus' => 'Rechnungsstatus',
+  'all::LastBill' => 'Letzte Rechnung',
+  'all::NextBill' => 'Nächste Rechnung',
+  'all::BillDue' => 'Fälligkeit der Rechnung',
+  'all::NextInvoiceDue' => 'Nächste Rechnungsfälligkeit',
+  'all::PostalInvoice' => 'Postrechnung',
+  'all::FaxInvoice' => 'Faxrechnung',
+  'all::EmailInvoice' => 'E-Mail-Rechnung',
+  'all::ClientName' => 'Kundenname',
+  'all::Date' => 'Datum',
+  'all::edit' => 'Bearbeiten',
+  'all::del' => 'Löschen',
+  'all::TestUser' => 'Benutzer testen',
+  'all::RADIUSReply' => 'RADIUS-Reply',
+  'all::Disconnect' => 'Trennen',
+  'all::Retries' => 'Wiederholungsversuche',
+  'all::Count' => 'Anzahl',
+  'all::Requests' => 'Anfragen',
+  'all::DatabaseHostname' => 'Datenbank-Hostname',
+  'all::DatabasePort' => 'Datenbank-Port',
+  'all::DatabaseUser' => 'Datenbank-Benutzer',
+  'all::DatabasePass' => 'Datenbank-Passwort',
+  'all::DatabaseName' => 'Datenbank-Name',
+  'all::PrimaryLanguage' => 'Primäre Sprache',
+  'all::PagesLogging' => 'Seitenaufrufe loggen',
+  'all::QueriesLogging' => 'Abfragen loggen (z. B. Berichte, Diagramme, etc.)',
+  'all::ActionsLogging' => 'Aktionen loggen (z. B. Formularübermittlungen)',
+  'all::FilenameLogging' => 'Log-Datei (absoluter Pfad)',
+  'all::LoggingDebugOnPages' => 'Debug-Informationen loggen (auf Seiten)',
+  'all::LoggingDebugInfo' => 'Debug-Informationen loggen',
+  'all::PasswordHidden' => 'Passwörter verstecken (es werden Asterisks angezeigt)',
+  'all::TablesListing' => 'Zeilen/Datensätze pro Tabellenübersichtsseite',
+  'all::TablesListingNum' => 'Nummerierung der Tabellenübersicht aktivieren',
+  'all::AjaxAutoComplete' => 'Ajax-Autovervollständigung aktivieren',
+  'all::RadiusServer' => 'Radius-Server',
+  'all::RadiusPort' => 'Radius-Port',
+  'all::UsernamePrefix' => 'Benutzernamen-Präfix',
+  'all::batchName' => 'Batch-Id/Name',
+  'all::batchDescription' => 'Batch-Beschreibung',
+  'all::NumberInstances' => 'Anzahl zu erstellender Instanzen',
+  'all::UsernameLength' => 'Länge des Benutzernamens',
+  'all::PasswordLength' => 'Länge des Passworts',
+  'all::DBEngine' => 'Datenbank-Engine',
+  'all::StartingIndex' => 'Startindex',
+  'all::RandomChars' => 'Erlaubte Zufallszeichen',
+  'all::Memfree' => 'Freier Speicher',
+  'all::Uptime' => 'Betriebszeit',
+  'all::BandwidthUp' => 'Upstream-Bandbreite',
+  'all::BandwidthDown' => 'Downstream-Bandbreite',
+  'all::BatchCost' => 'Batch-Gebühr',
+  'all::PaymentStatus' => 'Zahlungsstatus',
+  'all::FirstName' => 'Vorname',
+  'all::LastName' => 'Nachname',
+  'all::VendorType' => 'Zahlungsanbieter',
+  'all::PayerStatus' => 'Zahlerstatus',
+  'all::PaymentAddressStatus' => 'Zahlungsadressen-Status',
+  'all::PayerEmail' => 'Zahler-E-Mail',
+  'all::TxnId' => 'Transaktions-ID',
+  'all::PlanActive' => 'Tarif aktiv',
+  'all::PlanTimeType' => 'Tarif-Zeittyp',
+  'all::PlanTimeBank' => 'Tarif-Zeitguthaben',
+  'all::PlanTimeRefillCost' => 'Tarif-Nachfüllkosten (Zeit)',
+  'all::PlanTrafficRefillCost' => 'Tarif-Nachfüllkosten (Traffic)',
+  'all::PlanBandwidthUp' => 'Tarif-Upstream-Bandbreite',
+  'all::PlanBandwidthDown' => 'Tarif-Downstream-Bandbreite',
+  'all::PlanTrafficTotal' => 'Tarif-Datentraffic',
+  'all::PlanTrafficDown' => 'Tarif-Downstream-Traffic',
+  'all::PlanTrafficUp' => 'Tarif-Upstream-Traffic',
+  'all::PlanRecurring' => 'Wiederkehrender Tarif',
+  'all::PlanRecurringPeriod' => 'Tarif-Abrechnungsintervall',
+  'all::planRecurringBillingSchedule' => 'Tarif-Abrechnungsplan (wiederkehrend)',
+  'all::PlanCost' => 'Tarifkosten',
+  'all::PlanSetupCost' => 'Tarif-Einrichtungskosten',
+  'all::PlanTax' => 'Tarif-Steuer',
+  'all::PlanCurrency' => 'Tarif-Währung',
+  'all::PlanType' => 'Tarifart',
+  'all::PlanName' => 'Tarifname',
+  'all::PlanId' => 'Tarif-ID',
+  'all::UserId' => 'Benutzer-ID',
+  'all::Invoice' => 'Rechnung',
+  'all::InvoiceID' => 'Rechnungs-ID',
+  'all::InvoiceItems' => 'Rechnungsposten',
+  'all::InvoiceStatus' => 'Rechnungsstatus',
+  'all::InvoiceType' => 'Rechnungstyp',
+  'all::Amount' => 'Betrag',
+  'all::Total' => 'Gesamtbetrag',
+  'all::TotalInvoices' => 'Gesamtrechnungen',
+  'all::PayTypeName' => 'Name der Zahlungsart',
+  'all::PayTypeNotes' => 'Beschreibung der Zahlungsart',
+  'all::payment_type' => 'Zahlungsarten',
+  'all::payments' => 'Zahlungen',
+  'all::PaymentId' => 'Zahlungs-ID',
+  'all::PaymentInvoiceID' => 'Rechnungs-ID',
+  'all::PaymentAmount' => 'Zahlungsbetrag',
+  'all::PaymentDate' => 'Zahlungsdatum',
+  'all::PaymentType' => 'Zahlungsart',
+  'all::PaymentNotes' => 'Zahlungshinweise',
+  'all::Quantity' => 'Menge',
+  'all::ReceiverEmail' => 'Empfänger E-Mail',
+  'all::Business' => 'Unternehmen',
+  'all::Tax' => 'Steuer',
+  'all::Cost' => 'Kosten',
+  'all::TotalCost' => 'Gesamtkosten',
+  'all::TransactionFee' => 'Transaktionsgebühr',
+  'all::PaymentCurrency' => 'Zahlungswährung',
+  'all::AddressRecipient' => 'Adressat',
+  'all::Street' => 'Straße',
+  'all::Country' => 'Land',
+  'all::CountryCode' => 'Ländercode',
+  'all::City' => 'Stadt',
+  'all::State' => 'Bundesland',
+  'all::Zip' => 'Postleitzahl',
+  'text::LoginRequired' => 'Login erforderlich',
+  'text::LoginPlease' => 'Bitte anmelden',
+  'Tooltip::batchNameTooltip' => 'Geben Sie einen Bezeichnernamen für diese Batch-Erstellung an',
+  'Tooltip::batchDescriptionTooltip' => 'Geben Sie eine allgemeine Beschreibung für diese Batch-Erstellung an',
+  'Tooltip::hotspotTooltip' => 'Wählen Sie den Hotspot aus, mit dem diese Batch-Instanz verknüpft werden soll',
+  'Tooltip::startingIndexTooltip' => 'Geben Sie den Startindex an, ab dem die Benutzer erstellt werden sollen',
+  'Tooltip::planTooltip' => 'Wählen Sie einen Tarif aus, der dem Benutzer zugewiesen werden soll',
+  'Tooltip::InvoiceEdit' => 'Rechnung bearbeiten',
+  'Tooltip::invoiceID' => 'Geben Sie die Rechnungs-ID ein',
+  'Tooltip::user_idTooltip' => 'Benutzer-ID',
+  'Tooltip::PayTypeName' => 'Geben Sie den Namen der Zahlungsart ein',
+  'Tooltip::EditPayType' => 'Zahlungsart bearbeiten',
+  'Tooltip::RemovePayType' => 'Zahlungsart entfernen',
+  'Tooltip::paymentTypeTooltip' => 'Der benutzerfreundliche Name der Zahlungsart, <br/>um den Zweck der Zahlung zu beschreiben',
+  'Tooltip::paymentTypeNotesTooltip' => 'Die Beschreibung der Zahlungsart, <br/>um die Funktionsweise zu erläutern',
+  'Tooltip::EditPayment' => 'Zahlung bearbeiten',
+  'Tooltip::PaymentId' => 'Die Zahlungs-ID',
+  'Tooltip::RemovePayment' => 'Zahlung entfernen',
+  'Tooltip::paymentInvoiceTooltip' => 'Die mit dieser Zahlung verknüpfte Rechnung',
+  'Tooltip::Username' => 'Geben Sie den Benutzernamen ein',
+  'Tooltip::BatchName' => 'Geben Sie den Batch-Namen ein',
+  'Tooltip::UsernameWildcard' => 'Hinweis: Ein Platzhalter (Wildcard) wird automatisch an die eingegebene Zeichenfolge angehängt.',
+  'Tooltip::HotspotName' => 'Geben Sie den Hotspot-Namen ein',
+  'Tooltip::GroupName' => 'Geben Sie den Gruppennamen ein',
+  'Tooltip::AttributeName' => 'Geben Sie den Name des Attributs ein',
+  'Tooltip::VendorName' => 'Wählen Sie den Hersteller-Namen aus',
+  'Tooltip::PoolName' => 'Geben Sie den Pool-Namen ein',
+  'Tooltip::IPAddress' => 'Geben Sie die IP-Adresse ein',
+  'Tooltip::Filter' => 'Geben Sie eine alphanumerische Zeichenkette ein oder lassen Sie das Feld leer, um alle anzuzeigen',
+  'Tooltip::Date' => 'Wählen Sie ein Datum aus',
+  'Tooltip::RateName' => 'Geben Sie den Tarifsatz-Namen ein',
+  'Tooltip::OperatorName' => 'Geben Sie den Operatornamen ein',
+  'Tooltip::BillingPlanName' => 'Geben Sie den Abrechnungstarifnamen ein',
+  'Tooltip::PlanName' => 'Geben Sie den Tarifnamen ein',
+  'Tooltip::EditRate' => 'Tarifsatz bearbeiten',
+  'Tooltip::RemoveRate' => 'Tarifsatz entfernen',
+  'Tooltip::rateTypeTooltip' => 'Der Tarifsatz-Typ, um die Funktionsweise <br/>des Tarifs zu beschreiben',
+  'Tooltip::rateCostTooltip' => 'Die Kosten des Tarifsatzes',
+  'Tooltip::planNameTooltip' => 'Der Name des Tarifs. Dies ist ein benutzerfreundlicher Name, <br/>der die Eigenschaften des Tarifs beschreibt',
+  'Tooltip::EditIPPool' => 'IP-Pool bearbeiten',
+  'Tooltip::RemoveIPPool' => 'IP-Pool entfernen',
+  'Tooltip::EditIPAddress' => 'IP-Adresse bearbeiten',
+  'Tooltip::RemoveIPAddress' => 'IP-Adresse entfernen',
+  'Tooltip::proxyNameTooltip' => 'Name des Proxys',
+  'Tooltip::proxyRetryDelayTooltip' => 'Die Wartezeit auf eine Antwort des Proxys (in Sekunden), bevor die weitergeleitete Anfrage erneut gesendet wird.',
+  'Tooltip::proxyRetryCountTooltip' => 'Die Anzahl der Wiederholungsversuche, bevor die Anfrage abgebrochen und eine Ablehnungsmeldung an den NAS gesendet wird.',
+  'Tooltip::proxyDeadTimeTooltip' => 'Wenn der Proxy-Server auf keine der Wiederholungsanfragen antwortet, stoppt FreeRADIUS das Senden von Proxy-Anfragen an diesen Server und markiert ihn als \'dead\'.',
+  'Tooltip::proxyDefaultFallbackTooltip' => 'Falls keine exakt passenden Realms antworten, kann ein Fallback versucht werden.',
+  'Tooltip::realmNameTooltip' => 'Name des Realms',
+  'Tooltip::realmTypeTooltip' => 'Auf \'radius\' setzen für Standardkonfiguration',
+  'Tooltip::realmSecretTooltip' => 'Gemeinsames Secret des Realms',
+  'Tooltip::realmAuthhostTooltip' => 'Authentifizierungs-Host des Realms',
+  'Tooltip::realmAccthostTooltip' => 'Accounting-Host des Realms',
+  'Tooltip::realmLdflagTooltip' => 'Ermöglicht Loadbalancing. Zulässige Werte sind \'fail_over\' und \'round_robin\'.',
+  'Tooltip::realmNostripTooltip' => 'Legt fest, ob der Realm-Suffix entfernt wird oder nicht',
+  'Tooltip::vendorNameTooltip' => 'Der Name des Herstellers (z. B. Cisco, MikroTik, etc.).',
+  'Tooltip::typeTooltip' => 'Der Datentyp dieses Attributs (z. B. string, integer, date, ipaddr, etc.).',
+  'Tooltip::attributeTooltip' => 'Der Name des Attributs (z. B. Framed-IP-Address, Expiration, etc.).',
+  'Tooltip::RecommendedOPTooltip' => 'Der empfohlene Operator für dieses Attribut (z. B. :=, ==, !=, etc.).',
+  'Tooltip::RecommendedTableTooltip' => 'Die empfohlene Ziel-Tabelle für dieses Attribut (z. B. check oder reply).',
+  'Tooltip::RecommendedTooltipTooltip' => 'Der Text, der als Tooltip angezeigt wird, wenn dieses Attribut ausgewählt wird (z. B. die IP-Adresse des Benutzers).',
+  'Tooltip::RecommendedHelperTooltip' => 'Die Hilfsfunktion, die bei der Auswahl dieses Attributs verfügbar ist.',
+  'Tooltip::AttributeEdit' => 'Attribut bearbeiten',
+  'Tooltip::BatchDetails' => 'Batch-Details',
+  'Tooltip::UserEdit' => 'Benutzer bearbeiten',
+  'Tooltip::HotspotEdit' => 'Hotspot bearbeiten',
+  'Tooltip::EditNAS' => 'NAS bearbeiten',
+  'Tooltip::RemoveNAS' => 'NAS entfernen',
+  'Tooltip::EditHG' => 'HuntGroup bearbeiten',
+  'Tooltip::RemoveHG' => 'HuntGroup entfernen',
+  'Tooltip::EditUserGroup' => 'Benutzergruppe bearbeiten',
+  'Tooltip::ListUserGroups' => 'Benutzergruppen auflisten',
+  'Tooltip::DeleteUserGroup' => 'Benutzer aus der Gruppe entfernen',
+  'Tooltip::EditProfile' => 'Profil bearbeiten',
+  'Tooltip::EditRealm' => 'Realm bearbeiten',
+  'Tooltip::EditProxy' => 'Proxy bearbeiten',
+  'Tooltip::usernameTooltip' => 'Beispiel: max_mustermann. Der genaue Benutzername, den der Benutzer zur Anmeldung im System verwendet.',
+  'Tooltip::passwordTypeTooltip' => 'Beispiel: Cleartext-Password, MD5-Password, SHA1-Password, SHA2-Password. Der Passworttyp, der zur Authentifizierung des Benutzers im RADIUS verwendet wird.',
+  'Tooltip::passwordTooltip' => 'Beispiel: P@ssw0rt!. Das Passwort des Benutzers. Beachten Sie, dass manche Systeme zwischen Groß- und Kleinschreibung unterscheiden. Bitte achten Sie auf die genaue Eingabe.',
+  'Tooltip::groupTooltip' => 'Beispiel: Premium_Benutzer. Die Gruppe, der der Benutzer hinzugefügt wird. Durch das Hinzufügen zu einer bestimmten Gruppe erbt der Benutzer die Attribute dieser Gruppe.',
+  'Tooltip::macaddressTooltip' => 'Beispiel: 00:AA:BB:CC:DD:EE. Das MAC-Adressformat sollte dem Format entsprechen, das vom NAS gesendet wird. In der Regel ist das ohne Trennzeichen.',
+  'Tooltip::pincodeTooltip' => 'Beispiel: khrivnxufi101. Geben Sie den genauen PIN-Code ein, den der Benutzer verwenden wird. Es können alphanumerische Zeichen verwendet werden. Der PIN-Code unterscheidet zwischen Groß- und Kleinschreibung!',
+  'Tooltip::usernamePrefixTooltip' => 'Beispiel: TMP_, POP_, WIFI1_. Dieses Präfix wird dem generierten Benutzernamen vorangestellt.',
+  'Tooltip::instancesToCreateTooltip' => 'Beispiel: 100. Die Anzahl der mit dem angegebenen Profil zufällig zu erstellenden Benutzer.',
+  'Tooltip::lengthOfUsernameTooltip' => 'Beispiel: 8. Die Länge des zu erstellenden Benutzernamens. Empfohlener Bereich: 8–12 Zeichen.',
+  'Tooltip::lengthOfPasswordTooltip' => 'Beispiel: 8. Die Länge des zu erstellenden Passworts. Empfohlener Bereich: 8–12 Zeichen.',
+  'Tooltip::hotspotNameTooltip' => 'Beispiel: Hotel Adlon. Ein benutzerfreundlicher Name für den Hotspot.',
+  'Tooltip::hotspotMacaddressTooltip' => 'Beispiel: 00-aa-bb-cc-dd-ee. Die MAC-Adresse des NAS.',
+  'Tooltip::geocodeTooltip' => 'Beispiel: -1.002,-2.201. Dies sind die geographischen Koordinaten, um den Standort des Hotspots/NAS auf der Karte zu markieren (siehe GIS).',
+  'Tooltip::reassignplanprofiles' => "Wenn aktiviert, werden beim Anwenden der Benutzerinformationen <br/>\r\n                    die im Tab 'Profile' aufgelisteten Profile ignoriert und <br/>\r\n                    die Profile werden basierend auf der Tarif-Profil Zuordnung neu zugewiesen.",
+  'FormField::mngradnasnew.php::ToolTip::NasShortname' => '(beschreibender Name)',
+  'FormField::mngradusergroupdel.php::ToolTip::Groupname' => 'Wenn Sie eine Gruppe angeben, wird nur der einzelne Datensatz entfernt, der sowohl zum Benutzernamen als auch zur angegebenen Gruppe passt. Wenn Sie die Gruppe weglassen, werden alle Datensätze für diesen Benutzernamen entfernt!',
+  'button::DashboardSettings' => 'Dashboard-Einstellungen',
+  'button::GenerateReport' => 'Bericht erstellen',
+  'button::ListPayTypes' => 'Zahlungsarten auflisten',
+  'button::NewPayType' => 'Neue Zahlungsart',
+  'button::EditPayType' => 'Zahlungsart bearbeiten',
+  'button::RemovePayType' => 'Zahlungsart entfernen',
+  'button::ListPayments' => 'Zahlungen auflisten',
+  'button::NewPayment' => 'Neue Zahlung',
+  'button::EditPayment' => 'Zahlung bearbeiten',
+  'button::RemovePayment' => 'Zahlung entfernen',
+  'button::NewUsers' => 'Neuer Benutzer',
+  'button::ClearSessions' => 'Sessions löschen',
+  'button::MailSettings' => 'E-Mail-Einstellungen',
+  'button::BatchHistory' => 'Batch-Verlauf',
+  'button::BatchDetails' => 'Batch-Details',
+  'button::ListRates' => 'Tarifsätze auflisten',
+  'button::NewRate' => 'Neuer Tarifsatz',
+  'button::EditRate' => 'Tarifsatz bearbeiten',
+  'button::RemoveRate' => 'Tarifsatz entfernen',
+  'button::ListPlans' => 'Tarife auflisten',
+  'button::NewPlan' => 'Neuer Tarif',
+  'button::EditPlan' => 'Tarif bearbeiten',
+  'button::RemovePlan' => 'Tarif entfernen',
+  'button::ListInvoices' => 'Rechnungen auflisten',
+  'button::NewInvoice' => 'Neue Rechnung',
+  'button::EditInvoice' => 'Rechnung bearbeiten',
+  'button::RemoveInvoice' => 'Rechnung entfernen',
+  'button::ListRealms' => 'Realms auflisten',
+  'button::NewRealm' => 'Neuer Realm',
+  'button::EditRealm' => 'Realm bearbeiten',
+  'button::RemoveRealm' => 'Realm entfernen',
+  'button::ListProxys' => 'Proxys auflisten',
+  'button::NewProxy' => 'Neuer Proxy',
+  'button::EditProxy' => 'Proxy bearbeiten',
+  'button::RemoveProxy' => 'Proxy entfernen',
+  'button::ListAttributesforVendor' => 'Attribute für Hersteller auflisten:',
+  'button::NewVendorAttribute' => 'Neues Hersteller-Attribut',
+  'button::EditVendorAttribute' => 'Hersteller-Attribut bearbeiten',
+  'button::SearchVendorAttribute' => 'Attribut suchen',
+  'button::RemoveVendorAttribute' => 'Hersteller-Attribut entfernen',
+  'button::ImportVendorDictionary' => 'Herstellerwörterbuch importieren',
+  'button::Where' => 'Filter:',
+  'button::AccountingFieldsinQuery' => 'Accounting-Felder in Abfrage:',
+  'button::OrderBy' => 'Sortieren nach:',
+  'button::HotspotAccounting' => 'Hotspot-Accounting',
+  'button::HotspotsComparison' => 'Hotspot-Vergleich',
+  'button::ListUsers' => 'Benutzer auflisten',
+  'button::ListBatches' => 'Batches auflisten',
+  'button::RemoveBatch' => 'Batch entfernen',
+  'button::ImportUsers' => 'Benutzer importieren',
+  'button::NewUser' => 'Neuer Benutzer',
+  'button::NewUserQuick' => 'Neuer Benutzer (schnell)',
+  'button::BatchAddUsers' => 'Benutzer batchweise hinzufügen',
+  'button::EditUser' => 'Benutzer bearbeiten',
+  'button::SearchUsers' => 'Benutzer suchen',
+  'button::RemoveUsers' => 'Benutzer entfernen',
+  'button::ListHotspots' => 'Hotspots auflisten',
+  'button::NewHotspot' => 'Neuer Hotspot',
+  'button::EditHotspot' => 'Hotspot bearbeiten',
+  'button::RemoveHotspot' => 'Hotspot entfernen',
+  'button::ListIPPools' => 'IP-Pools auflisten',
+  'button::NewIPPool' => 'Neuer IP-Pool',
+  'button::EditIPPool' => 'IP-Pool bearbeiten',
+  'button::RemoveIPPool' => 'IP-Pool entfernen',
+  'button::ListNAS' => 'NAS auflisten',
+  'button::NewNAS' => 'Neuer NAS',
+  'button::EditNAS' => 'NAS bearbeiten',
+  'button::RemoveNAS' => 'NAS entfernen',
+  'button::ListHG' => 'HuntGroups auflisten',
+  'button::NewHG' => 'Neue HuntGroup',
+  'button::EditHG' => 'HuntGroup bearbeiten',
+  'button::RemoveHG' => 'HuntGroup entfernen',
+  'button::ListUserGroup' => 'Benutzergruppen-Mappings auflisten',
+  'button::ListUsersGroup' => 'Benutzers Gruppen-Mappings auflisten',
+  'button::NewUserGroup' => 'Benutzergruppen-Mapping erstellen',
+  'button::EditUserGroup' => 'Benutzergruppen-Mapping bearbeiten',
+  'button::RemoveUserGroup' => 'Benutzergruppen-Mapping entfernen',
+  'button::ListProfiles' => 'Profile auflisten',
+  'button::NewProfile' => 'Neues Profil',
+  'button::EditProfile' => 'Profil bearbeiten',
+  'button::DuplicateProfile' => 'Profil duplizieren',
+  'button::RemoveProfile' => 'Profil entfernen',
+  'button::UserAccounting' => 'Benutzer-Accounting',
+  'button::IPAccounting' => 'IP-Accounting',
+  'button::NASIPAccounting' => 'NAS-IP-Accounting',
+  'button::DateAccounting' => 'Datum-Accounting',
+  'button::AllRecords' => 'Alle Datensätze',
+  'button::ActiveRecords' => 'Aktive Datensätze',
+  'button::PlanUsage' => 'Tarifnutzung',
+  'button::OnlineUsers' => 'Benutzer online',
+  'button::LastConnectionAttempts' => 'Letzte Verbindungsversuche',
+  'button::TopUser' => 'Top-Benutzer',
+  'button::History' => 'Verlauf',
+  'button::daloRADIUSLog' => 'daloRADIUS-Log',
+  'button::RadiusLog' => 'Radius-Log',
+  'button::SystemLog' => 'System-Log',
+  'button::BootLog' => 'Boot-Log',
+  'button::UserLogins' => 'Benutzer-Logins',
+  'button::UserDownloads' => 'Benutzer-Downloads',
+  'button::UserUploads' => 'Benutzer-Uploads',
+  'button::TotalLogins' => 'Gesamt-Logins',
+  'button::TotalTraffic' => 'Gesamter Traffic',
+  'button::ViewMAP' => 'Karte anzeigen',
+  'button::EditMAP' => 'Karte bearbeiten',
+  'button::UserSettings' => 'Benutzereinstellungen',
+  'button::DatabaseSettings' => 'Datenbankeinstellungen',
+  'button::LanguageSettings' => 'Spracheinstellungen',
+  'button::LoggingSettings' => 'Loggingeinstellungen',
+  'button::InterfaceSettings' => 'Interfaceeinstellungen',
+  'button::ReAssignPlanProfiles' => 'Tarifprofile neu zuweisen',
+  'button::TestUserConnectivity' => 'Benutzerverbindung testen',
+  'button::DisconnectUser' => 'Benutzer trennen',
+  'button::ManageBackups' => 'Backups verwalten',
+  'button::CreateBackups' => 'Backups erstellen',
+  'button::ListOperators' => 'Operatoren auflisten',
+  'button::NewOperator' => 'Neuer Operator',
+  'button::EditOperator' => 'Operator bearbeiten',
+  'button::RemoveOperator' => 'Operator entfernen',
+  'button::ProcessQuery' => 'Abfrage verarbeiten',
+  'buttons::apply' => 'Übernehmen',
+  'title::ImportUsers' => 'Benutzer importieren',
+  'title::Invoice' => 'Rechnung',
+  'title::Invoices' => 'Rechnungen',
+  'title::InvoiceRemoval' => 'Rechnung entfernen',
+  'title::Payments' => 'Zahlungen',
+  'title::Items' => 'Posten',
+  'title::PayTypeInfo' => 'Informationen zur Zahlungsart',
+  'title::PaymentInfo' => 'Zahlungsinformationen',
+  'title::RateInfo' => 'Tarifsatz-Informationen',
+  'title::PlanInfo' => 'Tarif-Informationen',
+  'title::TimeSettings' => 'Zeiteinstellungen',
+  'title::BandwidthSettings' => 'Bandbreiteneinstellungen',
+  'title::PlanRemoval' => 'Tarif entfernen',
+  'title::BatchRemoval' => 'Batch-Entfernung',
+  'title::FreeRADIUSTables' => 'FreeRADIUS-Tabellen',
+  'title::daloRADIUSTables' => 'daloRADIUS-Tabellen',
+  'title::IPPoolInfo' => 'IP-Pool Informationen',
+  'title::BusinessInfo' => 'Geschäftsinformationen',
+  'title::DeleteRecords' => 'Datensätze löschen',
+  'title::RealmInfo' => 'Realm-Informationen',
+  'title::ProxyInfo' => 'Proxy-Informationen',
+  'title::VendorAttribute' => 'Hersteller-Attribut',
+  'title::AccountRemoval' => 'Konto entfernen',
+  'title::AccountInfo' => 'Kontoinformationen',
+  'title::Profiles' => 'Profile',
+  'title::ProfileInfo' => 'Profil-Informationen',
+  'title::GroupInfo' => 'Gruppeninformationen',
+  'title::NASInfo' => 'NAS-Informationen',
+  'title::NASAdvanced' => 'Erweiterte NAS-Einstellungen',
+  'title::HGInfo' => 'HuntGroup-Informationen',
+  'title::UserInfo' => 'Benutzerinformationen',
+  'title::BillingInfo' => 'Abrechnungsinformationen',
+  'title::Attributes' => 'Attribute',
+  'title::HotspotInfo' => 'Hotspot-Informationen',
+  'title::HotspotRemoval' => 'Hotspot entfernen',
+  'title::ContactInfo' => 'Kontaktinformationen',
+  'title::Plan' => 'Tarif',
+  'title::Profile' => 'Profil',
+  'title::Groups' => 'Gruppen',
+  'title::RADIUSCheck' => 'Check-Attribute',
+  'title::RADIUSReply' => 'Reply-Attribute',
+  'title::Settings' => 'Einstellungen',
+  'title::DatabaseSettings' => 'Datenbankeinstellungen',
+  'title::DatabaseTables' => 'Datenbank-Tabellen',
+  'title::Advanced' => 'Erweitert',
+  'menu::Home' => 'Startseite',
+  'menu::Reports' => 'Berichte',
+  'menu::Billing' => 'Abrechnung',
+  'menu::Graphs' => 'Diagramme',
+  'menu::Config' => 'Konfiguration',
+  'menu::Help' => 'Hilfe',
+  'submenu::General' => 'Allgemein',
+  'submenu::Reporting' => 'Berichterstellung',
+  'submenu::Maintenance' => 'Wartung',
+  'submenu::Operators' => 'Operatoren',
+  'submenu::Batch Users' => 'Batch-Benutzer',
+  'submenu::Users' => 'Benutzer',
+  'submenu::Nas' => 'NAS',
+  'submenu::User-Groups' => 'Benutzergruppen',
+  'submenu::Profiles' => 'Profile',
+  'submenu::Attributes' => 'Attribute',
+  'submenu::Plans' => 'Tarife',
+  'submenu::Rates' => 'Tarifsätze',
+  'submenu::Merchant-Transactions' => 'Anbieter-Transaktionen',
+  'submenu::Billing-History' => 'Abrechnungsverlauf',
+  'submenu::Invoices' => 'Rechnungen',
+  'submenu::Payments' => 'Zahlungen',
+  'submenu::Custom' => 'Benutzerdefiniert',
+  'submenu::Mail' => 'E-Mail',
+  'graphs::Day' => 'Tag',
+  'graphs::Month' => 'Monat',
+  'graphs::Year' => 'Jahr',
+  'graphs::Mar' => 'März',
+  'graphs::Oct' => 'Oktober',
+  'ContactInfo::FirstName' => 'Vorname',
+  'ContactInfo::LastName' => 'Nachname',
+  'ContactInfo::Email' => 'E-Mail',
+  'ContactInfo::Department' => 'Abteilung',
+  'ContactInfo::WorkPhone' => 'Telefon (geschäftlich)',
+  'ContactInfo::HomePhone' => 'Telefon (privat)',
+  'ContactInfo::Phone' => 'Telefon',
+  'ContactInfo::MobilePhone' => 'Telefon (mobil)',
+  'ContactInfo::Notes' => 'Notizen',
+  'ContactInfo::EnableUserUpdate' => 'Benutzeraktualisierung erlauben',
+  'ContactInfo::EnablePortalLogin' => 'Portal-Login erlauben',
+  'ContactInfo::PortalLoginPassword' => 'Portal-Login Passwort',
+  'ContactInfo::OwnerName' => 'Inhabername',
+  'ContactInfo::OwnerEmail' => 'E-Mail des Inhabers',
+  'ContactInfo::ManagerName' => 'Name des Vorgesetzten',
+  'ContactInfo::ManagerEmail' => 'E-Mail des Vorgesetzten',
+  'ContactInfo::Company' => 'Firma',
+  'ContactInfo::Address' => 'Adresse',
+  'ContactInfo::City' => 'Stadt',
+  'ContactInfo::State' => 'Bundesland',
+  'ContactInfo::Country' => 'Land',
+  'ContactInfo::Zip' => 'Postleitzahl',
+  'ContactInfo::Phone1' => 'Telefon 1',
+  'ContactInfo::Phone2' => 'Telefon 2',
+  'ContactInfo::HotspotType' => 'Hotspot-Typ',
+  'ContactInfo::CompanyWebsite' => 'Firmenwebseite',
+  'ContactInfo::CompanyPhone' => 'Firmentelefon',
+  'ContactInfo::CompanyEmail' => 'Firmen E-Mail',
+  'ContactInfo::CompanyContact' => 'Firmenkontakt',
+  'ContactInfo::PlanName' => 'Tarifname',
+  'ContactInfo::ContactPerson' => 'Ansprechpartner',
+  'ContactInfo::PaymentMethod' => 'Zahlungsart',
+  'ContactInfo::Cash' => 'Barzahlung',
+  'ContactInfo::CreditCardNumber' => 'Kreditkartennummer',
+  'ContactInfo::CreditCardName' => 'Name auf der Kreditkarte',
+  'ContactInfo::CreditCardVerificationNumber' => 'Prüfnummer der Kreditkarte',
+  'ContactInfo::CreditCardType' => 'Kreditkartenart',
+  'ContactInfo::CreditCardExpiration' => 'Ablaufdatum der Kreditkarte',
+  'messages::noCheckAttributesForUser' => 'Dieser Benutzer hat keine Check-Attribute zugeordnet',
+  'messages::noReplyAttributesForUser' => 'Dieser Benutzer hat keine Reply-Attribute zugeordnet',
+  'messages::noCheckAttributesForGroup' => 'Diese Gruppe hat keine Check-Attribute zugeordnet',
+  'messages::noReplyAttributesForGroup' => 'Diese Gruppe hat keine Reply-Attribute zugeordnet',
+  'messages::success' => 'Erfolgreich',
+  'messages::gisedit2' => 'Aktuellen Marker von der Karte und der Datenbank entfernen?',
+  'messages::gisedit3' => 'Bitte geben Sie den Namen des Hotspots ein',
+  'messages::gisedit4' => 'Aktuellen Marker zur Datenbank hinzufügen?',
+  'messages::gisedit5' => 'Bitte geben Sie den Namen des Hotspots ein',
+  'messages::gisedit6' => 'Bitte geben Sie die MAC-Adresse des Hotspots ein',
+  'messages::loginerror' => "<h1 class=\"fs-5\">Login nicht möglich.</h1>\r\n<p>Dies geschieht normalerweise aus einem der folgenden Gründe:\r\n    <ul>\r\n        <li>Falscher Benutzername und/oder falsches Passwort;</li>\r\n        <li>Ein Administrator ist bereits angemeldet<br>(nur eine Instanz ist erlaubt);</li>\r\n        <li>Wenn es mehr als einen 'administrator'-Benutzer in der Datenbank zu geben scheint.</li>\r\n    </ul>\r\n</p>",
+  'Intro::configdashboard.php' => 'Dashboard-Einstellungen',
+  'Intro::paymenttypesdel.php' => 'Zahlungsart-Eintrag löschen',
+  'Intro::paymenttypesedit.php' => 'Zahlungsart-Details bearbeiten',
+  'Intro::paymenttypesnew.php' => 'Neuer Zahlungsart-Eintrag',
+  'Intro::paymenttypeslist.php' => 'Zahlungsarten-Tabelle',
+  'Intro::paymentslist.php' => 'Zahlungen-Tabelle',
+  'Intro::paymentsmain.php' => 'Zahlungen-Seite',
+  'Intro::paymentsdel.php' => 'Zahlungseintrag löschen',
+  'Intro::paymentsedit.php' => 'Zahlungsdetails bearbeiten',
+  'Intro::paymentsnew.php' => 'Neuer Zahlungseintrag',
+  'Intro::billhistorymain.php' => 'Abrechnungsverlauf',
+  'Intro::msgerrorpermissions.php' => 'Fehler',
+  'Intro::repnewusers.php' => 'Neue Benutzer auflisten',
+  'Intro::mngradproxys.php' => 'Proxy-Management',
+  'Intro::mngradproxysnew.php' => 'Neuer Proxy',
+  'Intro::mngradproxysedit.php' => 'Proxy bearbeiten',
+  'Intro::mngradproxysdel.php' => 'Proxy entfernen',
+  'Intro::mngradrealms.php' => 'Realm-Management',
+  'Intro::mngradrealmsnew.php' => 'Neuer Realm',
+  'Intro::mngradrealmsedit.php' => 'Realm bearbeiten',
+  'Intro::mngradrealmsdel.php' => 'Realm entfernen',
+  'Intro::mngradattributes.php' => 'Hersteller-Attribute-Management',
+  'Intro::mngradattributeslist.php' => 'Hersteller-Attribute auflisten',
+  'Intro::mngradattributesnew.php' => 'Neue Hersteller-Attribute',
+  'Intro::mngradattributesedit.php' => 'Hersteller-Attribute bearbeiten',
+  'Intro::mngradattributessearch.php' => 'Attribute suchen',
+  'Intro::mngradattributesdel.php' => 'Hersteller-Attribute entfernen',
+  'Intro::mngradattributesimport.php' => 'Herstellerwörterbuch importieren',
+  'Intro::mngimportusers.php' => 'Benutzer importieren',
+  'Intro::acctactive.php' => 'Accounting: Aktive Datensätze',
+  'Intro::acctall.php' => 'Accounting: Alle Benutzer',
+  'Intro::acctdate.php' => 'Accounting: Nach Datum sortiert',
+  'Intro::accthotspot.php' => 'Hotspot-Accounting',
+  'Intro::acctipaddress.php' => 'IP-Accounting',
+  'Intro::accthotspotcompare.php' => 'Hotspot-Vergleich',
+  'Intro::acctmain.php' => 'Accounting-Seite',
+  'Intro::acctplans.php' => 'Accounting: Tarife',
+  'Intro::acctnasipaddress.php' => 'NAS-IP-Accounting',
+  'Intro::acctusername.php' => 'Benutzer-Accounting',
+  'Intro::acctcustom.php' => 'Benutzerdefiniertes Accounting',
+  'Intro::acctcustomquery.php' => 'Benutzerdefinierte Abfrage für Accounting',
+  'Intro::acctmaintenance.php' => 'Wartung der Accounting-Datensätze',
+  'Intro::acctmaintenancedelete.php' => 'Accounting-Datensätze löschen',
+  'Intro::billmain.php' => 'Abrechnungsseite',
+  'Intro::ratesmain.php' => 'Tarifsatz-Abrechnungsseite',
+  'Intro::billratesdate.php' => 'Prepaid-Tarifsatz-Accounting',
+  'Intro::billratesdel.php' => 'Tarifsatz-Eintrag löschen',
+  'Intro::billratesedit.php' => 'Tarifsatz-Details bearbeiten',
+  'Intro::billrateslist.php' => 'Tarifsatz-Tabelle',
+  'Intro::billratesnew.php' => 'Neuer Tarifsatz-Eintrag',
+  'Intro::paypalmain.php' => 'PayPal-Transaktionsseite',
+  'Intro::billpaypaltransactions.php' => 'PayPal-Transaktionsseite',
+  'Intro::billhistoryquery.php' => 'Abrechnungsverlauf',
+  'Intro::billinvoice.php' => 'Rechnungsstellung',
+  'Intro::billinvoicedel.php' => 'Rechnungseintrag löschen',
+  'Intro::billinvoiceedit.php' => 'Rechnung bearbeiten',
+  'Intro::billinvoicelist.php' => 'Rechnungen auflisten',
+  'Intro::billinvoicereport.php' => 'Rechnungsbericht',
+  'Intro::billinvoicenew.php' => 'Neue Rechnung',
+  'Intro::billplans.php' => 'Abrechnungstarife-Seite',
+  'Intro::billplansdel.php' => 'Tarif-Eintrag löschen',
+  'Intro::billplansedit.php' => 'Tarif-Details bearbeiten',
+  'Intro::billplanslist.php' => 'Tarif-Tabelle',
+  'Intro::billplansnew.php' => 'Neuer Tarif-Eintrag',
+  'Intro::billpos.php' => 'Abrechnung: Point of Sales Seite',
+  'Intro::billposdel.php' => 'Benutzer löschen',
+  'Intro::billposedit.php' => 'Benutzer bearbeiten',
+  'Intro::billposlist.php' => 'Benutzer auflisten',
+  'Intro::billposnew.php' => 'Neuer Benutzer',
+  'Intro::giseditmap.php' => 'Modus: Karte bearbeiten',
+  'Intro::gismain.php' => 'GIS-Kartierung',
+  'Intro::gisviewmap.php' => 'Modus: Karte anzeigen',
+  'Intro::graphmain.php' => 'Nutzungsdiagramme',
+  'Intro::graphsalltimetrafficcompare.php' => 'Gesamter Datenverkehrsvergleich',
+  'Intro::graphsalltimelogins.php' => 'Gesamt-Logins',
+  'Intro::graphsloggedusers.php' => 'Angemeldete Benutzer',
+  'Intro::graphsoveralldownload.php' => 'Benutzer-Downloads',
+  'Intro::graphsoveralllogins.php' => 'Benutzer-Logins',
+  'Intro::graphsoverallupload.php' => 'Benutzer-Uploads',
+  'Intro::rephistory.php' => 'Aktionsverlauf',
+  'Intro::replastconnect.php' => 'Letzte Verbindungsversuche',
+  'Intro::repstatserver.php' => 'Serverstatus und -informationen',
+  'Intro::reponline.php' => 'Online-Benutzer auflisten',
+  'Intro::replogssystem.php' => 'System-Log Anzeige',
+  'Intro::replogsradius.php' => 'freeRADIUS-Log-Anzeige',
+  'Intro::replogsdaloradius.php' => 'daloRADIUS-Log Anzeige',
+  'Intro::replogsboot.php' => 'Boot-Log Anzeige',
+  'Intro::rephbdashboard.php' => 'daloRADIUS-NAS-Dashboard',
+  'Intro::mngbatchlist.php' => 'Batch-Sessions auflisten',
+  'Intro::repbatchlist.php' => 'Batch-Benutzer auflisten',
+  'Intro::repbatchdetails.php' => 'Batch-Details',
+  'Intro::repmain.php' => 'Berichteseite',
+  'Intro::repstatus.php' => 'Statusseite',
+  'Intro::reptopusers.php' => 'Top-Benutzer',
+  'Intro::mngbatchdel.php' => 'Batch-Sessions löschen',
+  'Intro::mngdel.php' => 'Benutzer entfernen',
+  'Intro::mngedit.php' => 'Benutzerdetails bearbeiten',
+  'Intro::mnglistall.php' => 'Benutzer auflisten',
+  'Intro::mngmain.php' => 'Benutzer- und Hotspot-Management',
+  'Intro::mngbatch.php' => 'Batch-Benutzer-Management',
+  'Intro::mngnew.php' => 'Neuer Benutzer',
+  'Intro::mngnewquick.php' => 'Benutzer schnell anlegen',
+  'Intro::mngsearch.php' => 'Benutzer suchen',
+  'Intro::mnghsdel.php' => 'Hotspots entfernen',
+  'Intro::mnghsedit.php' => 'Hotspot-Details bearbeiten',
+  'Intro::mnghslist.php' => 'Hotspots auflisten',
+  'Intro::mnghsnew.php' => 'Neuer Hotspot',
+  'Intro::mngradusergroupdel.php' => 'Benutzergruppen-Mapping entfernen',
+  'Intro::mngradusergroup.php' => 'Benutzergruppen-Management',
+  'Intro::mngradusergroupnew.php' => 'Neues Benutzergruppen-Mapping',
+  'Intro::mngradusergrouplist' => 'Benutzergruppen-Mappings in der Datenbank',
+  'Intro::mngradusergrouplistuser' => 'Benutzergruppen-Mappings in der Datenbank',
+  'Intro::mngradusergroupedit' => 'Bearbeite Benutzergruppen-Mapping für Benutzer:',
+  'Intro::mngradippool.php' => 'IP-Pool-Management',
+  'Intro::mngradippoolnew.php' => 'Neuer IP-Pool',
+  'Intro::mngradippoollist.php' => 'IP-Pools auflisten',
+  'Intro::mngradippooldel.php' => 'IP-Pool entfernen',
+  'Intro::mngradnas.php' => 'NAS-Management',
+  'Intro::mngradnasnew.php' => 'Neuer NAS-Eintrag',
+  'Intro::mngradnaslist.php' => 'NAS-Einträge in der Datenbank',
+  'Intro::mngradnasedit.php' => 'NAS-Eintrag bearbeiten',
+  'Intro::mngradnasdel.php' => 'NAS-Eintrag entfernen',
+  'Intro::mngradhunt.php' => 'HuntGroup-Management',
+  'Intro::mngradhuntnew.php' => 'Neuer HuntGroup-Eintrag',
+  'Intro::mngradhuntlist.php' => 'HuntGroup-Einträge in der Datenbank',
+  'Intro::mngradhuntedit.php' => 'HuntGroup-Eintrag bearbeiten',
+  'Intro::mngradhuntdel.php' => 'HuntGroup-Eintrag entfernen',
+  'Intro::mngradprofiles.php' => 'Profil-Management',
+  'Intro::mngradprofilesedit.php' => 'Profile bearbeiten',
+  'Intro::mngradprofilesduplicate.php' => 'Profile duplizieren',
+  'Intro::mngradprofilesdel.php' => 'Profile löschen',
+  'Intro::mngradprofilesnew.php' => 'Neues Profil',
+  'Intro::configuser.php' => 'Benutzer-Konfiguration',
+  'Intro::configmail.php' => 'E-Mail-Konfiguration',
+  'Intro::configcrontab.php' => 'Wiederkehrende Aufgaben-Konfiguration',
+  'Intro::configlang.php' => 'Sprach-Konfiguration',
+  'Intro::configlogging.php' => 'Logging-Konfiguration',
+  'Intro::configinterface.php' => 'Interface-Konfiguration',
+  'Intro::configmainttestuser.php' => 'Benutzerverbindung testen',
+  'Intro::configmain.php' => 'Systemkonfiguration',
+  'Intro::configmaint.php' => 'Wartung',
+  'Intro::configmaintdisconnectuser.php' => 'Benutzer trennen',
+  'Intro::configbackupcreatebackups.php' => 'Backups erstellen',
+  'Intro::configbackupmanagebackups.php' => 'Backups verwalten',
+  'Intro::configoperators.php' => 'Operatoren-Konfiguration',
+  'Intro::configoperatorsdel.php' => 'Operator entfernen',
+  'Intro::configoperatorsedit.php' => 'Operator-Einstellungen bearbeiten',
+  'Intro::configoperatorsnew.php' => 'Neuer Operator',
+  'Intro::configoperatorslist.php' => 'Operatoren auflisten',
+  'helpPage::configdashboard' => 'Dashboard-Einstellungen',
+  'helpPage::repnewusers' => 'Die folgende Tabelle listet die neu erstellten Benutzer pro Monat auf.',
+  'helpPage::billpaypaltransactions' => 'Alle PayPal-Transaktionen auflisten',
+  'helpPage::billhistoryquery' => 'Verlauf aller Rechnungsdaten für Benutzer auflisten',
+  'helpPage::msgerrorpermissions' => 'Leider haben Sie nicht die erforderlichen Berechtigungen, um auf diesen Bereich zuzugreifen. <br>Bitte kontaktieren Sie den System-Administrator.',
+  'helpPage::mngradusergroupdel' => 'Um einen Benutzereintrag aus der Datenbank zu entfernen, müssen Sie den Benutzernamen des Kontos angeben.',
+  'helpPage::mngradprofilesnew' => "<h2 class=\"fs-6\">Neues Profil</h2>\r\n<p>Verwenden Sie diese Funktion, um ein neues Profil zu erstellen. Sie müssen die Reply- und Check-Attribute angeben, die dem Profil zugeordnet werden sollen. Sobald Sie das Profil erstellt haben, steht es den Benutzern im System zur Verfügung.</p>",
+  'helpPage::mngradprofileslist' => "<h2 class=\"fs-6\">Profile auflisten</h2>\r\n<p>Mit dieser Funktion können Sie eine Liste aller verfügbaren Profile im System anzeigen. Sie können ein Profil auswählen, um dessen Details anzuzeigen oder es zu bearbeiten oder zu löschen.</p>",
+  'helpPage::mngradprofiles' => "<h1 class=\"fs-5\">Profil-Management</h1>\r\n<p>Profile werden verwendet, um Sätze von Reply-Attributen und Check-Attributen für Benutzer zu verwalten.<br>\r\nIm Wesentlichen ist ein Profil eine Kombination aus einem Group-Reply und einem Group-Check.</p><h2 class=\"fs-6\">Neues Profil</h2>\r\n<p>Verwenden Sie diese Funktion, um ein neues Profil zu erstellen. Sie müssen die Reply- und Check-Attribute angeben, die dem Profil zugeordnet werden sollen. Sobald Sie das Profil erstellt haben, steht es den Benutzern im System zur Verfügung.</p><h2 class=\"fs-6\">Profile auflisten</h2>\r\n<p>Mit dieser Funktion können Sie eine Liste aller verfügbaren Profile im System anzeigen. Sie können ein Profil auswählen, um dessen Details anzuzeigen oder es zu bearbeiten oder zu löschen.</p><h2 class=\"fs-6\">Profil bearbeiten</h2>\r\n<p>Wenn Sie Änderungen an einem bestehenden Profil vornehmen müssen, können Sie diese Funktion verwenden. Sie können die Reply- und Check-Attribute bearbeiten, die dem Profil zugeordnet sind.</p><h2 class=\"fs-6\">Profil duplizieren</h2>\r\n<p>Mit dieser Funktion können Sie schnell ein neues Profil basierend auf einem Bestehenden erstellen.\r\n   Wählen Sie einfach das Profil aus, das Sie duplizieren möchten, geben Sie einen neuen Namen für das duplizierte Profil ein und klicken Sie auf \"Duplizieren\".\r\n   Das neue Profil wird dieselben Reply-Attribute und Check-Attribute wie das ursprüngliche Profil haben, sodass Sie einfach die gewünschten Anpassungen vornehmen können.</p><h2 class=\"fs-6\">Profil löschen</h2>\r\n<p>Wenn Sie ein Profil nicht mehr benötigen, können Sie es mit dieser Funktion löschen. Beachten Sie, dass durch das Löschen eines Profils auch alle Zuordnungen zwischen dem Profil und den Benutzern im System entfernt werden.</p>",
+  'helpPage::mngradprofilesedit' => "<h2 class=\"fs-6\">Profil bearbeiten</h2>\r\n<p>Wenn Sie Änderungen an einem bestehenden Profil vornehmen müssen, können Sie diese Funktion verwenden. Sie können die Reply- und Check-Attribute bearbeiten, die dem Profil zugeordnet sind.</p>",
+  'helpPage::mngradprofilesduplicate' => "<h2 class=\"fs-6\">Profil duplizieren</h2>\r\n<p>Mit dieser Funktion können Sie schnell ein neues Profil basierend auf einem Bestehenden erstellen.\r\n   Wählen Sie einfach das Profil aus, das Sie duplizieren möchten, geben Sie einen neuen Namen für das duplizierte Profil ein und klicken Sie auf \"Duplizieren\".\r\n   Das neue Profil wird dieselben Reply-Attribute und Check-Attribute wie das ursprüngliche Profil haben, sodass Sie einfach die gewünschten Anpassungen vornehmen können.</p>",
+  'helpPage::mngradprofilesdel' => "<h2 class=\"fs-6\">Profil löschen</h2>\r\n<p>Wenn Sie ein Profil nicht mehr benötigen, können Sie es mit dieser Funktion löschen. Beachten Sie, dass durch das Löschen eines Profils auch alle Zuordnungen zwischen dem Profil und den Benutzern im System entfernt werden.</p>",
+  'helpPage::mngradippoolnew' => "<h2 class=\"fs-6\">Neuer IP-Pool</h2>\r\n<p>Fügen Sie eine neue IP-Adresse zu einem bereits konfigurierten IP-Pool hinzu.</p>",
+  'helpPage::mngradippoollist' => "<h2 class=\"fs-6\">IP-Pools auflisten</h2>\r\n<p>Listen Sie alle konfigurierten IP-Pools und deren zugewiesene IP-Adressen auf.</p>",
+  'helpPage::mngradippooldel' => "<h2 class=\"fs-6\">IP-Pool entfernen</h2>\r\n<p>Entfernen Sie eine IP-Adresse aus einem bereits konfigurierten IP-Pool.</p>",
+  'helpPage::mngradippool' => "<h1 class=\"fs-5\">IP-Pool-Management</h1>\r\n<p>IP-Pools sind Gruppen von IP-Adressen, die verschiedenen Geräten, virtuellen Maschinen oder Anwendungen innerhalb eines Netzwerks zugewiesen werden können. Das Management von IP-Pools ist wichtig, um sicherzustellen, dass ausreichend IP-Adressen für alle Geräte verfügbar sind, die diese benötigen, und gleichzeitig die Verwendung von doppelten oder ungültigen IP-Adressen zu vermeiden.</p><h2 class=\"fs-6\">Neuer IP-Pool</h2>\r\n<p>Fügen Sie eine neue IP-Adresse zu einem bereits konfigurierten IP-Pool hinzu.</p><h2 class=\"fs-6\">IP-Pools auflisten</h2>\r\n<p>Listen Sie alle konfigurierten IP-Pools und deren zugewiesene IP-Adressen auf.</p><h2 class=\"fs-6\">IP-Pool bearbeiten</h2>\r\n<p>Bearbeiten Sie eine IP-Adresse in einem bereits konfigurierten IP-Pool.</p><h2 class=\"fs-6\">IP-Pool entfernen</h2>\r\n<p>Entfernen Sie eine IP-Adresse aus einem bereits konfigurierten IP-Pool.</p>",
+  'helpPage::mngradnasdel' => 'Um einen NAS-IP- oder Host-Eintrag aus der Datenbank zu entfernen, müssen Sie die IP-Adresse/den Host des Kontos angeben.',
+  'helpPage::mngradhunt' => "<p>Bevor Sie mit HuntGroup arbeiten, lesen Sie bitte das <a href=\"https://wiki.freeradius.org/guide/SQL-Huntgroup-HOWTO\" target=\"_blank\">SQL_Huntgroup_HOWTO</a> im FreeRADIUS-Wiki.</p>\r\n<p>Insbesondere:</p>\r\n<p><i>Suchen Sie den Abschnitt \"authorize\" in Ihrer radiusd.conf oder in der Datei sites-enabled/default und bearbeiten Sie diesen. Fügen Sie am Anfang des authorize-Abschnitts nach dem preprocess-Modul folgende Zeilen ein:</i></p>\r\n<pre>\r\nupdate request {\r\n    Huntgroup-Name := \"%{sql:select groupname from radhuntgroup where nasipaddress=\"%{NAS-IP-Address}\"}\"\r\n}\r\n</pre>\r\n<p><i>Diese Anweisung führt eine Abfrage in der radhuntgroup Tabelle durch, wobei die IP-Adresse als Key verwendet wird, um den HuntGroup-Namen zurückzugeben. Dadurch wird ein Attribut/Wert-Paar zur Anfrage hinzugefügt, wobei der Name des Attributs \"HuntGroup-Name\" ist und dessen Wert das Ergebnis der SQL-Abfrage. Falls die Abfrage kein Ergebnis liefert, ist der Wert eine leere Zeichenkette.</i></p>",
+  'helpPage::mngradhuntdel' => 'Um einen HuntGroup-Eintrag aus der Datenbank zu entfernen, müssen Sie die IP-Adresse/den Host und die Port-ID der HuntGroup angeben.',
+  'helpPage::mnghsdel' => 'Um einen Hotspot aus der Datenbank zu entfernen, müssen Sie den Namen des Hotspots angeben',
+  'helpPage::mnghsedit' => 'Sie können die folgenden Details für den Hotspot bearbeiten:',
+  'helpPage::mnghsnew' => 'Sie können untenstehende Angaben für die Aufnahme eines neuen Hotspots in die Datenbank ausfüllen',
+  'helpPage::mnghslist' => 'Liste aller Hotspots in der Datenbank. Sie können die Schnellzugriff-Links verwenden, um einen Hotspot in der Datenbank zu bearbeiten oder zu löschen.',
+  'helpPage::configuser' => "<h2 class=\"fs-6\">Benutzer-Einstellungen</h2>\r\n<p>Legen Sie fest, ob Klartext-Passwörter in der Datenbank erlaubt sind und welche Zeichen für die zufällige Erstellung von Passwörtern und/oder Benutzernamen zugelassen sind.</p>",
+  'helpPage::configlang' => "<h2 class=\"fs-6\">Sprach-Einstellungen</h2>\r\n<p>Konfigurieren Sie die Sprache der Benutzeroberfläche.</p>",
+  'helpPage::configcrontab' => "<p>In diesem Abschnitt können Sie verschiedene Überwachungs- und Benachrichtigungsfunktionen in Bezug auf Sessions und Traffic im System konfigurieren.<br>\r\nHier können Sie Parameter wie Intervalle für die Erkennung Stale-Sessions, Einstellungen für die Node-Überwachung, Schwellenwerte für den Benutzer-Traffic\r\nund E-Mail-Benachrichtigungskonfigurationen anpassen. Der Abschnitt ist in Registerkarten unterteilt, die sich jeweils auf einen bestimmten Aspekt der Überwachungs-\r\nund Benachrichtigungsfunktionen des Systems konzentrieren. Insbesondere können Sie Prüfungen aktivieren oder deaktivieren, Schwellenwerte festlegen und E-Mail Empfänger für Benachrichtigungen konfigurieren.\r\nZusätzlich gibt es eine Registerkarte zur Anzeige der Ausgabe der Crontab-Konfiguration des Systems,\r\ndie Einblicke in geplante Aufgaben im Zusammenhang mit Überwachung und Wartung bietet.</p>\r\n\r\n<h3 class=\"fs-6\">Stale-Sessions</h3>\r\n<p>Intervall und Grace-Periode werden verwendet, um den Zeit-Schwellwert zu berechnen. Es ist wichtig sicherzustellen, dass der \r\nZeit-Schwellwert entsprechend dem <strong>Acct-Interim-Intervall</strong> eingestellt wird, insbesondere muss er größer als dieses \r\nsein, um eine vorzeitige Beendigung der Session zu vermeiden.</p>",
+  'helpPage::configlogging' => "<h2 class=\"fs-6\">daloRADIUS-Konfigurationsformular</h2>\r\n<p>In diesem Abschnitt können Sie die Logging-Einstellungen für daloRADIUS und andere Logging-Optionen konfigurieren.</p>\r\n<h2 class=\"fs-6\">daloRADIUS Logging-Einstellungen</h2>\r\n<ul>\r\n    <li><strong>Seitenaufrufe loggen:</strong> Aktivieren oder Deaktivieren des Loggings von Seitenaufrufen.</li>\r\n    <li><strong>Abfragen loggen (z. B. Berichte, Diagramme, etc.):</strong> Aktivieren oder Deaktivieren des Loggings von Queries (Abfragen).</li>\r\n    <li><strong>Aktionen loggen (z. B. Formularübermittlungen):</strong> Aktivieren oder Deaktivieren des Loggings von Aktionen, wie z. B. Formularübermittlungen.</li>\r\n    <li><strong>Debug-Informationen loggen:</strong> Aktivieren oder Deaktivieren des Loggings von Debug-Informationen.</li>\r\n    <li><strong>Debug-Informationen loggen (auf Seiten):</strong> Aktivieren oder Deaktivieren des Loggings von Debug-Informationen speziell auf Seiten.</li>\r\n    <li><strong>daloRADIUS Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur Log-Datei an.<br>\r\n        Beispiel: <code>/var/www/daloradius/var/log/daloradius.log</code></li>\r\n</ul>\r\n<h2 class=\"fs-6\">Weitere Logging-Einstellungen</h2>\r\n<ul>\r\n    <li><strong>SYSLOG Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur SYSLOG Datei an.<br>\r\n        Beispiel: <code>/var/log/syslog</code></li>\r\n    <li><strong>RADIUSLOG Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur RADIUSLOG Datei an.\r\n        Beispiel: <code>/var/log/freeradius/radius.log</code></li>\r\n    <li><strong>BOOTLOG Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur BOOTLOG Datei an.\r\n        Beispiel: <code>/var/log/boot.log</code></li>\r\n</ul>",
+  'helpPage::configinterface' => "<h2 class=\"fs-6\">Interface-Einstellungen</h2>\r\n<p>Konfigurieren Sie das Layout und das Verhalten der Benutzeroberfläche.</p>",
+  'helpPage::configmail' => "<h2 class=\"fs-6\">E-Mail Einstellungen</h2>\r\n<div id=\"help-text\">\r\n  <div class=\"help-item\">\r\n    <strong>Aktiviert:</strong>\r\n    <p>Wählen Sie, ob der SMTP-Client für das Senden von E-Mails aktiviert oder deaktiviert sein soll.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Server Adresse:</strong>\r\n    <p>Geben Sie die Adresse Ihres SMTP-Servers ein. <br>Dies ist der Server der für das Senden Ihrer E-Mails zuständig ist.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Server Port:</strong>\r\n    <p>Geben Sie die Port-Nummer an die vom SMTP-Server verwendet wird. Standardmäßig ist das Port 25.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Sicherheit:</strong>\r\n    <p>Wählen Sie das Sicherheitsprotokoll für die SMTP-Verbindung. <br>Wählen Sie 'none' für keine Sicherheit oder 'tls' für TLS-Verschlüsselung.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>Absender Email-Adresse (from):</strong>\r\n    <p>Geben Sie die E-Mail-Adresse an die als Absender der E-Mails verwendet wird.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>Name des Absenders:</strong>\r\n    <p>Geben Sie den Namen ein der mit der Absender-E-Mail-Adresse verknüpft ist. <br>Verwenden Sie nur Buchstaben, Zahlen und Leerzeichen.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>Betreff-Präfix:</strong>\r\n    <p>Legen Sie ein Präfix für die Betreffzeilen der E-Mails fest. <br>Erlaubte Zeichen sind Buchstaben, Zahlen, Leerzeichen und eckige Klammern.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Benutzername und Passwort:</strong>\r\n    <p>Geben Sie den Benutzernamen und das Passwort für die SMTP-Authentifizierung ein, falls erforderlich.<br>Lassen Sie beide Felder leer, um die Authentifizierung zu überspringen.</p>\r\n  </div>\r\n\r\n  <small><strong>Hinweis:</strong> Klicken Sie nach dem Vornehmen von Änderungen auf \"Übernehmen\", um Ihre Konfiguration zu speichern.</small>\r\n</div>",
+  'helpPage::configmaint' => "<h1 class=\"fs-5\">Wartung</h1>\r\n<h6>Benutzerverbindung testen</h6>\r\n<p>Senden Sie einen Access-Request an den RADIUS-Server, um zu überprüfen, ob die Anmeldedaten eines Benutzers gültig sind.</p>\r\n<h6>Benutzer trennen</h6>\r\n<p>Senden Sie ein PoD (Packet of Disconnect) oder CoA (Change of Authority) an den NAS-Server, um einen Benutzer zu trennen und dessen Session auf einem bestimmten NAS zu beenden.</p>",
+  'helpPage::configmainttestuser' => "<h1 class=\"fs-5\">Benutzerverbindung testen</h1>\r\n<p>Senden Sie einen Access-Request an den RADIUS-Server, um zu überprüfen, ob die Anmeldedaten eines Benutzers gültig sind.</p>\r\n<p>daloRADIUS verwendet radclient um den Test durchzuführen und gibt die Ergebnisse des Befehls zurück nachdem dieser abgeschlossen wurde.</p>\r\n<p>daloRADIUS setzt voraus, dass radclient in Ihrer <code>\$PATH</code>-Umgebungsvariable verfügbar ist. Falls dies nicht der Fall ist, nehmen Sie bitte die notwendigen Korrekturen in der Datei <code>library/extensions/maintenance_radclient.php</code> vor.</p>\r\n<p>Bitte beachten Sie, dass der Test aufgrund von Fehlern und erneuten Übertragungen durch radclient einige Zeit in Anspruch nehmen kann (bis zu 10-20 Sekunden).</p>\r\n<p>Im Reiter \"Erweitert\" können Sie die Optionen für den Test feinabstimmen:</p>\r\n<ul>\r\n<li>Timeout - Warte 't' Sekunden, bevor ein erneuter Versuch gestartet wird (kann eine Fließkommazahl sein)</li>\r\n<li>Wiederholungsversuche - Falls ein Timeout auftritt, sende das Paket 'x'-mal erneut</li>\r\n<li>Anzahl - Sende jedes Paket 'y'-mal</li>\r\n<li>Anfragen - Sende 'z' Pakete parallel aus einer Datei</li>\r\n</ul>",
+  'helpPage::configmaintdisconnectuser' => "<h1 class=\"fs-5\">Benutzer trennen</h1>\r\n<p>Senden Sie ein PoD (Packet of Disconnect) oder CoA (Change of Authority) an den NAS-Server, um einen Benutzer zu trennen und dessen Session auf einem bestimmten NAS zu beenden.</p>\r\n<p>Um die Session eines Benutzers zu beenden, muss der NAS PoD- oder CoA-Pakettypen unterstützen. Bitte konsultieren Sie hierzu Ihren NAS-Hersteller oder die Dokumentation. Zudem müssen die NAS-Ports für PoD- oder CoA-Pakete bekannt sein. Neuere NAS-Geräte verwenden in der Regel Port 3799, während ältere Geräte oft auf Port 1700 konfiguriert sind.</p>\r\n<p>daloRADIUS verwendet radclient, um den Vorgang durchzuführen und gibt die Ergebnisse des Befehls zurück, nachdem dieser abgeschlossen wurde.</p>\r\n<p>daloRADIUS setzt voraus, dass radclient in Ihrer <code>\$PATH</code>-Umgebungsvariable verfügbar ist. Falls dies nicht der Fall ist, nehmen Sie bitte die notwendigen Korrekturen in der Datei <code>library/extensions/maintenance_radclient.php</code> vor.</p>\r\n<p>Bitte beachten Sie, dass der Vorgang aufgrund von Fehlern und erneuten Übertragungen durch radclient einige Zeit in Anspruch nehmen kann (bis zu 10-20 Sekunden).</p>\r\n<p>Im Reiter \"Erweitert\" können Sie die Optionen für den Vorgang feinabstimmen:</p>\r\n<ul>\r\n<li>Timeout - Warte 't' Sekunden, bevor ein erneuter Versuch gestartet wird (kann eine Fließkommazahl sein)</li>\r\n<li>Wiederholungsversuche - Falls ein Timeout auftritt, sende das Paket 'x'-mal erneut</li>\r\n<li>Anzahl - Sende jedes Paket 'y'-mal</li>\r\n<li>Anfragen - Sende 'z' Pakete parallel aus einer Datei</li>\r\n</ul>",
+  'helpPage::configoperators' => "<h1 class=\"fs-5\">Operatoren</h1>\r\n<p>Konfigurieren Sie die Einstellungen und das Verhalten von Operatoren.</p>",
+  'helpPage::configoperatorsdel' => 'Um einen Operator aus der Datenbank zu entfernen, müssen Sie den Benutzernamen angeben.',
+  'helpPage::configoperatorsedit' => 'Bearbeiten Sie die Benutzerdetails des Operators unten:',
+  'helpPage::configoperatorsnew' => 'Geben Sie unten die Details für einen neuen Operator ein, der zur Datenbank hinzugefügt werden soll:',
+  'helpPage::configoperatorslist' => 'Liste aller Operatoren in der Datenbank',
+  'helpPage::configbackup' => "<h1 class=\"fs-5\">Backup</h1>\r\n<p>Datenbank-Backups verwalten</p>",
+  'helpPage::configbackupcreatebackups' => 'Backups erstellen',
+  'helpPage::configbackupmanagebackups' => 'Backups verwalten',
+  'helpPage::configmain' => "<h1 class=\"fs-5\">Globale Einstellungen</h1><h2 class=\"fs-6\">Benutzer-Einstellungen</h2>\r\n<p>Legen Sie fest, ob Klartext-Passwörter in der Datenbank erlaubt sind und welche Zeichen für die zufällige Erstellung von Passwörtern und/oder Benutzernamen zugelassen sind.</p><h2 class=\"fs-6\">Datenbank-Einstellungen</h2>\r\n<p>Konfigurieren Sie die Datenbank-Engine, Verbindungsparameter und Tabellennamen, falls nicht die Standardwerte verwendet werden.</p><h2 class=\"fs-6\">Sprach-Einstellungen</h2>\r\n<p>Konfigurieren Sie die Sprache der Benutzeroberfläche.</p><h2 class=\"fs-6\">daloRADIUS-Konfigurationsformular</h2>\r\n<p>In diesem Abschnitt können Sie die Logging-Einstellungen für daloRADIUS und andere Logging-Optionen konfigurieren.</p>\r\n<h2 class=\"fs-6\">daloRADIUS Logging-Einstellungen</h2>\r\n<ul>\r\n    <li><strong>Seitenaufrufe loggen:</strong> Aktivieren oder Deaktivieren des Loggings von Seitenaufrufen.</li>\r\n    <li><strong>Abfragen loggen (z. B. Berichte, Diagramme, etc.):</strong> Aktivieren oder Deaktivieren des Loggings von Queries (Abfragen).</li>\r\n    <li><strong>Aktionen loggen (z. B. Formularübermittlungen):</strong> Aktivieren oder Deaktivieren des Loggings von Aktionen, wie z. B. Formularübermittlungen.</li>\r\n    <li><strong>Debug-Informationen loggen:</strong> Aktivieren oder Deaktivieren des Loggings von Debug-Informationen.</li>\r\n    <li><strong>Debug-Informationen loggen (auf Seiten):</strong> Aktivieren oder Deaktivieren des Loggings von Debug-Informationen speziell auf Seiten.</li>\r\n    <li><strong>daloRADIUS Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur Log-Datei an.<br>\r\n        Beispiel: <code>/var/www/daloradius/var/log/daloradius.log</code></li>\r\n</ul>\r\n<h2 class=\"fs-6\">Weitere Logging-Einstellungen</h2>\r\n<ul>\r\n    <li><strong>SYSLOG Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur SYSLOG Datei an.<br>\r\n        Beispiel: <code>/var/log/syslog</code></li>\r\n    <li><strong>RADIUSLOG Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur RADIUSLOG Datei an.\r\n        Beispiel: <code>/var/log/freeradius/radius.log</code></li>\r\n    <li><strong>BOOTLOG Log-Datei (absoluter Pfad):</strong> Geben Sie den absoluten Pfad zur BOOTLOG Datei an.\r\n        Beispiel: <code>/var/log/boot.log</code></li>\r\n</ul><h2 class=\"fs-6\">Interface-Einstellungen</h2>\r\n<p>Konfigurieren Sie das Layout und das Verhalten der Benutzeroberfläche.</p><h2 class=\"fs-6\">E-Mail Einstellungen</h2>\r\n<div id=\"help-text\">\r\n  <div class=\"help-item\">\r\n    <strong>Aktiviert:</strong>\r\n    <p>Wählen Sie, ob der SMTP-Client für das Senden von E-Mails aktiviert oder deaktiviert sein soll.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Server Adresse:</strong>\r\n    <p>Geben Sie die Adresse Ihres SMTP-Servers ein. <br>Dies ist der Server der für das Senden Ihrer E-Mails zuständig ist.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Server Port:</strong>\r\n    <p>Geben Sie die Port-Nummer an die vom SMTP-Server verwendet wird. Standardmäßig ist das Port 25.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Sicherheit:</strong>\r\n    <p>Wählen Sie das Sicherheitsprotokoll für die SMTP-Verbindung. <br>Wählen Sie 'none' für keine Sicherheit oder 'tls' für TLS-Verschlüsselung.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>Absender Email-Adresse (from):</strong>\r\n    <p>Geben Sie die E-Mail-Adresse an die als Absender der E-Mails verwendet wird.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>Name des Absenders:</strong>\r\n    <p>Geben Sie den Namen ein der mit der Absender-E-Mail-Adresse verknüpft ist. <br>Verwenden Sie nur Buchstaben, Zahlen und Leerzeichen.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>Betreff-Präfix:</strong>\r\n    <p>Legen Sie ein Präfix für die Betreffzeilen der E-Mails fest. <br>Erlaubte Zeichen sind Buchstaben, Zahlen, Leerzeichen und eckige Klammern.</p>\r\n  </div>\r\n\r\n  <div class=\"help-item\">\r\n    <strong>SMTP-Benutzername und Passwort:</strong>\r\n    <p>Geben Sie den Benutzernamen und das Passwort für die SMTP-Authentifizierung ein, falls erforderlich.<br>Lassen Sie beide Felder leer, um die Authentifizierung zu überspringen.</p>\r\n  </div>\r\n\r\n  <small><strong>Hinweis:</strong> Klicken Sie nach dem Vornehmen von Änderungen auf \"Übernehmen\", um Ihre Konfiguration zu speichern.</small>\r\n</div><h1 class=\"fs-5\">Wartung</h1>\r\n<h6>Benutzerverbindung testen</h6>\r\n<p>Senden Sie einen Access-Request an den RADIUS-Server, um zu überprüfen, ob die Anmeldedaten eines Benutzers gültig sind.</p>\r\n<h6>Benutzer trennen</h6>\r\n<p>Senden Sie ein PoD (Packet of Disconnect) oder CoA (Change of Authority) an den NAS-Server, um einen Benutzer zu trennen und dessen Session auf einem bestimmten NAS zu beenden.</p><h1 class=\"fs-5\">Operatoren</h1>\r\n<p>Konfigurieren Sie die Einstellungen und das Verhalten von Operatoren.</p><h1 class=\"fs-5\">Backup</h1>\r\n<p>Datenbank-Backups verwalten</p>",
+  'helpPage::graphsalltimelogins' => "<h2 class=\"fs-6\">Gesamt-Logins/Aufrufe</h2>\r\n<p>Erstellt ein Diagramm, das die Anzahl der Logins auf dem Server über einen bestimmten Zeitraum anzeigt.</p>",
+  'helpPage::graphsoveralldownload' => "<h2 class=\"fs-6\">Gesamt-Download-Statistiken</h2>\r\n<p>Erstellt ein Diagramm, das die Menge der von einem bestimmten Benutzer über einen bestimmten Zeitraum heruntergeladenen Daten anzeigt. Das Diagramm wird von einer tabellarischen Auflistung begleitet.</p>",
+  'helpPage::graphsoverallupload' => "<h2 class=\"fs-6\">Gesamt-Upload-Statistiken</h2>\r\n<p>Erstellt ein Diagramm, das die Menge der von einem bestimmten Benutzer über einen bestimmten Zeitraum hochgeladenen Daten anzeigt. Das Diagramm wird von einer tabellarischen Auflistung begleitet.</p>",
+  'helpPage::graphsoveralllogins' => "<h2 class=\"fs-6\">Gesamt-Logins/Aufrufe</h2>\r\n<p>Erstellt ein Diagramm, das die Nutzung eines bestimmten Benutzers über einen bestimmten Zeitraum anzeigt. Das Diagramm zeigt die Anzahl der Logins (oder 'Aufrufe' des NAS) und wird von einer tabellarischen Auflistung begleitet.</p>",
+  'helpPage::graphsalltimetrafficcompare' => "<h2 class=\"fs-6\">Gesamt-Datenverkehrsvergleich</h2>\r\n<p>Erstellt ein Diagramm, das die Menge der heruntergeladenen und hochgeladenen Daten über einen bestimmten Zeitraum vergleicht.</p>",
+  'helpPage::graphsloggedusers' => "<h2 class=\"fs-6\">Angemeldete Benutzer</h2>\r\n<p>Erstellt ein Diagramm, das die Anzahl der angemeldeten Benutzer über einen bestimmten Zeitraum anzeigt. Benutzer können nach Tag, Monat und Jahr gefiltert werden, um ein stundenweises Diagramm zu erstellen, oder nur nach Monat und Jahr (wählen Sie \"―\" im Tagesfeld), um die minimale und maximale Anzahl der angemeldeten Benutzer über den ausgewählten Monat grafisch darzustellen.</p>",
+  'helpPage::graphmain' => "<h1 class=\"fs-5\">Graphs</h1><h2 class=\"fs-6\">Gesamt-Logins/Aufrufe</h2>\r\n<p>Erstellt ein Diagramm, das die Nutzung eines bestimmten Benutzers über einen bestimmten Zeitraum anzeigt. Das Diagramm zeigt die Anzahl der Logins (oder 'Aufrufe' des NAS) und wird von einer tabellarischen Auflistung begleitet.</p><h2 class=\"fs-6\">Gesamt-Download-Statistiken</h2>\r\n<p>Erstellt ein Diagramm, das die Menge der von einem bestimmten Benutzer über einen bestimmten Zeitraum heruntergeladenen Daten anzeigt. Das Diagramm wird von einer tabellarischen Auflistung begleitet.</p><h2 class=\"fs-6\">Gesamt-Upload-Statistiken</h2>\r\n<p>Erstellt ein Diagramm, das die Menge der von einem bestimmten Benutzer über einen bestimmten Zeitraum hochgeladenen Daten anzeigt. Das Diagramm wird von einer tabellarischen Auflistung begleitet.</p><h2 class=\"fs-6\">Gesamt-Logins/Aufrufe</h2>\r\n<p>Erstellt ein Diagramm, das die Nutzung eines bestimmten Benutzers über einen bestimmten Zeitraum anzeigt. Das Diagramm zeigt die Anzahl der Logins (oder 'Aufrufe' des NAS) und wird von einer tabellarischen Auflistung begleitet.</p><h2 class=\"fs-6\">Gesamt-Datenverkehrsvergleich</h2>\r\n<p>Erstellt ein Diagramm, das die Menge der heruntergeladenen und hochgeladenen Daten über einen bestimmten Zeitraum vergleicht.</p><h2 class=\"fs-6\">Angemeldete Benutzer</h2>\r\n<p>Erstellt ein Diagramm, das die Anzahl der angemeldeten Benutzer über einen bestimmten Zeitraum anzeigt. Benutzer können nach Tag, Monat und Jahr gefiltert werden, um ein stundenweises Diagramm zu erstellen, oder nur nach Monat und Jahr (wählen Sie \"―\" im Tagesfeld), um die minimale und maximale Anzahl der angemeldeten Benutzer über den ausgewählten Monat grafisch darzustellen.</p>",
+  'helpPage::rephistory' => "Listet alle Aktivitäten auf, die an Management-Elementen durchgeführt wurden, und bietet Informationen <br>\r\nzu den Feldern Erstellt von, Erstellungsdatum sowie Aktualisierungsdatum und Aktualisiert von",
+  'helpPage::replastconnect' => 'Listet alle Anmeldeversuche am RADIUS-Server auf, sowohl Erfolgreiche als auch Fehlgeschlagene',
+  'helpPage::replogsboot' => "Der <strong>Boot-Log Anzeige</strong> ermöglicht die Überwachung des Betriebssystem-Boot-Logs, was dem Ausführen des <kbd>dmesg</kbd>-Befehls entspricht.\r\nSie können die Ansicht anpassen, indem Sie die Anzahl der Zeilen angeben und Filter anwenden, um die Ergebnisse zu verfeinern.",
+  'helpPage::replogsdaloradius' => "Der <strong>daloRADIUS-Log Anzeige</strong> ermöglicht die Überwachung der Logs von daloRADIUS.\r\nPassen Sie die Zeilenanzahl an und filtern Sie die Logs nach Queries, Notices, Inserts, oder Selects.",
+  'helpPage::replogsradius' => "Der <strong>freeRADIUS-Log-Anzeige</strong> ermöglicht die Überwachung der Event-Logs von freeRADIUS,\r\nmit anpassbarer Zeilenanzahl und verfügbaren Filtern für Nachrichtentypen wie 'Auth', 'Info' oder 'Error'.",
+  'helpPage::replogssystem' => "Der <strong>System-Log Anzeige</strong> ermöglicht die Überwachung von System-Logs, wie syslog und messages,\r\nmit anpassbarer Zeilenanzahl und optionalen Filtern zur Verfeinerung Ihrer Ansicht.",
+  'helpPage::repbatchdetails' => 'Zeigt Details zu einem bestimmten Batch an',
+  'helpPage::replogs' => "<h1 class=\"fs-5\">Logs</h1>\r\n<p>Der <strong>daloRADIUS-Log Anzeige</strong> ermöglicht die Überwachung der Logs von daloRADIUS.\r\nPassen Sie die Zeilenanzahl an und filtern Sie die Logs nach Queries, Notices, Inserts, oder Selects.</p>\r\n<p>Der <strong>freeRADIUS-Log-Anzeige</strong> ermöglicht die Überwachung der Event-Logs von freeRADIUS,\r\nmit anpassbarer Zeilenanzahl und verfügbaren Filtern für Nachrichtentypen wie 'Auth', 'Info' oder 'Error'.</p>\r\n<p>Der <strong>System-Log Anzeige</strong> ermöglicht die Überwachung von System-Logs, wie syslog und messages,\r\nmit anpassbarer Zeilenanzahl und optionalen Filtern zur Verfeinerung Ihrer Ansicht.</p>\r\n<p>Der <strong>Boot-Log Anzeige</strong> ermöglicht die Überwachung des Betriebssystem-Boot-Logs, was dem Ausführen des <kbd>dmesg</kbd>-Befehls entspricht.\r\nSie können die Ansicht anpassen, indem Sie die Anzahl der Zeilen angeben und Filter anwenden, um die Ergebnisse zu verfeinern.</p>",
+  'helpPage::repmain' => "<h1 class=\"fs-5\">Allgemeine Berichte</h1>\r\n<h2 class=\"fs-6\">Online-Benutzer</h2>\r\n<p>Zeigt eine Liste aller sich derzeit online befindlichen Benutzer an, indem die Accounting-Tabelle in der Datenbank überprüft wird. Die Überprüfung erfolgt für Benutzer, bei denen keine Endzeit (AcctStopTime) gesetzt ist. Es ist wichtig zu beachten, dass einige dieser Benutzer Stale-Sessions haben könnten, da NAS-Fehler beim Senden von Accounting-Stop-Paketen aufgetreten sind. Beachten Sie, dass dieser Reiter nur sichtbar ist, wenn es Benutzer gibt die online sind.</p>\r\n<h2 class=\"fs-6\">Letzte Verbindungsversuche</h2>\r\n<p>Zeigt eine Liste aller Access-Accept- und Access-Reject-Logins (Erfolgreiche und Fehlgeschlagene) für Benutzer an. Diese werden aus der postauth-Tabelle der Datenbank abgerufen, die in der Konfigurationsdatei von FreeRADIUS definiert sein muss, um das Logging zu aktivieren.</p>\r\n<h2 class=\"fs-6\">Top-Benutzer</h2>\r\n<p>Zeigt eine Liste der Top-N-Benutzer nach Bandbreitenverbrauch und genutzter Session-Zeit an.</p>\r\n<h1 class=\"fs-5\">Unterkategorien-Berichte</h1>\r\n<h2 class=\"fs-6\">Logs</h2>\r\n<p>Bietet Zugriff auf die Logs von daloRADIUS, FreeRADIUS, des Systems und der Boot-Logs.</p>\r\n<h2 class=\"fs-6\">Status</h2>\r\n<p>Bietet Informationen zum Serverstatus und zum Status der RADIUS-Komponenten.</p>",
+  'helpPage::repstatserver' => 'Bietet allgemeine Informationen über den Server selbst: CPU-Auslastung, Prozesse, Betriebszeit, Speichernutzung usw.',
+  'helpPage::repstatus' => "<h1 class=\"fs-5\">Status</h1>\r\n<h2 class=\"fs-6\">Serverstatus</h2>\r\n<p>Zeigt allgemeine Informationen über den Server an, einschließlich CPU-Auslastung, Anzahl der laufenden Prozesse, Betriebszeit, Speichernutzung und mehr.</p>\r\n<h2 class=\"fs-6\">RADIUS-Status</h2>\r\n<p>Zeigt allgemeine Informationen über den FreeRADIUS-Daemon und den MySQL-Datenbankserver an.</p>",
+  'helpPage::reptopusers' => 'Datensätze der Top-Benutzer, die unten aufgelistet sind, haben den höchsten Verbrauch an Session-Zeit oder Bandbreitennutzung. Auflistung der Benutzer der Kategorie: ',
+  'helpPage::reponline' => 'Die folgende Tabelle listet Benutzer auf, die derzeit mit dem System verbunden sind. Es ist durchaus möglich, dass es Stale-Sessions gibt, was bedeutet, dass Benutzer getrennt wurden, der NAS jedoch kein STOP-Accounting-Paket an den RADIUS-Server gesendet hat oder senden konnte.',
+  'helpPage::mnglistall' => 'Liste der Benutzer in der Datenbank',
+  'helpPage::mngsearch' => 'Suche nach Benutzer: ',
+  'helpPage::mngnew' => 'Geben Sie unten die Details für einen neuen Benutzer ein, der zur Datenbank hinzugefügt werden soll:<br/>',
+  'helpPage::mngedit' => 'Bearbeiten Sie die Benutzerdetails unten:<br/>',
+  'helpPage::mngdel' => 'Um einen Benutzereintrag aus der Datenbank zu entfernen, müssen Sie den Benutzernamen des Kontos angeben:<br/>',
+  'helpPage::mngbatch' => "Geben Sie unten die Details für neue Benutzer ein, die zur Datenbank hinzugefügt werden sollen.<br/>\r\nBeachten Sie, dass diese Einstellungen für alle Benutzer gelten, die Sie erstellen.<br/>",
+  'helpPage::mngnewquick' => "Der folgende Benutzer/die folgende Karte ist vom Typ Prepaid.<br/>\r\nDie in der Zeitgutschrift angegebene Zeit wird als Session-Timeout und Max-All-Session \r\nRADIUS-Attribute verwendet.",
+  'helpPage::acctusername' => "<h2 class=\"fs-6\">Benutzer-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions in der Datenbank, die einem bestimmten Benutzer zugeordnet sind.</p>",
+  'helpPage::acctdate' => "<h2 class=\"fs-6\">Datum-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions zwischen zwei angegebenen Daten für einen bestimmten Benutzer.</p>",
+  'helpPage::acctipaddress' => "<h2 class=\"fs-6\">IP-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions, die von einer bestimmten IP-Adresse stammen.</p>",
+  'helpPage::acctnasipaddress' => "<h2 class=\"fs-6\">NAS-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions, die von einer bestimmten NAS-IP-Adresse bearbeitet wurden.</p>",
+  'helpPage::acctactive' => "<h2 class=\"fs-6\">Aktive Accounting-Datensätze</h2>\r\n<p>Bietet Informationen, die für die Nachverfolgung aktiver oder abgelaufener Benutzer in der Datenbank nützlich sind, wie z. B. Benutzer mit einem Expiration- oder einem Max-All-Session-Attribut.</p>",
+  'helpPage::acctall' => "<h2 class=\"fs-6\">Alle Accounting-Datensätze</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions in der Datenbank.</p>",
+  'helpPage::acctcustom' => "<h2 class=\"fs-6\">Benutzerdefinierte Abfrage</h2>\r\n<p>Diese Funktion ermöglicht hochgradig anpassbare Abfragen auf der Datenbank und gibt Operatoren die Möglichkeit, die Datenabfrage präzise an ihre Bedürfnisse anzupassen. Sie können die Abfrageeinstellungen in der linken Seitenleiste optimieren, um die Datenextraktion zu verbessern.</p>\r\n<h2 class=\"fs-6\">Start- und Enddatum</h2>\r\n<p>Geben Sie das Start- und Enddatum an, um Daten innerhalb eines bestimmten Zeitraums abzurufen.</p>\r\n<h2 class=\"fs-6\">Bedingung</h2>\r\n<p>Definieren Sie das Datenbankfeld für Abgleichszwecke, das als Schlüssel fungiert. Wählen Sie zwischen exaktem Abgleich (\"equals\") oder teilweisem Abgleich (\"contains\") mithilfe des jeweiligen Operators. Vermeiden Sie die Verwendung von Platzhaltern wie \"*\", da der eingegebene Wert automatisch für die Suche formatiert wird (z. B. *Wert* oder %Wert%).</p>\r\n<h2 class=\"fs-6\">Abfrage-Accounting-Felder</h2>\r\n<p>Wählen Sie aus, welche Felder in der resultierenden Liste enthalten sein sollen.</p>\r\n<h2 class=\"fs-6\">Sortieren nach und Sortierart</h2>\r\n<p>Geben Sie das Feld an, nach dem Sie die Ergebnisse sortieren möchten, und wählen Sie zwischen aufsteigender oder absteigender Reihenfolge.</p>",
+  'helpPage::acctcustomquery' => "<h2 class=\"fs-6\">Benutzerdefinierte Abfrage</h2>\r\n<p>Diese Funktion ermöglicht hochgradig anpassbare Abfragen auf der Datenbank und gibt Operatoren die Möglichkeit, die Datenabfrage präzise an ihre Bedürfnisse anzupassen. Sie können die Abfrageeinstellungen in der linken Seitenleiste optimieren, um die Datenextraktion zu verbessern.</p>\r\n<h2 class=\"fs-6\">Start- und Enddatum</h2>\r\n<p>Geben Sie das Start- und Enddatum an, um Daten innerhalb eines bestimmten Zeitraums abzurufen.</p>\r\n<h2 class=\"fs-6\">Bedingung</h2>\r\n<p>Definieren Sie das Datenbankfeld für Abgleichszwecke, das als Schlüssel fungiert. Wählen Sie zwischen exaktem Abgleich (\"equals\") oder teilweisem Abgleich (\"contains\") mithilfe des jeweiligen Operators. Vermeiden Sie die Verwendung von Platzhaltern wie \"*\", da der eingegebene Wert automatisch für die Suche formatiert wird (z. B. *Wert* oder %Wert%).</p>\r\n<h2 class=\"fs-6\">Abfrage-Accounting-Felder</h2>\r\n<p>Wählen Sie aus, welche Felder in der resultierenden Liste enthalten sein sollen.</p>\r\n<h2 class=\"fs-6\">Sortieren nach und Sortierart</h2>\r\n<p>Geben Sie das Feld an, nach dem Sie die Ergebnisse sortieren möchten, und wählen Sie zwischen aufsteigender oder absteigender Reihenfolge.</p>",
+  'helpPage::acctmain' => "<h1 class=\"fs-5\">Allgemeines Accounting</h1><h2 class=\"fs-6\">Benutzer-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions in der Datenbank, die einem bestimmten Benutzer zugeordnet sind.</p><h2 class=\"fs-6\">Datum-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions zwischen zwei angegebenen Daten für einen bestimmten Benutzer.</p><h2 class=\"fs-6\">IP-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions, die von einer bestimmten IP-Adresse stammen.</p><h2 class=\"fs-6\">NAS-Accounting</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions, die von einer bestimmten NAS-IP-Adresse bearbeitet wurden.</p><h2 class=\"fs-6\">Alle Accounting-Datensätze</h2>\r\n<p>Bietet detaillierte Accounting-Informationen für alle Sessions in der Datenbank.</p><h2 class=\"fs-6\">Aktive Accounting-Datensätze</h2>\r\n<p>Bietet Informationen, die für die Nachverfolgung aktiver oder abgelaufener Benutzer in der Datenbank nützlich sind, wie z. B. Benutzer mit einem Expiration- oder einem Max-All-Session-Attribut.</p><h1 class=\"fs-5\">Benutzerdefinierte Abfrage</h1>\r\n<p>Bietet die flexibelste benutzerdefinierte Abfrage zur Ausführung auf der Datenbank. Sie können die Abfrageeinstellungen in der linken Seitenleiste nach Bedarf anpassen.</p><h1 class=\"fs-5\">Hotspots</h1>\r\n<p>Bietet Informationen zu verschiedenen verwalteten Hotspots, Vergleichen und anderen nützlichen Informationen.</p>",
+  'helpPage::accthotspotaccounting' => "\r\n    Bietet vollständige Accounting-Informationen für alle Sessions, die von diesem spezifischen Hotspot stammen.\r\n    Diese Liste wird erstellt, indem nur die Datensätze in der radacct-Tabelle mit dem Feld CalledStationId aufgelistet werden,\r\n    das mit einem MAC-Adress-Eintrag eines Hotspots in der Hotspot-Management Datenbank übereinstimmt.\r\n<br/>\r\n",
+  'helpPage::accthotspotcompare' => "<h1 class=\"fs-5\">Hotspot-Vergleich</h1>\r\n<h2 class=\"fs-6\">Grundlegende Informationen</h2>\r\n<p>Dieser Abschnitt bietet grundlegende Accounting-Informationen zum Vergleich aller aktiven Hotspots, die in der Datenbank gefunden wurden. Folgende Accounting-Informationen sind enthalten:\r\n<ul>\r\n<li>Hotspot-Name: Der Name des Hotspots</li>\r\n<li>Einzigartige Benutzer: Die Anzahl der Benutzer, die sich nur über diesen Hotspot angemeldet haben</li>\r\n<li>Gesamtaufrufe: Die Gesamtzahl der Anmeldungen, die von diesem Hotspot aus durchgeführt wurden (Einzigartige und nicht-Einzigartige)</li>\r\n<li>Durchschnittliche Zeit: Die durchschnittliche Zeit, die ein Benutzer an diesem Hotspot verbracht hat</li>\r\n<li>Gesamtzeit: Die akkumulierte Zeit, die alle Benutzer an diesem Hotspot verbracht haben</li>\r\n</ul>\r\n</p>\r\n<h2 class=\"fs-6\">Grafiken</h2>\r\n<p>\r\nDieser Abschnitt bietet grafische Vergleiche für die verschiedenen Hotspots. Folgende Grafiken sind verfügbar:\r\n<ul>\r\n<li>Verteilung der einzigartigen Benutzer pro Hotspot</li>\r\n<li>Verteilung der Aufrufe pro Hotspot</li>\r\n<li>Verteilung der Nutzungszeit pro Hotspot</li>\r\n</ul>\r\n</p>",
+  'helpPage::accthotspot' => "\r\n<h200><b>Hotspot-Accounting</b></h200> –\r\n    Bietet vollständige Accounting-Informationen für alle Sessions, die von diesem spezifischen Hotspot stammen.\r\n<br/>\r\n<h200><b>Hotspot-Vergleich</b></h200> –\r\n    Bietet grundlegende Accounting-Informationen zum Vergleich aller aktiven Hotspots, die in der Datenbank gefunden wurden.\r\n    Zeigt grafische Darstellungen verschiedener Vergleiche an.\r\n<br/>\r\n",
+  'helpPage::acctmaintenance' => "<h2 class=\"fs-6\">Stale-Sessions bereinigen</h2>\r\n<p>Stale-Sessions entstehen oft, wenn der NAS kein Accounting-STOP-Protokoll für die Benutzer-Session liefern kann. Dies führt zu einer offenen Stale-Session in den Accounting-Datensätzen, die einen falschen Eintrag eines angemeldeten Benutzers vortäuscht und zu falsch-positiven Ergebnissen führt.</p>\r\n<h2 class=\"fs-6\">Accounting-Datensätze löschen</h2>\r\n<p>Auf dieser Seite können Accounting-Datensätze aus der Datenbank gelöscht werden. Es wird empfohlen, nur überwachten Administratoren den Zugriff auf diese Seite zu gestatten, da diese Aktion ohne sorgfältige Überlegung unklug sein könnte.</p>",
+  'helpPage::giseditmap' => "<h1 class=\"fs-5\">Karte bearbeiten</h1>\r\n<p>In diesem Modus können Sie Hotspots durch Klicken auf die Karte hinzufügen oder durch Klicken auf ein Hotspot-Symbol entfernen.</p>\r\n<h2 class=\"fs-6\">Hotspot hinzufügen</h2>\r\n<p>Um einen Hotspot hinzuzufügen, klicken Sie auf eine freie Stelle auf der Karte. Sie werden aufgefordert, den Namen und die MAC-Adresse des Hotspots anzugeben. Diese Angaben sind entscheidend, um den Hotspot in der Accounting-Tabelle zu identifizieren. Stellen Sie sicher, dass Sie die korrekte MAC-Adresse angeben!</p>\r\n<h2 class=\"fs-6\">Hotspot löschen</h2>\r\n<p>Um einen Hotspot zu löschen, klicken Sie einfach auf das Hotspot-Symbol und bestätigen Sie das Löschen aus der Datenbank.</p>",
+  'helpPage::gisviewmap' => "<h1 class=\"fs-5\">Karte anzeigen</h1>\r\n<p>In diesem Modus können Sie Hotspots anzeigen, die als Symbole auf der Karte dargestellt sind.</p>\r\n<p>Durch Klicken auf einen Hotspot können Sie detailliertere Informationen darüber abrufen, einschließlich Kontaktdaten und anderer relevanter Details.</p>",
+  'helpPage::gismain' => "<p>Das <strong>GIS-Feature</strong> bietet visuelle Kartendarstellungen von Hotspot-Standorten weltweit.</p>\r\n<p>Beim Hinzufügen eines neuen Hotspots können Sie dessen geographische Position durch Angabe der Breiten- und Längengrade festlegen, die zur genauen Lokalisierung auf der Karte verwendet werden.</p>\r\n<p>Das GIS-Feature bietet zwei verschiedene Betriebsmodi:</p>\r\n<ul>\r\n    <li>Im Modus <strong>Karte anzeigen</strong> können Sie die Weltkarte erkunden und die aktuellen Standorte aller Hotspots in der Datenbank durch einfaches Klicken auf deren Symbole anzeigen;</li>\r\n    <li>Im Modus <strong>Karte bearbeiten</strong> können Sie neue Hotspots durch Linksklick auf eine freie Stelle auf der Karte hinzufügen oder bestehende Hotspots durch Linksklick auf deren Symbole entfernen.</li>\r\n</ul>",
+  'maintenance::title' => 'Wartung offener Sitzungen',
+  'maintenance::history' => 'Abrechnungsverlauf löschen (alle Datensätze)',
+  'maintenance::help' => '<h2 class="fs-6">Vor dem Start</h2><p>Ein offener Abrechnungsdatensatz ist nicht zwangsläufig veraltet. Dieses Werkzeug prüft weder die Benutzeraktivität noch die Erreichbarkeit des NAS.</p><h2 class="fs-6">Aktionen</h2><ul><li><strong>Sitzungen schließen</strong> behält die erfasste Nutzung bei und markiert die ausgewählten Zeilen mit <code>Admin-Reset</code> als geschlossen. Benutzer werden dadurch nicht vom NAS getrennt.</li><li><strong>Datensätze löschen</strong> entfernt die ausgewählten offenen Zeilen und deren Nutzungsdaten dauerhaft.</li></ul><h2 class="fs-6">Umfang und Bestätigung</h2><p>Der Abgleich des Benutzernamens erfolgt exakt gemäß der Kollation der Datenbank. Ein Datum trifft Sitzungen, die vor dem Tagesbeginn dieses Datums in der Zeitzone der Abrechnungsdatenbank bzw. des Servers gestartet wurden.</p><p>Zeigen Sie jeden Vorgang vor der Bestätigung in der Vorschau an. Eine Vorschau enthält höchstens 100 Zeilen, läuft nach 10 Minuten ab und kann einmal verwendet werden. Geänderte oder nicht mehr zulässige Zeilen werden übersprungen.</p>',
+  'maintenance::close' => 'Sitzungen schließen',
+  'maintenance::delete' => 'Datensätze löschen',
+  'maintenance::openWarning' => 'Offene Sitzungen können noch aktiv sein.',
+  'maintenance::openHelp' => 'Berechtigt sind nur Datensätze mit fehlender Stoppzeit oder einer historischen Stoppzeit mit dem Wert null. Eine Erkennung von Inaktivität wird nicht durchgeführt.',
+  'maintenance::dateHelp' => 'Der Datumsumfang bedeutet: Sitzungsstart VOR dem ausgewählten Datum, ausschließlich um 00:00:00 in der Zeitzone der Abrechnungsdatenbank bzw. des Servers (nicht in der Zeitzone Ihres Browsers). Dies ist keine Grenze für die letzte Aktivität.',
+  'maintenance::selectTitle' => 'Sitzungen auswählen',
+  'maintenance::scope' => 'Umfang auswählen',
+  'maintenance::username' => 'Benutzername',
+  'maintenance::date' => 'Sitzungsstart vor Datum',
+  'maintenance::value' => 'Benutzername oder Datum (YYYY-MM-DD)',
+  'maintenance::filterHelp' => 'Eine Änderung dieses Filters erfordert eine neue Vorschau.',
+  'maintenance::filterDetails' => 'Der Abgleich des Benutzernamens folgt der Sortierung der Abrechnungsdatenbank; eine Suche mit Platzhaltern wird nicht unterstützt.',
+  'maintenance::preview' => 'Übereinstimmende Datensätze in der Vorschau anzeigen',
+  'maintenance::previewTitle' => 'Vorschau',
+  'maintenance::previewDetails' => 'Vorschaudetails',
+  'maintenance::count' => '%d übereinstimmende Datensätze zum Zeitpunkt der Zählung; %d Datensätze in dieser Vorschau. Höchstens %d pro Vorgang, nach Abrechnungs-ID sortiert. Nur angezeigte Datensätze können geändert werden. Für ein weiteres Paket die Vorschau wiederholen; die Anzahl kann sich während der Abrechnungsaktualisierungen ändern.',
+  'maintenance::concurrency' => 'Die Bestätigung läuft nach 10 Minuten ab und kann nur einmal verwendet werden. Datensätze, die durch Interim-/Stop-Aktualisierungen geändert wurden oder nicht mehr berechtigt sind, werden übersprungen. Neu passende Datensätze werden diesem Vorgang niemals hinzugefügt.',
+  'maintenance::id' => 'Abrechnungs-ID',
+  'maintenance::nas' => 'NAS-Adresse',
+  'maintenance::start' => 'Sitzungsstart',
+  'maintenance::activity' => 'Erfasster Aktualisierungszeitpunkt',
+  'maintenance::seconds' => 'Erfasste Sekunden',
+  'maintenance::input' => 'Erfasste Eingangsbytes',
+  'maintenance::output' => 'Erfasste Ausgangsbytes',
+  'maintenance::activityHelp' => 'Der Aktualisierungszeitpunkt wird nur angezeigt, wenn das Abrechnungsschema acctupdatetime bereitstellt. Fehlende Werte werden als Gedankenstrich angezeigt. Diese Datenbankwerte belegen weder Inaktivität noch die Erreichbarkeit des NAS.',
+  'maintenance::empty' => 'Keine passenden offenen Datensätze. Es wurde nichts geändert.',
+  'maintenance::result' => '%s: %d tatsächlich betroffen, %d geänderte oder nicht mehr berechtigte Datensätze übersprungen, %d fehlgeschlagen. Vor jedem weiteren Vorgang erneut eine Vorschau anzeigen.',
+  'maintenance::invalid' => 'Ungültige Anfrage, ungültiger Filter oder CSRF-Token oder abgelaufene Bestätigung. Es wurde nichts geändert. Erstellen Sie eine neue Vorschau.',
+  'maintenance::error' => 'Abrechnungsdatensätze können nicht gelesen werden. Es wurde kein Vorgang ausgeführt.',
 ];
-
-$l['button']['ListUsers'] = "Benutzer auflisten";
-$l['button']['ListBatches'] = "Batches auflisten";
-$l['button']['RemoveBatch'] = "Batch entfernen";
-$l['button']['ImportUsers'] = "Benutzer importieren";
-$l['button']['NewUser'] = "Neuer Benutzer";
-$l['button']['NewUserQuick'] = "Neuer Benutzer (schnell)";
-$l['button']['BatchAddUsers'] = "Benutzer batchweise hinzufügen";
-$l['button']['EditUser'] = "Benutzer bearbeiten";
-$l['button']['SearchUsers'] = "Benutzer suchen";
-$l['button']['RemoveUsers'] = "Benutzer entfernen";
-$l['button']['ListHotspots'] = "Hotspots auflisten";
-$l['button']['NewHotspot'] = "Neuer Hotspot";
-$l['button']['EditHotspot'] = "Hotspot bearbeiten";
-$l['button']['RemoveHotspot'] = "Hotspot entfernen";
-
-$l['button']['ListIPPools'] = "IP-Pools auflisten";
-$l['button']['NewIPPool'] = "Neuer IP-Pool";
-$l['button']['EditIPPool'] = "IP-Pool bearbeiten";
-$l['button']['RemoveIPPool'] = "IP-Pool entfernen";
-
-$l['button']['ListNAS'] = "NAS auflisten";
-$l['button']['NewNAS'] = "Neuer NAS";
-$l['button']['EditNAS'] = "NAS bearbeiten";
-$l['button']['RemoveNAS'] = "NAS entfernen";
-$l['button']['ListHG'] = "HuntGroups auflisten";
-$l['button']['NewHG'] = "Neue HuntGroup";
-$l['button']['EditHG'] = "HuntGroup bearbeiten";
-$l['button']['RemoveHG'] = "HuntGroup entfernen";
-$l['button']['ListUserGroup'] = "Benutzergruppen-Mappings auflisten";
-$l['button']['ListUsersGroup'] = "Benutzers Gruppen-Mappings auflisten";
-$l['button']['NewUserGroup'] = "Benutzergruppen-Mapping erstellen";
-$l['button']['EditUserGroup'] = "Benutzergruppen-Mapping bearbeiten";
-$l['button']['RemoveUserGroup'] = "Benutzergruppen-Mapping entfernen";
-
-$l['button']['ListProfiles'] = "Profile auflisten";
-$l['button']['NewProfile'] = "Neues Profil";
-$l['button']['EditProfile'] = "Profil bearbeiten";
-$l['button']['DuplicateProfile'] = "Profil duplizieren";
-$l['button']['RemoveProfile'] = "Profil entfernen";
-
-
-
-$l['button']['UserAccounting'] = "Benutzer-Accounting";
-$l['button']['IPAccounting'] = "IP-Accounting";
-$l['button']['NASIPAccounting'] = "NAS-IP-Accounting";
-$l['button']['NASIPAccountingOnlyActive'] = "Nur Aktive anzeigen";
-$l['button']['DateAccounting'] = "Datum-Accounting";
-$l['button']['AllRecords'] = "Alle Datensätze";
-$l['button']['ActiveRecords'] = "Aktive Datensätze";
-
-$l['button']['PlanUsage'] = "Tarifnutzung";
-
-$l['button']['OnlineUsers'] = "Benutzer online";
-$l['button']['LastConnectionAttempts'] = "Letzte Verbindungsversuche";
-$l['button']['TopUser'] = "Top-Benutzer";
-$l['button']['History'] = "Verlauf";
-
-$l['button']['ServerStatus'] = "Server Status";
-$l['button']['ServicesStatus'] = "Services Status";
-
-$l['button']['daloRADIUSLog'] = "daloRADIUS-Log";
-$l['button']['RadiusLog'] = "Radius-Log";
-$l['button']['SystemLog'] = "System-Log";
-$l['button']['BootLog'] = "Boot-Log";
-
-$l['button']['UserLogins'] = "Benutzer-Logins";
-$l['button']['UserDownloads'] = "Benutzer-Downloads";
-$l['button']['UserUploads'] = "Benutzer-Uploads";
-$l['button']['TotalLogins'] = "Gesamt-Logins";
-$l['button']['TotalTraffic'] = "Gesamter Traffic";
-$l['button']['Users'] = "Angemeldete Benutzer";
-
-$l['button']['ViewMAP'] = "Karte anzeigen";
-$l['button']['EditMAP'] = "Karte bearbeiten";
-$l['button']['RegisterGoogleMapsAPI'] = "Google-Maps-API registrieren";
-
-$l['button']['UserSettings'] = "Benutzereinstellungen";
-$l['button']['DatabaseSettings'] = "Datenbankeinstellungen";
-$l['button']['LanguageSettings'] = "Spracheinstellungen";
-$l['button']['LoggingSettings'] = "Loggingeinstellungen";
-$l['button']['InterfaceSettings'] = "Interfaceeinstellungen";
-
-$l['button']['ReAssignPlanProfiles'] = "Tarifprofile neu zuweisen";
-
-$l['button']['TestUserConnectivity'] = "Benutzerverbindung testen";
-$l['button']['DisconnectUser'] = "Benutzer trennen";
-
-$l['button']['ManageBackups'] = "Backups verwalten";
-$l['button']['CreateBackups'] = "Backups erstellen";
-
-$l['button']['ListOperators'] = "Operatoren auflisten";
-$l['button']['NewOperator'] = "Neuer Operator";
-$l['button']['EditOperator'] = "Operator bearbeiten";
-$l['button']['RemoveOperator'] = "Operator entfernen";
-
-$l['button']['ProcessQuery'] = "Abfrage verarbeiten";
-
-
-
-/* ********************************************************************************** */
-
-
-/* **********************************************************************************
- * Titles
- * The text related to all the title headers in captions,tables and tabbed layout text
- ************************************************************************************/
-
-$l['title']['ImportUsers'] = "Benutzer importieren";
-
-
-$l['title']['Dashboard'] = "Dashboard";
-$l['title']['DashboardAlerts'] = "Benachrichtigungen";
-
-$l['title']['Invoice'] = "Rechnung";
-$l['title']['Invoices'] = "Rechnungen";
-$l['title']['InvoiceRemoval'] = "Rechnung entfernen";
-$l['title']['Payments'] = "Zahlungen";
-$l['title']['Items'] = "Posten";
-
-$l['title']['PayTypeInfo'] = "Informationen zur Zahlungsart";
-$l['title']['PaymentInfo'] = "Zahlungsinformationen";
-
-
-$l['title']['RateInfo'] = "Tarifsatz-Informationen";
-$l['title']['PlanInfo'] = "Tarif-Informationen";
-$l['title']['TimeSettings'] = "Zeiteinstellungen";
-$l['title']['BandwidthSettings'] = "Bandbreiteneinstellungen";
-$l['title']['PlanRemoval'] = "Tarif entfernen";
-
-$l['title']['BatchRemoval'] = "Batch-Entfernung";
-
-$l['title']['Backups'] = "Backups";
-$l['title']['FreeRADIUSTables'] = "FreeRADIUS-Tabellen";
-$l['title']['daloRADIUSTables'] = "daloRADIUS-Tabellen";
-
-$l['title']['IPPoolInfo'] = "IP-Pool Informationen";
-
-$l['title']['BusinessInfo'] = "Geschäftsinformationen";
-
-$l['title']['CleanupRecordsByUsername'] = "Nach Benutzername";
-$l['title']['CleanupRecordsByDate'] = "Nach Datum";
-$l['title']['DeleteRecords'] = "Datensätze löschen";
-
-$l['title']['RealmInfo'] = "Realm-Informationen";
-
-$l['title']['ProxyInfo'] = "Proxy-Informationen";
-
-$l['title']['VendorAttribute'] = "Hersteller-Attribut";
-
-$l['title']['AccountRemoval'] = "Konto entfernen";
-$l['title']['AccountInfo'] = "Kontoinformationen";
-
-$l['title']['Profiles'] = "Profile";
-$l['title']['ProfileInfo'] = "Profil-Informationen";
-
-$l['title']['GroupInfo'] = "Gruppeninformationen";
-$l['title']['GroupAttributes'] = "Gruppen-Attribute";
-
-$l['title']['NASInfo'] = "NAS-Informationen";
-$l['title']['NASAdvanced'] = "Erweiterte NAS-Einstellungen";
-$l['title']['HGInfo'] = "HuntGroup-Informationen";
-$l['title']['UserInfo'] = "Benutzerinformationen";
-$l['title']['BillingInfo'] = "Abrechnungsinformationen";
-
-$l['title']['Attributes'] = "Attribute";
-$l['title']['ProfileAttributes'] = "Profil Attribute";
-
-$l['title']['HotspotInfo'] = "Hotspot-Informationen";
-$l['title']['HotspotRemoval'] = "Hotspot entfernen";
-
-$l['title']['ContactInfo'] = "Kontaktinformationen";
-
-$l['title']['Plan'] = "Tarif";
-
-$l['title']['Profile'] = "Profil";
-$l['title']['Groups'] = "Gruppen";
-$l['title']['RADIUSCheck'] = "Check-Attribute";
-$l['title']['RADIUSReply'] = "Reply-Attribute";
-
-$l['title']['Settings'] = "Einstellungen";
-$l['title']['DatabaseSettings'] = "Datenbankeinstellungen";
-$l['title']['DatabaseTables'] = "Datenbank-Tabellen";
-$l['title']['AdvancedSettings'] = "Erweiterte Einstellungen";
-
-$l['title']['Advanced'] = "Erweitert";
-$l['title']['Optional'] = "Optional";
-
-/* ********************************************************************************** */
-
-/* **********************************************************************************
- * Graphs
- * General graphing text
- ************************************************************************************/
-$l['graphs']['Day'] = "Tag";
-$l['graphs']['Month'] = "Monat";
-$l['graphs']['Year'] = "Jahr";
-$l['graphs']['Jan'] = "Januar";
-$l['graphs']['Feb'] = "Februar";
-$l['graphs']['Mar'] = "März";
-$l['graphs']['Apr'] = "April";
-$l['graphs']['May'] = "Mai";
-$l['graphs']['Jun'] = "Juni";
-$l['graphs']['Jul'] = "Juli";
-$l['graphs']['Aug'] = "August";
-$l['graphs']['Sep'] = "September";
-$l['graphs']['Oct'] = "Oktober";
-$l['graphs']['Nov'] = "November";
-$l['graphs']['Dec'] = "Dezember";
-
-
-/* ********************************************************************************** */
-
-/* **********************************************************************************
- * Text
- * General text information that is used through-out the pages
- ************************************************************************************/
-
-$l['text']['LoginRequired'] = "Login erforderlich";
-$l['text']['LoginPlease'] = "Bitte anmelden";
-
-/* ********************************************************************************** */
-
-
-
-/* **********************************************************************************
- * Contact Info
- * Related to all contact info text, user info, hotspot owner contact information etc
- ************************************************************************************/
-
-$l['ContactInfo']['FirstName'] = "Vorname";
-$l['ContactInfo']['LastName'] = "Nachname";
-$l['ContactInfo']['Email'] = "E-Mail";
-$l['ContactInfo']['Department'] = "Abteilung";
-$l['ContactInfo']['WorkPhone'] = "Telefon (geschäftlich)";
-$l['ContactInfo']['HomePhone'] = "Telefon (privat)";
-$l['ContactInfo']['Phone'] = "Telefon";
-$l['ContactInfo']['MobilePhone'] = "Telefon (mobil)";
-$l['ContactInfo']['Notes'] = "Notizen";
-$l['ContactInfo']['EnableUserUpdate'] = "Benutzeraktualisierung erlauben";
-$l['ContactInfo']['EnablePortalLogin'] = "Portal-Login erlauben";
-$l['ContactInfo']['PortalLoginPassword'] = "Portal-Login Passwort";
-
-$l['ContactInfo']['OwnerName'] = "Inhabername";
-$l['ContactInfo']['OwnerEmail'] = "E-Mail des Inhabers";
-$l['ContactInfo']['ManagerName'] = "Name des Vorgesetzten";
-$l['ContactInfo']['ManagerEmail'] = "E-Mail des Vorgesetzten";
-$l['ContactInfo']['Company'] = "Firma";
-$l['ContactInfo']['Address'] = "Adresse";
-$l['ContactInfo']['City'] = "Stadt";
-$l['ContactInfo']['State'] = "Bundesland";
-$l['ContactInfo']['Country'] = "Land";
-$l['ContactInfo']['Zip'] = "Postleitzahl";
-$l['ContactInfo']['Phone1'] = "Telefon 1";
-$l['ContactInfo']['Phone2'] = "Telefon 2";
-$l['ContactInfo']['HotspotType'] = "Hotspot-Typ";
-$l['ContactInfo']['CompanyWebsite'] = "Firmenwebseite";
-$l['ContactInfo']['CompanyPhone'] = "Firmentelefon";
-$l['ContactInfo']['CompanyEmail'] = "Firmen E-Mail";
-$l['ContactInfo']['CompanyContact'] = "Firmenkontakt";
-
-$l['ContactInfo']['PlanName'] = "Tarifname";
-$l['ContactInfo']['ContactPerson'] = "Ansprechpartner";
-$l['ContactInfo']['PaymentMethod'] = "Zahlungsart";
-$l['ContactInfo']['Cash'] = "Barzahlung";
-$l['ContactInfo']['CreditCardNumber'] = "Kreditkartennummer";
-$l['ContactInfo']['CreditCardName'] = "Name auf der Kreditkarte";
-$l['ContactInfo']['CreditCardVerificationNumber'] = "Prüfnummer der Kreditkarte";
-$l['ContactInfo']['CreditCardType'] = "Kreditkartenart";
-$l['ContactInfo']['CreditCardExpiration'] = "Ablaufdatum der Kreditkarte";
-
-/* ********************************************************************************** */
-
-$l['Intro']['configdashboard.php'] = "Dashboard-Einstellungen";
-
-
-
-$l['Intro']['paymenttypesmain.php'] = "Zahlungsarten-Seite";
-$l['Intro']['paymenttypesdel.php'] = "Zahlungsart-Eintrag löschen";
-$l['Intro']['paymenttypesedit.php'] = "Zahlungsart-Details bearbeiten";
-$l['Intro']['paymenttypeslist.php'] = "Zahlungsarten-Tabelle";
-$l['Intro']['paymenttypesnew.php'] = "Neuer Zahlungsart-Eintrag";
-$l['Intro']['paymentslist.php'] = "Zahlungen-Tabelle";
-$l['Intro']['paymentsmain.php'] = "Zahlungen-Seite";
-$l['Intro']['paymentsdel.php'] = "Zahlungseintrag löschen";
-$l['Intro']['paymentsedit.php'] = "Zahlungsdetails bearbeiten";
-$l['Intro']['paymentsnew.php'] = "Neuer Zahlungseintrag";
-
-
-$l['Intro']['billhistorymain.php'] = "Abrechnungsverlauf";
-$l['Intro']['msgerrorpermissions.php'] = "Fehler";
-
-$l['Intro']['repnewusers.php'] = "Neue Benutzer auflisten";
-
-$l['Intro']['mngradproxys.php'] = "Proxy-Management";
-$l['Intro']['mngradproxysnew.php'] = "Neuer Proxy";
-$l['Intro']['mngradproxyslist.php'] = "Proxy auflisten";
-$l['Intro']['mngradproxysedit.php'] = "Proxy bearbeiten";
-$l['Intro']['mngradproxysdel.php'] = "Proxy entfernen";
-
-$l['Intro']['mngradrealms.php'] = "Realm-Management";
-$l['Intro']['mngradrealmsnew.php'] = "Neuer Realm";
-$l['Intro']['mngradrealmslist.php'] = "Realm auflisten";
-$l['Intro']['mngradrealmsedit.php'] = "Realm bearbeiten";
-$l['Intro']['mngradrealmsdel.php'] = "Realm entfernen";
-
-$l['Intro']['mngradattributes.php'] = "Hersteller-Attribute-Management";
-$l['Intro']['mngradattributeslist.php'] = "Hersteller-Attribute auflisten";
-$l['Intro']['mngradattributesnew.php'] = "Neue Hersteller-Attribute";
-$l['Intro']['mngradattributesedit.php'] = "Hersteller-Attribute bearbeiten";
-$l['Intro']['mngradattributessearch.php'] = "Attribute suchen";
-$l['Intro']['mngradattributesdel.php'] = "Hersteller-Attribute entfernen";
-$l['Intro']['mngradattributesimport.php'] = "Herstellerwörterbuch importieren";
-$l['Intro']['mngimportusers.php'] = "Benutzer importieren";
-
-
-$l['Intro']['acctactive.php'] = "Accounting: Aktive Datensätze";
-$l['Intro']['acctall.php'] = "Accounting: Alle Benutzer";
-$l['Intro']['acctdate.php'] = "Accounting: Nach Datum sortiert";
-$l['Intro']['accthotspot.php'] = "Hotspot-Accounting";
-$l['Intro']['acctipaddress.php'] = "IP-Accounting";
-$l['Intro']['accthotspotcompare.php'] = "Hotspot-Vergleich";
-$l['Intro']['acctmain.php'] = "Accounting-Seite";
-$l['Intro']['acctplans.php'] = "Accounting: Tarife";
-$l['Intro']['acctnasipaddress.php'] = "NAS-IP-Accounting";
-$l['Intro']['acctusername.php'] = "Benutzer-Accounting";
-$l['Intro']['acctcustom.php'] = "Benutzerdefiniertes Accounting";
-$l['Intro']['acctcustomquery.php'] = "Benutzerdefinierte Abfrage für Accounting";
-$l['Intro']['acctmaintenance.php'] = "Wartung der Accounting-Datensätze";
-$l['Intro']['acctmaintenancecleanup.php'] = "Stale-Connections bereinigen";
-$l['Intro']['acctmaintenancedelete.php'] = "Accounting-Datensätze löschen";
-
-$l['Intro']['billmain.php'] = "Abrechnungsseite";
-$l['Intro']['ratesmain.php'] = "Tarifsatz-Abrechnungsseite";
-$l['Intro']['billratesdate.php'] = "Prepaid-Tarifsatz-Accounting";
-$l['Intro']['billratesdel.php'] = "Tarifsatz-Eintrag löschen";
-$l['Intro']['billratesedit.php'] = "Tarifsatz-Details bearbeiten";
-$l['Intro']['billrateslist.php'] = "Tarifsatz-Tabelle";
-$l['Intro']['billratesnew.php'] = "Neuer Tarifsatz-Eintrag";
-
-$l['Intro']['paypalmain.php'] = "PayPal-Transaktionsseite";
-$l['Intro']['billpaypaltransactions.php'] = "PayPal-Transaktionsseite";
-
-$l['Intro']['billhistoryquery.php'] = "Abrechnungsverlauf";
-
-$l['Intro']['billinvoice.php'] = "Rechnungsstellung";
-$l['Intro']['billinvoicedel.php'] = "Rechnungseintrag löschen";
-$l['Intro']['billinvoiceedit.php'] = "Rechnung bearbeiten";
-$l['Intro']['billinvoicelist.php'] = "Rechnungen auflisten";
-$l['Intro']['billinvoicereport.php'] = "Rechnungsbericht";
-$l['Intro']['billinvoicenew.php'] = "Neue Rechnung";
-
-$l['Intro']['billplans.php'] = "Abrechnungstarife-Seite";
-$l['Intro']['billplansdel.php'] = "Tarif-Eintrag löschen";
-$l['Intro']['billplansedit.php'] = "Tarif-Details bearbeiten";
-$l['Intro']['billplanslist.php'] = "Tarif-Tabelle";
-$l['Intro']['billplansnew.php'] = "Neuer Tarif-Eintrag";
-
-$l['Intro']['billpos.php'] = "Abrechnung: Point of Sales Seite";
-$l['Intro']['billposdel.php'] = "Benutzer löschen";
-$l['Intro']['billposedit.php'] = "Benutzer bearbeiten";
-$l['Intro']['billposlist.php'] = "Benutzer auflisten";
-$l['Intro']['billposnew.php'] = "Neuer Benutzer";
-
-$l['Intro']['giseditmap.php'] = "Modus: Karte bearbeiten";
-$l['Intro']['gismain.php'] = "GIS-Kartierung";
-$l['Intro']['gisviewmap.php'] = "Modus: Karte anzeigen";
-
-$l['Intro']['graphmain.php'] = "Nutzungsdiagramme";
-$l['Intro']['graphsalltimetrafficcompare.php'] = "Gesamter Datenverkehrsvergleich";
-$l['Intro']['graphsalltimelogins.php'] = "Gesamt-Logins";
-$l['Intro']['graphsloggedusers.php'] = "Angemeldete Benutzer";
-$l['Intro']['graphsoveralldownload.php'] = "Benutzer-Downloads";
-$l['Intro']['graphsoveralllogins.php'] = "Benutzer-Logins";
-$l['Intro']['graphsoverallupload.php'] = "Benutzer-Uploads";
-
-$l['Intro']['rephistory.php'] = "Aktionsverlauf";
-$l['Intro']['replastconnect.php'] = "Letzte Verbindungsversuche";
-$l['Intro']['repstatradius.php'] = "Daemon-Informationen";
-$l['Intro']['repstatserver.php'] = "Serverstatus und -informationen";
-$l['Intro']['reponline.php'] = "Online-Benutzer auflisten";
-$l['Intro']['replogssystem.php'] = "System-Log Anzeige";
-$l['Intro']['replogsradius.php'] = "freeRADIUS-Log-Anzeige";
-$l['Intro']['replogsdaloradius.php'] = "daloRADIUS-Log Anzeige";
-$l['Intro']['replogsboot.php'] = "Boot-Log Anzeige";
-$l['Intro']['replogs.php'] = "Logs";
-$l['Intro']['rephb.php'] = "Heartbeat";
-$l['Intro']['rephbdashboard.php'] = "daloRADIUS-NAS-Dashboard";
-$l['Intro']['repbatch.php'] = "Batch";
-$l['Intro']['mngbatchlist.php'] = "Batch-Sessions auflisten";
-$l['Intro']['repbatchlist.php'] = "Batch-Benutzer auflisten";
-$l['Intro']['repbatchdetails.php'] = "Batch-Details";
-
-$l['Intro']['rephsall.php'] = "Hotspots auflisten";
-$l['Intro']['repmain.php'] = "Berichteseite";
-$l['Intro']['repstatus.php'] = "Statusseite";
-$l['Intro']['reptopusers.php'] = "Top-Benutzer";
-
-$l['Intro']['mngbatchdel.php'] = "Batch-Sessions löschen";
-
-$l['Intro']['mngdel.php'] = "Benutzer entfernen";
-$l['Intro']['mngedit.php'] = "Benutzerdetails bearbeiten";
-$l['Intro']['mnglistall.php'] = "Benutzer auflisten";
-$l['Intro']['mngmain.php'] = "Benutzer- und Hotspot-Management";
-$l['Intro']['mngbatch.php'] = "Batch-Benutzer-Management";
-$l['Intro']['mngnew.php'] = "Neuer Benutzer";
-$l['Intro']['mngnewquick.php'] = "Benutzer schnell anlegen";
-$l['Intro']['mngsearch.php'] = "Benutzer suchen";
-
-$l['Intro']['mnghsdel.php'] = "Hotspots entfernen";
-$l['Intro']['mnghsedit.php'] = "Hotspot-Details bearbeiten";
-$l['Intro']['mnghslist.php'] = "Hotspots auflisten";
-$l['Intro']['mnghsnew.php'] = "Neuer Hotspot";
-
-$l['Intro']['mngradusergroupdel.php'] = "Benutzergruppen-Mapping entfernen";
-$l['Intro']['mngradusergroup.php'] = "Benutzergruppen-Management";
-$l['Intro']['mngradusergroupnew.php'] = "Neues Benutzergruppen-Mapping";
-$l['Intro']['mngradusergrouplist'] = "Benutzergruppen-Mappings in der Datenbank";
-$l['Intro']['mngradusergrouplistuser'] = "Benutzergruppen-Mappings in der Datenbank";
-$l['Intro']['mngradusergroupedit'] = "Bearbeite Benutzergruppen-Mapping für Benutzer:";
-
-$l['Intro']['mngradippool.php'] = "IP-Pool-Management";
-$l['Intro']['mngradippoolnew.php'] = "Neuer IP-Pool";
-$l['Intro']['mngradippoollist.php'] = "IP-Pools auflisten";
-$l['Intro']['mngradippooledit.php'] = "IP-Pool bearbeiten";
-$l['Intro']['mngradippooldel.php'] = "IP-Pool entfernen";
-
-$l['Intro']['mngradnas.php'] = "NAS-Management";
-$l['Intro']['mngradnasnew.php'] = "Neuer NAS-Eintrag";
-$l['Intro']['mngradnaslist.php'] = "NAS-Einträge in der Datenbank";
-$l['Intro']['mngradnasedit.php'] = "NAS-Eintrag bearbeiten";
-$l['Intro']['mngradnasdel.php'] = "NAS-Eintrag entfernen";
-
-$l['Intro']['mngradhunt.php'] = "HuntGroup-Management";
-$l['Intro']['mngradhuntnew.php'] = "Neuer HuntGroup-Eintrag";
-$l['Intro']['mngradhuntlist.php'] = "HuntGroup-Einträge in der Datenbank";
-$l['Intro']['mngradhuntedit.php'] = "HuntGroup-Eintrag bearbeiten";
-$l['Intro']['mngradhuntdel.php'] = "HuntGroup-Eintrag entfernen";
-
-$l['Intro']['mngradprofiles.php'] = "Profil-Management";
-$l['Intro']['mngradprofilesedit.php'] = "Profile bearbeiten";
-$l['Intro']['mngradprofilesduplicate.php'] = "Profile duplizieren";
-$l['Intro']['mngradprofilesdel.php'] = "Profile löschen";
-$l['Intro']['mngradprofileslist.php'] = "Profile auflisten";
-$l['Intro']['mngradprofilesnew.php'] = "Neues Profil";
-
-
-
-
-$l['Intro']['configuser.php'] = "Benutzer-Konfiguration";
-$l['Intro']['configmail.php'] = "E-Mail-Konfiguration";
-$l['Intro']['configcrontab.php'] = "Wiederkehrende Aufgaben-Konfiguration";
-$l['Intro']['configdb.php'] = "Datenbank-Konfiguration";
-$l['Intro']['configlang.php'] = "Sprach-Konfiguration";
-$l['Intro']['configlogging.php'] = "Logging-Konfiguration";
-$l['Intro']['configinterface.php'] = "Interface-Konfiguration";
-$l['Intro']['configmainttestuser.php'] = "Benutzerverbindung testen";
-$l['Intro']['configmain.php'] = "Systemkonfiguration";
-$l['Intro']['configmaint.php'] = "Wartung";
-$l['Intro']['configmaintdisconnectuser.php'] = "Benutzer trennen";
-$l['Intro']['configbusiness.php'] = "Geschäftsdetails";
-$l['Intro']['configbusinessinfo.php'] = "Geschäftsinformationen";
-$l['Intro']['configbackup.php'] = "Backup";
-$l['Intro']['configbackupcreatebackups.php'] = "Backups erstellen";
-$l['Intro']['configbackupmanagebackups.php'] = "Backups verwalten";
-
-$l['Intro']['configoperators.php'] = "Operatoren-Konfiguration";
-$l['Intro']['configoperatorsdel.php'] = "Operator entfernen";
-$l['Intro']['configoperatorsedit.php'] = "Operator-Einstellungen bearbeiten";
-$l['Intro']['configoperatorsnew.php'] = "Neuer Operator";
-$l['Intro']['configoperatorslist.php'] = "Operatoren auflisten";
-
-$l['Intro']['login.php'] = "Login";
-
-$l['captions']['providebillratetodel'] = "Geben Sie den Tarifsatz-Eintrag an, den Sie löschen möchten";
-$l['captions']['detailsofnewrate'] = "Sie können unten die Details für den neuen Tarifsatz ausfüllen";
-$l['captions']['filldetailsofnewrate'] = "Füllen Sie unten die Details für den neuen Tarifsatz-Eintrag aus";
-
-/* **********************************************************************************
- * Help Pages Info
- * Each page has a header which is the Intro class, when clicking on the header
- * it will reveal/hide a helpPage div content which is a description of a specific
- * page, basically your expanded tool-tip.
- ************************************************************************************/
-
-$l['helpPage']['configdashboard'] = "Dashboard-Einstellungen";
-
-
-$l['helpPage']['repnewusers'] = "Die folgende Tabelle listet die neu erstellten Benutzer pro Monat auf.";
-
-$l['helpPage']['login'] = "";
-
-$l['helpPage']['billpaypaltransactions'] = "Alle PayPal-Transaktionen auflisten";
-$l['helpPage']['billhistoryquery'] = "Verlauf aller Rechnungsdaten für Benutzer auflisten";
-
-$l['helpPage']['billinvoicereport'] = "";
-
-$l['helpPage']['billinvoicelist'] = "";
-$l['helpPage']['billinvoicenew'] = "";
-$l['helpPage']['billinvoiceedit'] = "";
-$l['helpPage']['billinvoicedel'] = "";
-
-$l['helpPage']['paymenttypeslist'] = "";
-$l['helpPage']['paymenttypesnew'] = "";
-$l['helpPage']['paymenttypesedit'] = "";
-$l['helpPage']['paymenttypesdel'] = "";
-$l['helpPage']['paymenttypesdate'] = "";
-
-$l['helpPage']['paymentslist'] = "";
-$l['helpPage']['paymentsnew'] = "";
-$l['helpPage']['paymentsedit'] = "";
-$l['helpPage']['paymentsdel'] = "";
-$l['helpPage']['paymentsdate'] = "";
-
-$l['helpPage']['billplanslist'] = "";
-$l['helpPage']['billplansnew'] = "";
-$l['helpPage']['billplansedit'] = "";
-$l['helpPage']['billplansdel'] = "";
-
-$l['helpPage']['billposlist'] = "";
-$l['helpPage']['billposnew'] = "";
-$l['helpPage']['billposedit'] = "";
-$l['helpPage']['billposdel'] = "";
-
-$l['helpPage']['billrateslist'] = "";
-$l['helpPage']['billratesnew'] = "";
-$l['helpPage']['billratesedit'] = "";
-$l['helpPage']['billratesdel'] = "";
-$l['helpPage']['billratesdate'] = "";
-
-$l['helpPage']['mngradproxys'] = "";
-$l['helpPage']['mngradproxyslist'] = "";
-$l['helpPage']['mngradproxysnew'] = "";
-$l['helpPage']['mngradproxysedit'] = "";
-$l['helpPage']['mngradproxysdel'] = "";
-
-$l['helpPage']['mngradrealms'] = "";
-$l['helpPage']['mngradrealmslist'] = "";
-$l['helpPage']['mngradrealmsnew'] = "";
-$l['helpPage']['mngradrealmsedit'] = "";
-$l['helpPage']['mngradrealmsdel'] = "";
-
-$l['helpPage']['mngradattributes'] = "";
-$l['helpPage']['mngradattributeslist'] = "";
-$l['helpPage']['mngradattributesnew'] = "";
-$l['helpPage']['mngradattributesedit'] = "";
-$l['helpPage']['mngradattributessearch'] = "";
-$l['helpPage']['mngradattributesdel'] = "";
-$l['helpPage']['mngradattributesimport'] = "";
-
-$l['helpPage']['msgerrorpermissions'] = "Leider haben Sie nicht die erforderlichen Berechtigungen, um auf diesen Bereich zuzugreifen. <br>Bitte kontaktieren Sie den System-Administrator.";
-
-$l['helpPage']['mngradusergroup'] = "";
-$l['helpPage']['mngradusergroupdel'] = "Um einen Benutzereintrag aus der Datenbank zu entfernen, müssen Sie den Benutzernamen des Kontos angeben.";
-$l['helpPage']['mngradusergroupnew'] = "";
-$l['helpPage']['mngradusergrouplist'] = "";
-$l['helpPage']['mngradusergrouplistuser'] = "";
-$l['helpPage']['mngradusergroupedit'] = "";
-
-// profiles help pages
-$l['helpPage']['mngradprofilesnew'] = <<<EOF
-<h2 class="fs-6">Neues Profil</h2>
-<p>Verwenden Sie diese Funktion, um ein neues Profil zu erstellen. Sie müssen die Reply- und Check-Attribute angeben, die dem Profil zugeordnet werden sollen. Sobald Sie das Profil erstellt haben, steht es den Benutzern im System zur Verfügung.</p>
-EOF;
-$l['helpPage']['mngradprofileslist'] = <<<EOF
-<h2 class="fs-6">Profile auflisten</h2>
-<p>Mit dieser Funktion können Sie eine Liste aller verfügbaren Profile im System anzeigen. Sie können ein Profil auswählen, um dessen Details anzuzeigen oder es zu bearbeiten oder zu löschen.</p>
-EOF;
-$l['helpPage']['mngradprofiles'] = <<<EOF
-<h1 class="fs-5">Profil-Management</h1>
-<p>Profile werden verwendet, um Sätze von Reply-Attributen und Check-Attributen für Benutzer zu verwalten.<br>
-Im Wesentlichen ist ein Profil eine Kombination aus einem Group-Reply und einem Group-Check.</p>
-EOF;
-$l['helpPage']['mngradprofilesedit'] = <<<EOF
-<h2 class="fs-6">Profil bearbeiten</h2>
-<p>Wenn Sie Änderungen an einem bestehenden Profil vornehmen müssen, können Sie diese Funktion verwenden. Sie können die Reply- und Check-Attribute bearbeiten, die dem Profil zugeordnet sind.</p>
-EOF;
-$l['helpPage']['mngradprofilesduplicate'] = <<<EOF
-<h2 class="fs-6">Profil duplizieren</h2>
-<p>Mit dieser Funktion können Sie schnell ein neues Profil basierend auf einem Bestehenden erstellen.
-   Wählen Sie einfach das Profil aus, das Sie duplizieren möchten, geben Sie einen neuen Namen für das duplizierte Profil ein und klicken Sie auf "Duplizieren".
-   Das neue Profil wird dieselben Reply-Attribute und Check-Attribute wie das ursprüngliche Profil haben, sodass Sie einfach die gewünschten Anpassungen vornehmen können.</p>
-EOF;
-$l['helpPage']['mngradprofilesdel'] = <<<EOF
-<h2 class="fs-6">Profil löschen</h2>
-<p>Wenn Sie ein Profil nicht mehr benötigen, können Sie es mit dieser Funktion löschen. Beachten Sie, dass durch das Löschen eines Profils auch alle Zuordnungen zwischen dem Profil und den Benutzern im System entfernt werden.</p>
-EOF;
-
-$l['helpPage']['mngradprofiles'] .= $l['helpPage']['mngradprofilesnew'] . $l['helpPage']['mngradprofileslist']
-                                  . $l['helpPage']['mngradprofilesedit'] . $l['helpPage']['mngradprofilesduplicate']
-                                  . $l['helpPage']['mngradprofilesdel'];
-
-
-
-
-
-
-
-// ip pool help pages
-$l['helpPage']['mngradippoolnew'] = <<<EOF
-<h2 class="fs-6">Neuer IP-Pool</h2>
-<p>Fügen Sie eine neue IP-Adresse zu einem bereits konfigurierten IP-Pool hinzu.</p>
-EOF;
-$l['helpPage']['mngradippoollist'] = <<<EOF
-<h2 class="fs-6">IP-Pools auflisten</h2>
-<p>Listen Sie alle konfigurierten IP-Pools und deren zugewiesene IP-Adressen auf.</p>
-EOF;
-$l['helpPage']['mngradippooledit'] = <<<EOF
-<h2 class="fs-6">IP-Pool bearbeiten</h2>
-<p>Bearbeiten Sie eine IP-Adresse in einem bereits konfigurierten IP-Pool.</p>
-EOF;
-$l['helpPage']['mngradippooldel'] = <<<EOF
-<h2 class="fs-6">IP-Pool entfernen</h2>
-<p>Entfernen Sie eine IP-Adresse aus einem bereits konfigurierten IP-Pool.</p>
-EOF;
-
-$l['helpPage']['mngradippool'] = <<<EOF
-<h1 class="fs-5">IP-Pool-Management</h1>
-<p>IP-Pools sind Gruppen von IP-Adressen, die verschiedenen Geräten, virtuellen Maschinen oder Anwendungen innerhalb eines Netzwerks zugewiesen werden können. Das Management von IP-Pools ist wichtig, um sicherzustellen, dass ausreichend IP-Adressen für alle Geräte verfügbar sind, die diese benötigen, und gleichzeitig die Verwendung von doppelten oder ungültigen IP-Adressen zu vermeiden.</p>
-EOF;
-
-$l['helpPage']['mngradippool'] .= $l['helpPage']['mngradippoolnew'] . $l['helpPage']['mngradippoollist']
-                                . $l['helpPage']['mngradippooledit'] . $l['helpPage']['mngradippooldel'];
-
-// nas help pages
-$l['helpPage']['mngradnas'] = "";
-$l['helpPage']['mngradnasdel'] = "Um einen NAS-IP- oder Host-Eintrag aus der Datenbank zu entfernen, müssen Sie die IP-Adresse/den Host des Kontos angeben.";
-$l['helpPage']['mngradnasnew'] = "";
-$l['helpPage']['mngradnaslist'] = "";
-$l['helpPage']['mngradnasedit'] = "";
-
-// huntgroup help pages
-$l['helpPage']['mngradhunt'] = <<<EOF
-<p>Bevor Sie mit HuntGroup arbeiten, lesen Sie bitte das <a href="https://wiki.freeradius.org/guide/SQL-Huntgroup-HOWTO" target="_blank">SQL_Huntgroup_HOWTO</a> im FreeRADIUS-Wiki.</p>
-<p>Insbesondere:</p>
-<p><i>Suchen Sie den Abschnitt "authorize" in Ihrer radiusd.conf oder in der Datei sites-enabled/default und bearbeiten Sie diesen. Fügen Sie am Anfang des authorize-Abschnitts nach dem preprocess-Modul folgende Zeilen ein:</i></p>
-<pre>
-update request {
-    Huntgroup-Name := "%{sql:select groupname from radhuntgroup where nasipaddress=\"%{NAS-IP-Address}\"}"
-}
-</pre>
-<p><i>Diese Anweisung führt eine Abfrage in der radhuntgroup Tabelle durch, wobei die IP-Adresse als Key verwendet wird, um den HuntGroup-Namen zurückzugeben. Dadurch wird ein Attribut/Wert-Paar zur Anfrage hinzugefügt, wobei der Name des Attributs "HuntGroup-Name" ist und dessen Wert das Ergebnis der SQL-Abfrage. Falls die Abfrage kein Ergebnis liefert, ist der Wert eine leere Zeichenkette.</i></p>
-EOF;
-
-
-$l['helpPage']['mngradhuntdel'] = "Um einen HuntGroup-Eintrag aus der Datenbank zu entfernen, müssen Sie die IP-Adresse/den Host und die Port-ID der HuntGroup angeben.";
-$l['helpPage']['mngradhuntnew'] = "";
-$l['helpPage']['mngradhuntlist'] = "";
-$l['helpPage']['mngradhuntedit'] = "";
-
-// hotspots help pages
-$l['helpPage']['mnghsdel'] = "Um einen Hotspot aus der Datenbank zu entfernen, müssen Sie den Namen des Hotspots angeben";
-$l['helpPage']['mnghsedit'] = "Sie können die folgenden Details für den Hotspot bearbeiten:";
-$l['helpPage']['mnghsnew'] = "Sie können untenstehende Angaben für die Aufnahme eines neuen Hotspots in die Datenbank ausfüllen";
-$l['helpPage']['mnghslist'] = "Liste aller Hotspots in der Datenbank. Sie können die Schnellzugriff-Links verwenden, um einen Hotspot in der Datenbank zu bearbeiten oder zu löschen.";
-
-
-$l['helpPage']['configuser'] = <<<EOF
-<h2 class="fs-6">Benutzer-Einstellungen</h2>
-<p>Legen Sie fest, ob Klartext-Passwörter in der Datenbank erlaubt sind und welche Zeichen für die zufällige Erstellung von Passwörtern und/oder Benutzernamen zugelassen sind.</p>
-EOF;
-
-$l['helpPage']['configdb_short'] = <<<EOF
-<h2 class="fs-6">Datenbank-Einstellungen</h2>
-<p>Konfigurieren Sie die Datenbank-Engine, Verbindungsparameter und Tabellennamen, falls nicht die Standardwerte verwendet werden.</p>
-EOF;
-
-$l['helpPage']['configdb'] = $l['helpPage']['configdb_short'];
-$l['helpPage']['configdb'] .= <<<EOF
-<h3 class="fs-6">Globale Einstellungen</h3>
-<p>Wählen Sie die Datenbank Storage-Engine</p>
-<h3 class="fs-6">Tabellen-Einstellungen</h3>
-<p>Falls nicht das Standard-FreeRADIUS-Schema verwendet wird, können Sie die Tabellennamen ändern</p>
-EOF;
-
-$l['helpPage']['configlang'] = <<<EOF
-<h2 class="fs-6">Sprach-Einstellungen</h2>
-<p>Konfigurieren Sie die Sprache der Benutzeroberfläche.</p>
-EOF;
-
-$l['helpPage']['configcrontab'] = <<<EOF
-<p>In diesem Abschnitt können Sie verschiedene Überwachungs- und Benachrichtigungsfunktionen in Bezug auf Sessions und Traffic im System konfigurieren.<br>
-Hier können Sie Parameter wie Intervalle für die Erkennung Stale-Sessions, Einstellungen für die Node-Überwachung, Schwellenwerte für den Benutzer-Traffic
-und E-Mail-Benachrichtigungskonfigurationen anpassen. Der Abschnitt ist in Registerkarten unterteilt, die sich jeweils auf einen bestimmten Aspekt der Überwachungs-
-und Benachrichtigungsfunktionen des Systems konzentrieren. Insbesondere können Sie Prüfungen aktivieren oder deaktivieren, Schwellenwerte festlegen und E-Mail Empfänger für Benachrichtigungen konfigurieren.
-Zusätzlich gibt es eine Registerkarte zur Anzeige der Ausgabe der Crontab-Konfiguration des Systems,
-die Einblicke in geplante Aufgaben im Zusammenhang mit Überwachung und Wartung bietet.</p>
-
-<h3 class="fs-6">Stale-Sessions</h3>
-<p>Intervall und Grace-Periode werden verwendet, um den Zeit-Schwellwert zu berechnen. Es ist wichtig sicherzustellen, dass der 
-Zeit-Schwellwert entsprechend dem <strong>Acct-Interim-Intervall</strong> eingestellt wird, insbesondere muss er größer als dieses 
-sein, um eine vorzeitige Beendigung der Session zu vermeiden.</p>
-EOF;
-
-$l['helpPage']['configlogging'] = <<<EOF
-<h2 class="fs-6">daloRADIUS-Konfigurationsformular</h2>
-<p>In diesem Abschnitt können Sie die Logging-Einstellungen für daloRADIUS und andere Logging-Optionen konfigurieren.</p>
-<h2 class="fs-6">daloRADIUS Logging-Einstellungen</h2>
-<ul>
-    <li><strong>{$l['all']['PagesLogging']}:</strong> Aktivieren oder Deaktivieren des Loggings von Seitenaufrufen.</li>
-    <li><strong>{$l['all']['QueriesLogging']}:</strong> Aktivieren oder Deaktivieren des Loggings von Queries (Abfragen).</li>
-    <li><strong>{$l['all']['ActionsLogging']}:</strong> Aktivieren oder Deaktivieren des Loggings von Aktionen, wie z. B. Formularübermittlungen.</li>
-    <li><strong>{$l['all']['LoggingDebugInfo']}:</strong> Aktivieren oder Deaktivieren des Loggings von Debug-Informationen.</li>
-    <li><strong>{$l['all']['LoggingDebugOnPages']}:</strong> Aktivieren oder Deaktivieren des Loggings von Debug-Informationen speziell auf Seiten.</li>
-    <li><strong>daloRADIUS {$l['all']['FilenameLogging']}:</strong> Geben Sie den absoluten Pfad zur Log-Datei an.<br>
-        Beispiel: <code>/var/www/daloradius/var/log/daloradius.log</code></li>
-</ul>
-<h2 class="fs-6">Weitere Logging-Einstellungen</h2>
-<ul>
-    <li><strong>SYSLOG {$l['all']['FilenameLogging']}:</strong> Geben Sie den absoluten Pfad zur SYSLOG Datei an.<br>
-        Beispiel: <code>/var/log/syslog</code></li>
-    <li><strong>RADIUSLOG {$l['all']['FilenameLogging']}:</strong> Geben Sie den absoluten Pfad zur RADIUSLOG Datei an.
-        Beispiel: <code>/var/log/freeradius/radius.log</code></li>
-    <li><strong>BOOTLOG {$l['all']['FilenameLogging']}:</strong> Geben Sie den absoluten Pfad zur BOOTLOG Datei an.
-        Beispiel: <code>/var/log/boot.log</code></li>
-</ul>
-EOF;
-
-$l['helpPage']['configinterface'] = <<<EOF
-<h2 class="fs-6">Interface-Einstellungen</h2>
-<p>Konfigurieren Sie das Layout und das Verhalten der Benutzeroberfläche.</p>
-EOF;
-
-$l['helpPage']['configmail'] = <<<EOF
-<h2 class="fs-6">E-Mail Einstellungen</h2>
-<div id="help-text">
-  <div class="help-item">
-    <strong>Aktiviert:</strong>
-    <p>Wählen Sie, ob der SMTP-Client für das Senden von E-Mails aktiviert oder deaktiviert sein soll.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>SMTP-Server Adresse:</strong>
-    <p>Geben Sie die Adresse Ihres SMTP-Servers ein. <br>Dies ist der Server der für das Senden Ihrer E-Mails zuständig ist.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>SMTP-Server Port:</strong>
-    <p>Geben Sie die Port-Nummer an die vom SMTP-Server verwendet wird. Standardmäßig ist das Port 25.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>SMTP-Sicherheit:</strong>
-    <p>Wählen Sie das Sicherheitsprotokoll für die SMTP-Verbindung. <br>Wählen Sie 'none' für keine Sicherheit oder 'tls' für TLS-Verschlüsselung.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>Absender Email-Adresse (from):</strong>
-    <p>Geben Sie die E-Mail-Adresse an die als Absender der E-Mails verwendet wird.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>Name des Absenders:</strong>
-    <p>Geben Sie den Namen ein der mit der Absender-E-Mail-Adresse verknüpft ist. <br>Verwenden Sie nur Buchstaben, Zahlen und Leerzeichen.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>Betreff-Präfix:</strong>
-    <p>Legen Sie ein Präfix für die Betreffzeilen der E-Mails fest. <br>Erlaubte Zeichen sind Buchstaben, Zahlen, Leerzeichen und eckige Klammern.</p>
-  </div>
-
-  <div class="help-item">
-    <strong>SMTP-Benutzername und Passwort:</strong>
-    <p>Geben Sie den Benutzernamen und das Passwort für die SMTP-Authentifizierung ein, falls erforderlich.<br>Lassen Sie beide Felder leer, um die Authentifizierung zu überspringen.</p>
-  </div>
-
-  <small><strong>Hinweis:</strong> Klicken Sie nach dem Vornehmen von Änderungen auf "Übernehmen", um Ihre Konfiguration zu speichern.</small>
-</div>
-EOF;
-
-$l['helpPage']['configmaint'] = <<<EOF
-<h1 class="fs-5">Wartung</h1>
-<h6>Benutzerverbindung testen</h6>
-<p>Senden Sie einen Access-Request an den RADIUS-Server, um zu überprüfen, ob die Anmeldedaten eines Benutzers gültig sind.</p>
-<h6>Benutzer trennen</h6>
-<p>Senden Sie ein PoD (Packet of Disconnect) oder CoA (Change of Authority) an den NAS-Server, um einen Benutzer zu trennen und dessen Session auf einem bestimmten NAS zu beenden.</p>
-EOF;
-
-$l['helpPage']['configmainttestuser'] = <<<EOF
-<h1 class="fs-5">Benutzerverbindung testen</h1>
-<p>Senden Sie einen Access-Request an den RADIUS-Server, um zu überprüfen, ob die Anmeldedaten eines Benutzers gültig sind.</p>
-<p>daloRADIUS verwendet radclient um den Test durchzuführen und gibt die Ergebnisse des Befehls zurück nachdem dieser abgeschlossen wurde.</p>
-<p>daloRADIUS setzt voraus, dass radclient in Ihrer <code>\$PATH</code>-Umgebungsvariable verfügbar ist. Falls dies nicht der Fall ist, nehmen Sie bitte die notwendigen Korrekturen in der Datei <code>library/extensions/maintenance_radclient.php</code> vor.</p>
-<p>Bitte beachten Sie, dass der Test aufgrund von Fehlern und erneuten Übertragungen durch radclient einige Zeit in Anspruch nehmen kann (bis zu 10-20 Sekunden).</p>
-<p>Im Reiter "Erweitert" können Sie die Optionen für den Test feinabstimmen:</p>
-<ul>
-<li>Timeout - Warte 't' Sekunden, bevor ein erneuter Versuch gestartet wird (kann eine Fließkommazahl sein)</li>
-<li>Wiederholungsversuche - Falls ein Timeout auftritt, sende das Paket 'x'-mal erneut</li>
-<li>Anzahl - Sende jedes Paket 'y'-mal</li>
-<li>Anfragen - Sende 'z' Pakete parallel aus einer Datei</li>
-</ul>
-EOF;
-
-$l['helpPage']['configmaintdisconnectuser'] = <<<EOF
-<h1 class="fs-5">Benutzer trennen</h1>
-<p>Senden Sie ein PoD (Packet of Disconnect) oder CoA (Change of Authority) an den NAS-Server, um einen Benutzer zu trennen und dessen Session auf einem bestimmten NAS zu beenden.</p>
-<p>Um die Session eines Benutzers zu beenden, muss der NAS PoD- oder CoA-Pakettypen unterstützen. Bitte konsultieren Sie hierzu Ihren NAS-Hersteller oder die Dokumentation. Zudem müssen die NAS-Ports für PoD- oder CoA-Pakete bekannt sein. Neuere NAS-Geräte verwenden in der Regel Port 3799, während ältere Geräte oft auf Port 1700 konfiguriert sind.</p>
-<p>daloRADIUS verwendet radclient, um den Vorgang durchzuführen und gibt die Ergebnisse des Befehls zurück, nachdem dieser abgeschlossen wurde.</p>
-<p>daloRADIUS setzt voraus, dass radclient in Ihrer <code>\$PATH</code>-Umgebungsvariable verfügbar ist. Falls dies nicht der Fall ist, nehmen Sie bitte die notwendigen Korrekturen in der Datei <code>library/extensions/maintenance_radclient.php</code> vor.</p>
-<p>Bitte beachten Sie, dass der Vorgang aufgrund von Fehlern und erneuten Übertragungen durch radclient einige Zeit in Anspruch nehmen kann (bis zu 10-20 Sekunden).</p>
-<p>Im Reiter "Erweitert" können Sie die Optionen für den Vorgang feinabstimmen:</p>
-<ul>
-<li>Timeout - Warte 't' Sekunden, bevor ein erneuter Versuch gestartet wird (kann eine Fließkommazahl sein)</li>
-<li>Wiederholungsversuche - Falls ein Timeout auftritt, sende das Paket 'x'-mal erneut</li>
-<li>Anzahl - Sende jedes Paket 'y'-mal</li>
-<li>Anfragen - Sende 'z' Pakete parallel aus einer Datei</li>
-</ul>
-EOF;
-
-$l['helpPage']['configoperators'] = <<<EOF
-<h1 class="fs-5">Operatoren</h1>
-<p>Konfigurieren Sie die Einstellungen und das Verhalten von Operatoren.</p>
-EOF;
-
-$l['helpPage']['configoperatorsdel'] = "Um einen Operator aus der Datenbank zu entfernen, müssen Sie den Benutzernamen angeben.";
-$l['helpPage']['configoperatorsedit'] = "Bearbeiten Sie die Benutzerdetails des Operators unten:";
-$l['helpPage']['configoperatorsnew'] = "Geben Sie unten die Details für einen neuen Operator ein, der zur Datenbank hinzugefügt werden soll:";
-$l['helpPage']['configoperatorslist'] = "Liste aller Operatoren in der Datenbank";
-
-$l['helpPage']['configbackup'] = <<<EOF
-<h1 class="fs-5">Backup</h1>
-<p>Datenbank-Backups verwalten</p>
-EOF;
-$l['helpPage']['configbackupcreatebackups'] = "Backups erstellen";
-$l['helpPage']['configbackupmanagebackups'] = "Backups verwalten";
-
-$l['helpPage']['configmain'] = <<<EOF
-<h1 class="fs-5">Globale Einstellungen</h1>
-EOF;
-$l['helpPage']['configmain'] .= $l['helpPage']['configuser'] . $l['helpPage']['configdb_short']
-                              . $l['helpPage']['configlang'] . $l['helpPage']['configlogging']
-                              . $l['helpPage']['configinterface'] . $l['helpPage']['configmail']
-                              . $l['helpPage']['configmaint'] . $l['helpPage']['configoperators']
-                              . $l['helpPage']['configbackup'];
-
-// graphs help pages
-$l['helpPage']['graphsalltimelogins'] = <<<EOF
-<h2 class="fs-6">Gesamt-Logins/Aufrufe</h2>
-<p>Erstellt ein Diagramm, das die Anzahl der Logins auf dem Server über einen bestimmten Zeitraum anzeigt.</p>
-EOF;
-$l['helpPage']['graphsoveralldownload'] = <<<EOF
-<h2 class="fs-6">Gesamt-Download-Statistiken</h2>
-<p>Erstellt ein Diagramm, das die Menge der von einem bestimmten Benutzer über einen bestimmten Zeitraum heruntergeladenen Daten anzeigt. Das Diagramm wird von einer tabellarischen Auflistung begleitet.</p>
-EOF;
-$l['helpPage']['graphsoverallupload'] = <<<EOF
-<h2 class="fs-6">Gesamt-Upload-Statistiken</h2>
-<p>Erstellt ein Diagramm, das die Menge der von einem bestimmten Benutzer über einen bestimmten Zeitraum hochgeladenen Daten anzeigt. Das Diagramm wird von einer tabellarischen Auflistung begleitet.</p>
-EOF;
-$l['helpPage']['graphsoveralllogins'] = <<<EOF
-<h2 class="fs-6">Gesamt-Logins/Aufrufe</h2>
-<p>Erstellt ein Diagramm, das die Nutzung eines bestimmten Benutzers über einen bestimmten Zeitraum anzeigt. Das Diagramm zeigt die Anzahl der Logins (oder 'Aufrufe' des NAS) und wird von einer tabellarischen Auflistung begleitet.</p>
-EOF;
-$l['helpPage']['graphsalltimetrafficcompare'] = <<<EOF
-<h2 class="fs-6">Gesamt-Datenverkehrsvergleich</h2>
-<p>Erstellt ein Diagramm, das die Menge der heruntergeladenen und hochgeladenen Daten über einen bestimmten Zeitraum vergleicht.</p>
-EOF;
-$l['helpPage']['graphsloggedusers'] = <<<EOF
-<h2 class="fs-6">Angemeldete Benutzer</h2>
-<p>Erstellt ein Diagramm, das die Anzahl der angemeldeten Benutzer über einen bestimmten Zeitraum anzeigt. Benutzer können nach Tag, Monat und Jahr gefiltert werden, um ein stundenweises Diagramm zu erstellen, oder nur nach Monat und Jahr (wählen Sie "―" im Tagesfeld), um die minimale und maximale Anzahl der angemeldeten Benutzer über den ausgewählten Monat grafisch darzustellen.</p>
-EOF;
-
-$l['helpPage']['graphmain'] = '<h1 class="fs-5">Graphs</h1>'
-                            . $l['helpPage']['graphsoveralllogins'] . $l['helpPage']['graphsoveralldownload']
-                            . $l['helpPage']['graphsoverallupload'] . $l['helpPage']['graphsoveralllogins']
-                            . $l['helpPage']['graphsalltimetrafficcompare'] . $l['helpPage']['graphsloggedusers'];
-
-
-$l['helpPage']['rephistory'] = "Listet alle Aktivitäten auf, die an Management-Elementen durchgeführt wurden, und bietet Informationen <br>
-zu den Feldern Erstellt von, Erstellungsdatum sowie Aktualisierungsdatum und Aktualisiert von";
-$l['helpPage']['replastconnect'] = "Listet alle Anmeldeversuche am RADIUS-Server auf, sowohl Erfolgreiche als auch Fehlgeschlagene";
-$l['helpPage']['replogsboot'] = <<<EOF
-Der <strong>{$l['Intro']['replogsboot.php']}</strong> ermöglicht die Überwachung des Betriebssystem-Boot-Logs, was dem Ausführen des <kbd>dmesg</kbd>-Befehls entspricht.
-Sie können die Ansicht anpassen, indem Sie die Anzahl der Zeilen angeben und Filter anwenden, um die Ergebnisse zu verfeinern.
-EOF;
-$l['helpPage']['replogsdaloradius'] = <<<EOF
-Der <strong>{$l['Intro']['replogsdaloradius.php']}</strong> ermöglicht die Überwachung der Logs von daloRADIUS.
-Passen Sie die Zeilenanzahl an und filtern Sie die Logs nach Queries, Notices, Inserts, oder Selects.
-EOF;
-$l['helpPage']['replogsradius'] = <<<EOF
-Der <strong>{$l['Intro']['replogsradius.php']}</strong> ermöglicht die Überwachung der Event-Logs von freeRADIUS,
-mit anpassbarer Zeilenanzahl und verfügbaren Filtern für Nachrichtentypen wie 'Auth', 'Info' oder 'Error'.
-EOF;
-$l['helpPage']['replogssystem'] = <<<EOF
-Der <strong>{$l['Intro']['replogssystem.php']}</strong> ermöglicht die Überwachung von System-Logs, wie syslog und messages,
-mit anpassbarer Zeilenanzahl und optionalen Filtern zur Verfeinerung Ihrer Ansicht.
-EOF;
-$l['helpPage']['rephb'] = "";
-$l['helpPage']['rephbdashboard'] = "";
-$l['helpPage']['repbatch'] = "";
-$l['helpPage']['repbatchlist'] = "";
-$l['helpPage']['mngbatchlist'] = "";
-$l['helpPage']['mngbatchdel'] = "";
-$l['helpPage']['repbatchdetails'] = "Zeigt Details zu einem bestimmten Batch an";
-
-$l['helpPage']['replogs'] = <<<EOF
-<h1 class="fs-5">Logs</h1>
-<p>{$l['helpPage']['replogsdaloradius']}</p>
-<p>{$l['helpPage']['replogsradius']}</p>
-<p>{$l['helpPage']['replogssystem']}</p>
-<p>{$l['helpPage']['replogsboot']}</p>
-EOF;
-
-$l['helpPage']['repmain'] = <<<EOF
-<h1 class="fs-5">Allgemeine Berichte</h1>
-<h2 class="fs-6">Online-Benutzer</h2>
-<p>Zeigt eine Liste aller sich derzeit online befindlichen Benutzer an, indem die Accounting-Tabelle in der Datenbank überprüft wird. Die Überprüfung erfolgt für Benutzer, bei denen keine Endzeit (AcctStopTime) gesetzt ist. Es ist wichtig zu beachten, dass einige dieser Benutzer Stale-Sessions haben könnten, da NAS-Fehler beim Senden von Accounting-Stop-Paketen aufgetreten sind. Beachten Sie, dass dieser Reiter nur sichtbar ist, wenn es Benutzer gibt die online sind.</p>
-<h2 class="fs-6">Letzte Verbindungsversuche</h2>
-<p>Zeigt eine Liste aller Access-Accept- und Access-Reject-Logins (Erfolgreiche und Fehlgeschlagene) für Benutzer an. Diese werden aus der postauth-Tabelle der Datenbank abgerufen, die in der Konfigurationsdatei von FreeRADIUS definiert sein muss, um das Logging zu aktivieren.</p>
-<h2 class="fs-6">Top-Benutzer</h2>
-<p>Zeigt eine Liste der Top-N-Benutzer nach Bandbreitenverbrauch und genutzter Session-Zeit an.</p>
-<h1 class="fs-5">Unterkategorien-Berichte</h1>
-<h2 class="fs-6">Logs</h2>
-<p>Bietet Zugriff auf die Logs von daloRADIUS, FreeRADIUS, des Systems und der Boot-Logs.</p>
-<h2 class="fs-6">Status</h2>
-<p>Bietet Informationen zum Serverstatus und zum Status der RADIUS-Komponenten.</p>
-EOF;
-$l['helpPage']['repstatradius'] = "Bietet allgemeine Informationen über den FreeRADIUS-Daemon und den MySQL/MariaDB-Datenbankserver";
-$l['helpPage']['repstatserver'] = "Bietet allgemeine Informationen über den Server selbst: CPU-Auslastung, Prozesse, Betriebszeit, Speichernutzung usw.";
-$l['helpPage']['repstatus'] = <<<EOF
-<h1 class="fs-5">Status</h1>
-<h2 class="fs-6">Serverstatus</h2>
-<p>Zeigt allgemeine Informationen über den Server an, einschließlich CPU-Auslastung, Anzahl der laufenden Prozesse, Betriebszeit, Speichernutzung und mehr.</p>
-<h2 class="fs-6">RADIUS-Status</h2>
-<p>Zeigt allgemeine Informationen über den FreeRADIUS-Daemon und den MySQL-Datenbankserver an.</p>
-EOF;
-$l['helpPage']['reptopusers'] = "Datensätze der Top-Benutzer, die unten aufgelistet sind, haben den höchsten Verbrauch an Session-Zeit oder Bandbreitennutzung. Auflistung der Benutzer der Kategorie: ";
-$l['helpPage']['reponline'] = "Die folgende Tabelle listet Benutzer auf, die derzeit mit dem System verbunden sind. Es ist durchaus möglich, dass es Stale-Sessions gibt, was bedeutet, dass Benutzer getrennt wurden, der NAS jedoch kein STOP-Accounting-Paket an den RADIUS-Server gesendet hat oder senden konnte.";
-
-
-$l['helpPage']['mnglistall'] = "Liste der Benutzer in der Datenbank";
-$l['helpPage']['mngsearch'] = "Suche nach Benutzer: ";
-$l['helpPage']['mngnew'] = "Geben Sie unten die Details für einen neuen Benutzer ein, der zur Datenbank hinzugefügt werden soll:<br/>";
-$l['helpPage']['mngedit'] = "Bearbeiten Sie die Benutzerdetails unten:<br/>";
-$l['helpPage']['mngdel'] = "Um einen Benutzereintrag aus der Datenbank zu entfernen, müssen Sie den Benutzernamen des Kontos angeben:<br/>";
-$l['helpPage']['mngbatch'] = "Geben Sie unten die Details für neue Benutzer ein, die zur Datenbank hinzugefügt werden sollen.<br/>
-Beachten Sie, dass diese Einstellungen für alle Benutzer gelten, die Sie erstellen.<br/>";
-$l['helpPage']['mngnewquick'] = "Der folgende Benutzer/die folgende Karte ist vom Typ Prepaid.<br/>
-Die in der Zeitgutschrift angegebene Zeit wird als Session-Timeout und Max-All-Session 
-RADIUS-Attribute verwendet.";
-
-// accounting section
-$l['helpPage']['acctusername'] = <<<EOF
-<h2 class="fs-6">Benutzer-Accounting</h2>
-<p>Bietet detaillierte Accounting-Informationen für alle Sessions in der Datenbank, die einem bestimmten Benutzer zugeordnet sind.</p>
-EOF;
-
-$l['helpPage']['acctdate'] = <<<EOF
-<h2 class="fs-6">Datum-Accounting</h2>
-<p>Bietet detaillierte Accounting-Informationen für alle Sessions zwischen zwei angegebenen Daten für einen bestimmten Benutzer.</p>
-EOF;
-
-$l['helpPage']['acctipaddress'] = <<<EOF
-<h2 class="fs-6">IP-Accounting</h2>
-<p>Bietet detaillierte Accounting-Informationen für alle Sessions, die von einer bestimmten IP-Adresse stammen.</p>
-EOF;
-
-$l['helpPage']['acctnasipaddress'] = <<<EOF
-<h2 class="fs-6">NAS-Accounting</h2>
-<p>Bietet detaillierte Accounting-Informationen für alle Sessions, die von einer bestimmten NAS-IP-Adresse bearbeitet wurden.</p>
-EOF;
-
-$l['helpPage']['acctactive'] = <<<EOF
-<h2 class="fs-6">Aktive Accounting-Datensätze</h2>
-<p>Bietet Informationen, die für die Nachverfolgung aktiver oder abgelaufener Benutzer in der Datenbank nützlich sind, wie z. B. Benutzer mit einem Expiration- oder einem Max-All-Session-Attribut.</p>
-EOF;
-
-$l['helpPage']['acctall'] = <<<EOF
-<h2 class="fs-6">Alle Accounting-Datensätze</h2>
-<p>Bietet detaillierte Accounting-Informationen für alle Sessions in der Datenbank.</p>
-EOF;
-
-$l['helpPage']['acctcustom_short'] = <<<EOF
-<h1 class="fs-5">Benutzerdefinierte Abfrage</h1>
-<p>Bietet die flexibelste benutzerdefinierte Abfrage zur Ausführung auf der Datenbank. Sie können die Abfrageeinstellungen in der linken Seitenleiste nach Bedarf anpassen.</p>
-EOF;
-
-
-$l['helpPage']['acctcustom'] = <<<EOF
-<h2 class="fs-6">Benutzerdefinierte Abfrage</h2>
-<p>Diese Funktion ermöglicht hochgradig anpassbare Abfragen auf der Datenbank und gibt Operatoren die Möglichkeit, die Datenabfrage präzise an ihre Bedürfnisse anzupassen. Sie können die Abfrageeinstellungen in der linken Seitenleiste optimieren, um die Datenextraktion zu verbessern.</p>
-<h2 class="fs-6">Start- und Enddatum</h2>
-<p>Geben Sie das Start- und Enddatum an, um Daten innerhalb eines bestimmten Zeitraums abzurufen.</p>
-<h2 class="fs-6">Bedingung</h2>
-<p>Definieren Sie das Datenbankfeld für Abgleichszwecke, das als Schlüssel fungiert. Wählen Sie zwischen exaktem Abgleich ("equals") oder teilweisem Abgleich ("contains") mithilfe des jeweiligen Operators. Vermeiden Sie die Verwendung von Platzhaltern wie "*", da der eingegebene Wert automatisch für die Suche formatiert wird (z. B. *Wert* oder %Wert%).</p>
-<h2 class="fs-6">Abfrage-Accounting-Felder</h2>
-<p>Wählen Sie aus, welche Felder in der resultierenden Liste enthalten sein sollen.</p>
-<h2 class="fs-6">Sortieren nach und Sortierart</h2>
-<p>Geben Sie das Feld an, nach dem Sie die Ergebnisse sortieren möchten, und wählen Sie zwischen aufsteigender oder absteigender Reihenfolge.</p>
-EOF;
-
-$l['helpPage']['acctcustomquery'] = $l['helpPage']['acctcustom'];
-
-
-$l['helpPage']['acctplans'] = "";
-$l['helpPage']['acctmain'] = '<h1 class="fs-5">Allgemeines Accounting</h1>'
-                           . $l['helpPage']['acctusername'] . $l['helpPage']['acctdate']
-                           . $l['helpPage']['acctipaddress'] . $l['helpPage']['acctnasipaddress']
-                           . $l['helpPage']['acctall'] . $l['helpPage']['acctactive']
-                           . $l['helpPage']['acctcustom_short'] . <<<EOF
-<h1 class="fs-5">Hotspots</h1>
-<p>Bietet Informationen zu verschiedenen verwalteten Hotspots, Vergleichen und anderen nützlichen Informationen.</p>
-EOF;
-
-
-
-// accounting hotspot section
-$l['helpPage']['accthotspotaccounting'] = "
-    Bietet vollständige Accounting-Informationen für alle Sessions, die von diesem spezifischen Hotspot stammen.
-    Diese Liste wird erstellt, indem nur die Datensätze in der radacct-Tabelle mit dem Feld CalledStationId aufgelistet werden,
-    das mit einem MAC-Adress-Eintrag eines Hotspots in der Hotspot-Management Datenbank übereinstimmt.
-<br/>
-";
-$l['helpPage']['accthotspotcompare'] = <<<EOF
-<h1 class="fs-5">Hotspot-Vergleich</h1>
-<h2 class="fs-6">Grundlegende Informationen</h2>
-<p>Dieser Abschnitt bietet grundlegende Accounting-Informationen zum Vergleich aller aktiven Hotspots, die in der Datenbank gefunden wurden. Folgende Accounting-Informationen sind enthalten:
-<ul>
-<li>Hotspot-Name: Der Name des Hotspots</li>
-<li>Einzigartige Benutzer: Die Anzahl der Benutzer, die sich nur über diesen Hotspot angemeldet haben</li>
-<li>Gesamtaufrufe: Die Gesamtzahl der Anmeldungen, die von diesem Hotspot aus durchgeführt wurden (Einzigartige und nicht-Einzigartige)</li>
-<li>Durchschnittliche Zeit: Die durchschnittliche Zeit, die ein Benutzer an diesem Hotspot verbracht hat</li>
-<li>Gesamtzeit: Die akkumulierte Zeit, die alle Benutzer an diesem Hotspot verbracht haben</li>
-</ul>
-</p>
-<h2 class="fs-6">Grafiken</h2>
-<p>
-Dieser Abschnitt bietet grafische Vergleiche für die verschiedenen Hotspots. Folgende Grafiken sind verfügbar:
-<ul>
-<li>Verteilung der einzigartigen Benutzer pro Hotspot</li>
-<li>Verteilung der Aufrufe pro Hotspot</li>
-<li>Verteilung der Nutzungszeit pro Hotspot</li>
-</ul>
-</p>
-EOF;
-$l['helpPage']['accthotspot'] = "
-<h200><b>Hotspot-Accounting</b></h200> –
-    Bietet vollständige Accounting-Informationen für alle Sessions, die von diesem spezifischen Hotspot stammen.
-<br/>
-<h200><b>Hotspot-Vergleich</b></h200> –
-    Bietet grundlegende Accounting-Informationen zum Vergleich aller aktiven Hotspots, die in der Datenbank gefunden wurden.
-    Zeigt grafische Darstellungen verschiedener Vergleiche an.
-<br/>
-";
-
-$l['helpPage']['acctmaintenance'] = <<<EOF
-<h2 class="fs-6">Stale-Sessions bereinigen</h2>
-<p>Stale-Sessions entstehen oft, wenn der NAS kein Accounting-STOP-Protokoll für die Benutzer-Session liefern kann. Dies führt zu einer offenen Stale-Session in den Accounting-Datensätzen, die einen falschen Eintrag eines angemeldeten Benutzers vortäuscht und zu falsch-positiven Ergebnissen führt.</p>
-<h2 class="fs-6">Accounting-Datensätze löschen</h2>
-<p>Auf dieser Seite können Accounting-Datensätze aus der Datenbank gelöscht werden. Es wird empfohlen, nur überwachten Administratoren den Zugriff auf diese Seite zu gestatten, da diese Aktion ohne sorgfältige Überlegung unklug sein könnte.</p>
-EOF;
-$l['helpPage']['acctmaintenancecleanup'] = <<<EOF
-<h2 class="fs-6">Stale-Sessions bereinigen</h2>
-<p>Diese Funktion dient dazu, Stale-Sessions zu bereinigen, die in FreeRADIUS (und somit auch in daloRADIUS) weiterhin als aktiv markiert sind, obwohl der Benutzer nicht mehr mit dem NAS verbunden ist. Stale-Sessions können auftreten, wenn der NAS kein Accounting-STOP-Protokoll liefert, was zu falsch-positiven Einträgen angemeldeter Benutzer führt.</p>
-<p>Es gibt zwei Möglichkeiten, Stale-Sessions zu bereinigen:
-<ul>
-<li>Bereinigung nach Benutzername: Diese Option <b>schließt</b> alle offenen Sessions für einen bestimmten Benutzernamen in der FreeRADIUS-Datenbank. Verwenden Sie diese Option mit Vorsicht!</li>
-<li>Bereinigung nach Datum: Diese Option <b>löscht</b> alle offenen Sessions, die älter als ein bestimmtes Datum in der FreeRADIUS-Datenbank sind. Verwenden Sie auch diese Option mit Vorsicht!</li>
-</ul>
-</p>
-EOF;
-$l['helpPage']['acctmaintenancedelete'] = "";
-
-
-
-$l['helpPage']['giseditmap'] = <<<EOF
-<h1 class="fs-5">Karte bearbeiten</h1>
-<p>In diesem Modus können Sie Hotspots durch Klicken auf die Karte hinzufügen oder durch Klicken auf ein Hotspot-Symbol entfernen.</p>
-<h2 class="fs-6">Hotspot hinzufügen</h2>
-<p>Um einen Hotspot hinzuzufügen, klicken Sie auf eine freie Stelle auf der Karte. Sie werden aufgefordert, den Namen und die MAC-Adresse des Hotspots anzugeben. Diese Angaben sind entscheidend, um den Hotspot in der Accounting-Tabelle zu identifizieren. Stellen Sie sicher, dass Sie die korrekte MAC-Adresse angeben!</p>
-<h2 class="fs-6">Hotspot löschen</h2>
-<p>Um einen Hotspot zu löschen, klicken Sie einfach auf das Hotspot-Symbol und bestätigen Sie das Löschen aus der Datenbank.</p>
-EOF;
-$l['helpPage']['gisviewmap'] = <<<EOF
-<h1 class="fs-5">Karte anzeigen</h1>
-<p>In diesem Modus können Sie Hotspots anzeigen, die als Symbole auf der Karte dargestellt sind.</p>
-<p>Durch Klicken auf einen Hotspot können Sie detailliertere Informationen darüber abrufen, einschließlich Kontaktdaten und anderer relevanter Details.</p>
-EOF;
-
-$l['helpPage']['gismain'] = <<<EOF
-<p>Das <strong>GIS-Feature</strong> bietet visuelle Kartendarstellungen von Hotspot-Standorten weltweit.</p>
-<p>Beim Hinzufügen eines neuen Hotspots können Sie dessen geographische Position durch Angabe der Breiten- und Längengrade festlegen, die zur genauen Lokalisierung auf der Karte verwendet werden.</p>
-<p>Das GIS-Feature bietet zwei verschiedene Betriebsmodi:</p>
-<ul>
-    <li>Im Modus <strong>Karte anzeigen</strong> können Sie die Weltkarte erkunden und die aktuellen Standorte aller Hotspots in der Datenbank durch einfaches Klicken auf deren Symbole anzeigen;</li>
-    <li>Im Modus <strong>Karte bearbeiten</strong> können Sie neue Hotspots durch Linksklick auf eine freie Stelle auf der Karte hinzufügen oder bestehende Hotspots durch Linksklick auf deren Symbole entfernen.</li>
-</ul>
-EOF;
-
-/* ********************************************************************************** */
-
-
-
-$l['messages']['noCheckAttributesForUser'] = "Dieser Benutzer hat keine Check-Attribute zugeordnet";
-$l['messages']['noReplyAttributesForUser'] = "Dieser Benutzer hat keine Reply-Attribute zugeordnet";
-
-$l['messages']['noCheckAttributesForGroup'] = "Diese Gruppe hat keine Check-Attribute zugeordnet";
-$l['messages']['noReplyAttributesForGroup'] = "Diese Gruppe hat keine Reply-Attribute zugeordnet";
-
-$l['messages']['nogroupdefinedforuser'] = "Dieser Benutzer hat keine Gruppen zugeordnet";
-$l['messages']['wouldyouliketocreategroup'] = "Möchten Sie eine erstellen?";
-
-$l['messages']['missingratetype'] = "Fehler: Fehlender Tariftyp zum Löschen";
-$l['messages']['missingtype'] = "Fehler: Fehlender Typ";
-$l['messages']['missingcardbank'] = "Fehler: Fehlende Kartenbank";
-$l['messages']['missingrate'] = "Fehler: Fehlender Tarif";
-$l['messages']['success'] = "Erfolgreich";
-
-$l['messages']['gisedit1'] = "Willkommen, Sie befinden sich derzeit im Bearbeitungsmodus";
-$l['messages']['gisedit2'] = "Aktuellen Marker von der Karte und der Datenbank entfernen?";
-$l['messages']['gisedit3'] = "Bitte geben Sie den Namen des Hotspots ein";
-$l['messages']['gisedit4'] = "Aktuellen Marker zur Datenbank hinzufügen?";
-$l['messages']['gisedit5'] = "Bitte geben Sie den Namen des Hotspots ein";
-$l['messages']['gisedit6'] = "Bitte geben Sie die MAC-Adresse des Hotspots ein";
-
-$l['messages']['gismain1'] = "GoogleMaps-API-Registrierungscode erfolgreich aktualisiert";
-$l['messages']['gismain2'] = "Fehler: Die Datei konnte nicht zum Schreiben geöffnet werden:";
-$l['messages']['gismain3'] = "Überprüfen Sie die Dateiberechtigungen. Die Datei sollte vom Webserver-Benutzer/-Gruppe beschreibbar sein";
-$l['messages']['gisviewwelcome'] = "Willkommen bei Enginx Visual Maps";
-
-$l['messages']['loginerror'] = <<<EOF
-<h1 class="fs-5">Login nicht möglich.</h1>
-<p>Dies geschieht normalerweise aus einem der folgenden Gründe:
-    <ul>
-        <li>Falscher Benutzername und/oder falsches Passwort;</li>
-        <li>Ein Administrator ist bereits angemeldet<br>(nur eine Instanz ist erlaubt);</li>
-        <li>Wenn es mehr als einen 'administrator'-Benutzer in der Datenbank zu geben scheint.</li>
-    </ul>
-</p>
-EOF;
-
-$l['buttons']['savesettings'] = "Einstellungen speichern";
-$l['buttons']['apply'] = "Übernehmen";
-
-$l['menu']['Home'] = "Startseite";
-$l['menu']['Managment'] = "Management";
-$l['menu']['Reports'] = "Berichte";
-$l['menu']['Accounting'] = "Accounting";
-$l['menu']['Billing'] = "Abrechnung";
-$l['menu']['Gis'] = "GIS";
-$l['menu']['Graphs'] = "Diagramme";
-$l['menu']['Config'] = "Konfiguration";
-$l['menu']['Help'] = "Hilfe";
-
-$l['submenu']['General'] = "Allgemein";
-$l['submenu']['Reporting'] = "Berichterstellung";
-$l['submenu']['Maintenance'] = "Wartung";
-$l['submenu']['Operators'] = "Operatoren";
-$l['submenu']['Backup'] = "Backup";
-$l['submenu']['Logs'] = "Logs";
-$l['submenu']['Status'] = "Status";
-$l['submenu']['Batch Users'] = "Batch-Benutzer";
-$l['submenu']['Dashboard'] = "Dashboard";
-$l['submenu']['Users'] = "Benutzer";
-$l['submenu']['Hotspots'] = "Hotspots";
-$l['submenu']['Nas'] = "NAS";
-$l['submenu']['User-Groups'] = "Benutzergruppen";
-$l['submenu']['Profiles'] = "Profile";
-$l['submenu']['HuntGroups'] = "HuntGroups";
-$l['submenu']['Attributes'] = "Attribute";
-$l['submenu']['Realm/Proxy'] = "Realm/Proxy";
-$l['submenu']['IP-Pool'] = "IP-Pool";
-$l['submenu']['POS'] = "POS";
-$l['submenu']['Plans'] = "Tarife";
-$l['submenu']['Rates'] = "Tarifsätze";
-$l['submenu']['Merchant-Transactions'] = "Anbieter-Transaktionen";
-$l['submenu']['Billing-History'] = "Abrechnungsverlauf";
-$l['submenu']['Invoices'] = "Rechnungen";
-$l['submenu']['Payments'] = "Zahlungen";
-$l['submenu']['Custom'] = "Benutzerdefiniert";
-$l['submenu']['Hotspot'] = "Hotspot";
-$l['submenu']['Mail'] = "E-Mail";

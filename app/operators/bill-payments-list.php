@@ -1,214 +1,38 @@
-<?php 
-/*
- *********************************************************************************************************
- * daloRADIUS - RADIUS Web Platform
- * Copyright (C) 2007 - Liran Tal <liran@lirantal.com> All Rights Reserved.
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
- *********************************************************************************************************
- *
- * Authors:    Liran Tal <liran@lirantal.com>
- *             Filippo Lauria <filippo.lauria@iit.cnr.it>
- *
- *********************************************************************************************************
- */
+<?php
+require_once __DIR__ . '/library/page_engine.php';
+require_once __DIR__ . '/library/payments_pdo.php';
 
-    include("library/checklogin.php");
-    $operator = $_SESSION['operator_user'];
-
-    include('library/check_operator_perm.php');
-    include_once('../common/includes/config_read.php');
-    include_once("lang/main.php");
-    include("../common/includes/layout.php");
-
-    // init logging variables
-    $log = "visited page: ";
-    $logQuery = "performed query on page: ";
-    $logAction = "";
-    $logDebugSQL = "";
-
-    // set session's page variable
-    $_SESSION['PREV_LIST_PAGE'] = $_SERVER['REQUEST_URI'];
-
-    $cols = array(
-                    "selected",
-                    "id" => t('all','ID'),
-                    "invoice_id" => t('all','PaymentInvoiceID'),
-                    t('all','PaymentAmount'),
-                    t('all','PaymentDate'),
-                    t('all','PaymentType'),
-                    t('all','PaymentNotes')
-                 );
-    $colspan = count($cols);
-    $half_colspan = intval($colspan / 2);
-                 
-    $param_cols = array();
-    foreach ($cols as $k => $v) { if (!is_int($k)) { $param_cols[$k] = $v; } }
-    
-    // whenever possible we use a whitelist approach
-    $orderBy = (array_key_exists('orderBy', $_GET) && isset($_GET['orderBy']) &&
-                in_array($_GET['orderBy'], array_keys($param_cols)))
-             ? $_GET['orderBy'] : array_keys($param_cols)[0];
-
-    $orderType = (array_key_exists('orderType', $_GET) && isset($_GET['orderType']) &&
-                  is_string($_GET['orderType']) && in_array(strtolower($_GET['orderType']), array( "desc", "asc" )))
-               ? strtolower($_GET['orderType']) : "desc";
-
-    $filters = array(); $partial_query_string = '';
-    require_once('library/payments_pdo.php');
-    try {
-        foreach (array('username','invoice_id','user_id','orderBy','orderType') as $field) {
-            $filters[$field] = dalo_payment_scalar($_GET, $field);
-        }
-        foreach (array('invoice_id','user_id') as $field) {
-            if ($filters[$field] !== '' && !preg_match('/\A[0-9]+\z/', $filters[$field])) { throw new InvalidArgumentException('Invalid payment filter'); }
-        }
-        $query_filters = array_filter(array_intersect_key($filters, array_flip(array('username','invoice_id','user_id'))), function ($value) { return $value !== ''; });
-        if ($query_filters) { $partial_query_string = '&' . http_build_query($query_filters); }
-    } catch (Throwable $error) { dalo_payment_read_failure($error); }
-
-    $invoice_id = $filters['invoice_id'] ?? ''; $user_id = $filters['user_id'] ?? '';
-    $username = $filters['username'] ?? '';
-    $username_enc = $username !== '' ? htmlspecialchars($username, ENT_QUOTES, 'UTF-8') : '';
-
-    // print HTML prologue    
-    $title = t('Intro','paymentslist.php');
-    $help = t('helpPage','paymentslist');
-    
-    print_html_prologue($title, $langCode);
-    
-    // start printing content
-    print_title_and_help($title, $help);
-    
-
-    include('include/management/pages_common.php');
-    $numrows = 0; $rows = array(); $payment_pdo = null;
-    if (!isset($failureMsg)) {
+dalo_render_list_page([
+    'intro' => 'paymentslist.php', 'help' => 'paymentslist', 'defaultOrderType' => 'desc',
+    'checkbox_name' => 'payment_id[]', 'del_action' => 'bill-payments-del.php', 'escape_all' => true,
+    'cols' => fn() => ['selected', 'id' => t('all', 'ID'), 'invoice_id' => t('all', 'PaymentInvoiceID'),
+                       t('all', 'PaymentAmount'), t('all', 'PaymentDate'), t('all', 'PaymentType'), t('all', 'PaymentNotes')],
+    'prepare' => function () {
+        global $configValues, $invoice_id, $user_id, $username;
+        $filters = [];
         try {
-            $payment_pdo = dalo_payment_open($configValues);
-            list($sql,$bindings) = dalo_payment_list_query($payment_pdo,$configValues,$filters);
-            $numrows = (int)dalo_catalog_read_rows($payment_pdo, "SELECT COUNT(*) FROM ($sql) AS payment_count", $bindings)[0][0];
-            if ($numrows > 0) {
-                include('include/management/pages_numbering.php');
-                $drawNumberLinks = strtolower($configValues['CONFIG_IFACE_TABLES_LISTING_NUM']) == 'yes' && $maxPage > 1;
-                $sql .= " ORDER BY p.$orderBy $orderType LIMIT :offset, :limit";
-                $bindings[':offset'] = (int)$offset; $bindings[':limit'] = (int)$rowsPerPage;
-                $rows = dalo_catalog_read_rows($payment_pdo,$sql,$bindings);
-                $logDebugSQL .= "$sql;\n";
-            }
-        } catch (Throwable $error) { dalo_payment_read_failure($error); $numrows = 0; $rows = array(); }
-        finally { $payment_pdo = null; }
-    }
-    if ($numrows > 0) {
-        $per_page_numrows = count($rows);
-
-        // this can be passed as form attribute and 
-        // printTableFormControls function parameter
-        $action = "bill-payments-del.php";
-        
-        // we prepare the "controls bar" (aka the table prologue bar)
-        $params = array(
-                            'num_rows' => $numrows,
-                            'rows_per_page' => $rowsPerPage,
-                            'page_num' => $pageNum,
-                            'order_by' => $orderBy,
-                            'order_type' => $orderType,
-                            'partial_query_string' => $partial_query_string,
-                        );
-        
-        $descriptors = array();
-        $descriptors['start'] = array( 'common_controls' => 'payment_id[]', );
-        $descriptors['center'] = array( 'draw' => $drawNumberLinks, 'params' => $params );
-        print_table_prologue($descriptors);
-        
-        $form_descriptor = array( 'form' => array( 'action' => $action, 'method' => 'POST', 'name' => 'listall' ), );
-        
-        // print table top
-        print_table_top($form_descriptor);
-
-        // second line of table header
-        printTableHead($cols, $orderBy, $orderType, $partial_query_string);
-
-        // closes table header, opens table body
-        print_table_middle();
-   
-        // table content
-        $count = 0;
-        foreach ($rows as $row) {
-            $rowlen = count($row);
-        
-            // escape row elements
-            for ($i = 0; $i < $rowlen; $i++) {
-                $row[$i] = htmlspecialchars((string)$row[$i], ENT_QUOTES, 'UTF-8');
-            }
-        
-            list($payment_id, $invoice_id, $amount, $date, $value, $notes) = $row;
-            $payment_id = intval($payment_id);
-            $invoice_id = intval($invoice_id);
-        
-            $tooltip1 = array(
-                                'subject' => sprintf("#%d", $payment_id),
-                                'actions' => array(),
-                             );
-            $tooltip1['actions'][] = array( 'href' => sprintf('bill-payments-edit.php?payment_id=%d', $payment_id, ), 'label' => t('Tooltip','EditPayment'), );
-            $tooltip1['actions'][] = array( 'href' => sprintf('bill-payments-del.php?payment_id=%d',$payment_id, ), 'label' => t('Tooltip','RemovePayment'), );
-            
-            $tooltip2 = array(
-                                'subject' => sprintf("#%d", intval($invoice_id)),
-                                'actions' => array(),
-                             );
-            $tooltip2['actions'][] = array( 'href' => sprintf('bill-invoice-edit.php?invoice_id=%d', $invoice_id, ), 'label' => t('Tooltip','InvoiceEdit'), );
-        
-            // create tooltip
-            $tooltip1 = get_tooltip_list_str($tooltip1);
-            $tooltip2 = get_tooltip_list_str($tooltip2);
-        
-            // create checkbox
-            $d = array( 'name' => 'payment_id[]', 'value' => $payment_id );
-            $checkbox = get_checkbox_str($d);
-        
-            // build table row
-            $table_row = array( $checkbox, $tooltip1, $tooltip2, $amount, $date, $value, $notes );
-
-            // print table row
-            print_table_row($table_row);
-
-            $count++;
+            foreach (['username', 'invoice_id', 'user_id', 'orderBy', 'orderType'] as $f) { $filters[$f] = dalo_payment_scalar($_GET, $f); }
+            foreach (['invoice_id', 'user_id'] as $f) { if ($filters[$f] !== '' && !preg_match('/\A[0-9]+\z/', $filters[$f])) { throw new InvalidArgumentException('Invalid filter'); } }
+            $qf = array_filter(array_intersect_key($filters, array_flip(['username', 'invoice_id', 'user_id'])), fn($v) => $v !== '');
+            $invoice_id = $filters['invoice_id']; $user_id = $filters['user_id']; $username = $filters['username'];
+            $pdo = dalo_payment_open($configValues);
+            [$sql, $bind] = dalo_payment_list_query($pdo, $configValues, $filters);
+            return ['pdo' => $pdo, 'sql' => $sql, 'bind' => $bind, 'pqs' => $qf ? '&' . http_build_query($qf) : ''];
+        } catch (Throwable $e) {
+            dalo_payment_read_failure($e);
+            return ['skip' => true];
         }
-        
-        // close tbody,
-        // print tfoot
-        // and close table + form (if any)
-        $table_foot = array(
-                                'num_rows' => $numrows,
-                                'rows_per_page' => $per_page_numrows,
-                                'colspan' => $colspan,
-                                'multiple_pages' => $drawNumberLinks
-                           );
-
-        $descriptor = array( 'table_foot' => $table_foot );
-        print_table_bottom($descriptor);
-
-        // get and print "links"
-        $links = setupLinks_str($pageNum, $maxPage, $orderBy, $orderType, $partial_query_string);
-        printLinks($links, $drawNumberLinks);
-
-    } else {
-        if (!isset($failureMsg)) { $failureMsg = "Nothing to display"; }
-        include_once("include/management/actionMessages.php");
-    }
-    
-
-    
-    include('include/config/logging.php');
-    
-    print_footer_and_html_epilogue();
-?>
+    },
+    'count' => fn($c) => (int)dalo_catalog_read_rows($c['pdo'], "SELECT COUNT(*) FROM ({$c['sql']}) AS payment_count", $c['bind'])[0][0],
+    'rows' => fn($c, $ob, $ot, $off, $lim) => dalo_catalog_read_rows($c['pdo'], $c['sql'] . " ORDER BY p.$ob $ot LIMIT :offset, :limit", $c['bind'] + [':offset' => $off, ':limit' => $lim]),
+    'on_error' => fn($e) => dalo_payment_read_failure($e),
+    'render_row' => function ($r) {
+        $pid = (int)$r[0]; $iid = (int)$r[1];
+        $t1 = get_tooltip_list_str(['subject' => "#$pid", 'actions' => [
+            ['href' => "bill-payments-edit.php?payment_id=$pid", 'label' => t('Tooltip', 'EditPayment')],
+            ['href' => "bill-payments-del.php?payment_id=$pid", 'label' => t('Tooltip', 'RemovePayment')],
+        ]]);
+        $t2 = get_tooltip_list_str(['subject' => "#$iid", 'actions' => [['href' => "bill-invoice-edit.php?invoice_id=$iid", 'label' => t('Tooltip', 'InvoiceEdit')]]]);
+        return [get_checkbox_str(['name' => 'payment_id[]', 'value' => $pid]), $t1, $t2, $r[2], $r[3], $r[4], $r[5]];
+    },
+]);

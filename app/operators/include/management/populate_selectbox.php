@@ -1,333 +1,70 @@
 <?php
-/*
- *********************************************************************************************************
- * daloRADIUS - RADIUS Web Platform
- * Copyright (C) 2007 - Liran Tal <liran@lirantal.com> All Rights Reserved.
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
- *********************************************************************************************************
- * 
- * Authors:        Liran Tal <liran@lirantal.com>
- *                 Filippo Lauria <filippo.lauria@iit.cnr.it>
- *
- *********************************************************************************************************
- */
-
-// prevent this file to be directly accessed
-if (strpos($_SERVER['PHP_SELF'], '/include/management/populate_selectbox.php') !== false) {
-    header("Location: ../../index.php");
-    exit;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Selectbox data loaders backed by PDO read helpers. */
+if (strpos($_SERVER['PHP_SELF'] ?? '', '/include/management/populate_selectbox.php') !== false) { header('Location: ../../index.php'); exit; }
 require_once __DIR__ . '/selectbox_read.php';
 
-function get_invoice_status_id() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $table = dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOBILLINGINVOICESTATUS');
-        return "SELECT id, value FROM $table ORDER BY value ASC";
-    });
-    $result = array();
-    foreach ($rows as $row) {
-        $result[(int) $row[0]] = $row[1];
+function _dalo_sb_col(string $tblKey, string $col, string $where = '', bool $distinct = true): array {
+    $expr = $distinct ? "DISTINCT($col)" : $col;
+    $rows = dalo_selectbox_rows(fn(PDO $p, $c) => "SELECT $expr FROM " . dalo_selectbox_table($p, $c, $tblKey) . ($where !== '' ? " WHERE $where" : '') . " ORDER BY $col ASC");
+    return array_map(fn($r) => $r[0], $rows);
+}
+
+function _dalo_sb_user_tbl(string $key): string {
+    if (!in_array($key, ['CONFIG_DB_TBL_RADCHECK', 'CONFIG_DB_TBL_RADACCT', 'CONFIG_DB_TBL_DALOUSERINFO', 'CONFIG_DB_TBL_DALOUSERBILLINFO'], true)) {
+        throw new InvalidArgumentException('Invalid username selector');
     }
-    return $result;
+    return $key;
+}
+
+function get_invoice_status_id() {
+    $res = [];
+    foreach (dalo_selectbox_rows(fn(PDO $p, $c) => 'SELECT id, value FROM ' . dalo_selectbox_table($p, $c, 'CONFIG_DB_TBL_DALOBILLINGINVOICESTATUS') . ' ORDER BY value ASC') as $r) { $res[(int)$r[0]] = $r[1]; }
+    return $res;
 }
 
 function get_active_plans() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $table = dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOBILLINGPLANS');
-        return "SELECT DISTINCT(planName) AS planName, id FROM $table WHERE planActive='yes' ORDER BY planName ASC";
-    });
-    $result = array();
-    foreach ($rows as $row) {
-        $result[$row[1]] = $row[0];
-    }
-    return $result;
+    $res = [];
+    foreach (dalo_selectbox_rows(fn(PDO $p, $c) => "SELECT DISTINCT(planName) AS planName, id FROM " . dalo_selectbox_table($p, $c, 'CONFIG_DB_TBL_DALOBILLINGPLANS') . " WHERE planActive='yes' ORDER BY planName ASC") as $r) { $res[$r[1]] = $r[0]; }
+    return $res;
 }
-
-
-
 
 function get_proxies() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $table = dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOPROXYS');
-        return "SELECT id, proxyname FROM $table ORDER BY proxyname ASC";
-    });
-    $result = array();
-    foreach ($rows as $row) {
-        $result[sprintf('proxy-%d', (int) $row[0])] = $row[1];
-    }
-    return $result;
+    $res = [];
+    foreach (dalo_selectbox_rows(fn(PDO $p, $c) => 'SELECT id, proxyname FROM ' . dalo_selectbox_table($p, $c, 'CONFIG_DB_TBL_DALOPROXYS') . ' ORDER BY proxyname ASC') as $r) { $res['proxy-' . (int)$r[0]] = $r[1]; }
+    return $res;
 }
-
 
 function get_ippools() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $table = dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_RADIPPOOL');
-        return "SELECT id, pool_name, framedipaddress FROM $table ORDER BY pool_name ASC, framedipaddress ASC";
-    });
-    $result = array();
-    foreach ($rows as $row) {
-        $result[sprintf('ippool-%d', (int) $row[0])] = sprintf('%s - %s', $row[1], $row[2]);
-    }
-    return $result;
+    $res = [];
+    foreach (dalo_selectbox_rows(fn(PDO $p, $c) => 'SELECT id, pool_name, framedipaddress FROM ' . dalo_selectbox_table($p, $c, 'CONFIG_DB_TBL_RADIPPOOL') . ' ORDER BY pool_name ASC, framedipaddress ASC') as $r) { $res['ippool-' . (int)$r[0]] = "{$r[1]} - {$r[2]}"; }
+    return $res;
 }
-
 
 function get_huntgroups() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $table = dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_RADHG');
-        return "SELECT id, groupname, nasipaddress, nasportid FROM $table ORDER BY groupname, nasipaddress ASC";
-    });
-    $result = array();
-    foreach ($rows as $row) {
-        $result[sprintf('huntgroup-%d', (int) $row[0])] = sprintf('%s:%s (%s)', $row[2], $row[3], $row[1]);
-    }
-    return $result;
+    $res = [];
+    foreach (dalo_selectbox_rows(fn(PDO $p, $c) => 'SELECT id, groupname, nasipaddress, nasportid FROM ' . dalo_selectbox_table($p, $c, 'CONFIG_DB_TBL_RADHG') . ' ORDER BY groupname, nasipaddress ASC') as $r) { $res['huntgroup-' . (int)$r[0]] = "{$r[2]}:{$r[3]} ({$r[1]})"; }
+    return $res;
 }
-
 
 function get_groups() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $pieces = array();
-        foreach (array('CONFIG_DB_TBL_RADGROUPCHECK', 'CONFIG_DB_TBL_RADGROUPREPLY',
-                       'CONFIG_DB_TBL_RADUSERGROUP') as $key) {
-            $table = dalo_selectbox_table($pdo, $config, $key);
-            $pieces[] = "SELECT DISTINCT(groupname) FROM $table";
-        }
-        return implode(' UNION ', $pieces);
-    });
-    $result = array();
-    foreach ($rows as $row) {
-        $key = $row[0] ?? '';
-        if (!array_key_exists($key, $result)) {
-            $result[$key] = $row[0];
-        }
-    }
-    return $result;
+    $rows = dalo_selectbox_rows(fn(PDO $p, $c) => implode(' UNION ', array_map(fn($k) => 'SELECT DISTINCT(groupname) FROM ' . dalo_selectbox_table($p, $c, $k), ['CONFIG_DB_TBL_RADGROUPCHECK', 'CONFIG_DB_TBL_RADGROUPREPLY', 'CONFIG_DB_TBL_RADUSERGROUP'])));
+    $res = [];
+    foreach ($rows as $r) { $k = $r[0] ?? ''; if (!array_key_exists($k, $res)) { $res[$k] = $r[0]; } }
+    return $res;
 }
 
-
-function get_payment_types() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(value) FROM %s ORDER BY value ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOPAYMENTTYPES'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-function get_realms() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(realmname) FROM %s ORDER BY realmname ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOREALMS'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-
-function get_online_users() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(username)
-                          FROM %s
-                         WHERE AcctStopTime IS NULL
-                            OR AcctStopTime='0000-00-00 00:00:00'
-                         ORDER BY username ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_RADACCT'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-
-function get_users($TBL_KEY='CONFIG_DB_TBL_RADCHECK') {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) use ($TBL_KEY) {
-        if (!in_array($TBL_KEY, array('CONFIG_DB_TBL_RADCHECK', 'CONFIG_DB_TBL_RADACCT',
-                                    'CONFIG_DB_TBL_DALOUSERINFO', 'CONFIG_DB_TBL_DALOUSERBILLINFO'), true)) {
-            throw new InvalidArgumentException('Invalid username selector');
-        }
-
-        $sql = sprintf("SELECT DISTINCT(username) FROM %s ORDER BY username ASC", dalo_selectbox_table($pdo, $config, $TBL_KEY));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-function has_users($TBL_KEY='CONFIG_DB_TBL_RADCHECK') {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) use ($TBL_KEY) {
-        if (!in_array($TBL_KEY, array('CONFIG_DB_TBL_RADCHECK', 'CONFIG_DB_TBL_RADACCT',
-                                    'CONFIG_DB_TBL_DALOUSERINFO', 'CONFIG_DB_TBL_DALOUSERBILLINFO'), true)) {
-            throw new InvalidArgumentException('Invalid username selector');
-        }
-
-        return sprintf("SELECT 1 FROM %s LIMIT 1", dalo_selectbox_table($pdo, $config, $TBL_KEY));
-    });
-    return count($rows) > 0;
-}
-
-
-function get_nas_names() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT nasname FROM %s ORDER BY nasname ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_RADNAS'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-
-function get_plans() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(planName)
-                          FROM %s WHERE planActive='yes'
-                         ORDER BY planName ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOBILLINGPLANS'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-
-function get_ratenames() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(rateName) FROM %s ORDER BY rateName ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOBILLINGRATES'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-
-function get_groups_that_have_users() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(groupname) FROM %s ORDER BY groupname ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_RADUSERGROUP'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-function get_users_that_have_groups() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(username) FROM %s ORDER BY username ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_RADUSERGROUP'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-
-function get_operators() {
-    global $configValues;
-    // This sidebar read owns its handle; never close a page's business connection.
-    require_once __DIR__ . '/../../../common/includes/pdo_connection.php';
-    $operator_names_pdo = null;
-    try {
-        $operator_names_pdo = dalo_pdo_connect($configValues, $_SESSION['location_name'] ?? 'default');
-        $name = $configValues['CONFIG_DB_TBL_DALOOPERATORS'] ?? null;
-        if (!is_string($name) || !preg_match('/\A[A-Za-z_][A-Za-z0-9_]{0,63}\z/', $name)) {
-            throw new InvalidArgumentException('Invalid operator selector table');
-        }
-        $driver = $operator_names_pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
-        if (!in_array($driver, array('mysql', 'pgsql'), true)) {
-            throw new InvalidArgumentException('Unsupported operator selector driver');
-        }
-        $quote = $driver === 'mysql' ? '`' : '"';
-        $table = $quote . $name . $quote;
-        $stmt = $operator_names_pdo->query("SELECT DISTINCT(username) FROM $table ORDER BY username ASC");
-        return $stmt->fetchAll(PDO::FETCH_COLUMN);
-    } catch (Throwable $error) {
-        error_log('Operator selector read failed: ' . get_class($error));
-        return array();
-    } finally {
-        $stmt = null;
-        $operator_names_pdo = null;
-    }
-}
-
-function get_attributes() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(attribute) AS attribute FROM %s ORDER BY attribute ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALODICTIONARY'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-function get_vendors() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(Vendor) AS Vendor FROM %s ORDER BY Vendor ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALODICTIONARY'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-function get_hotspots() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(name) FROM %s ORDER BY name ASC", dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOHOTSPOTS'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-
-function get_batch_names() {
-    $rows = dalo_selectbox_rows(function (PDO $pdo, $config) {
-        $sql = sprintf("SELECT DISTINCT(batch_name) FROM %s batch_name ORDER BY batch_name ASC",
-                       dalo_selectbox_table($pdo, $config, 'CONFIG_DB_TBL_DALOBATCHHISTORY'));
-        return $sql;
-    });
-    return array_map(function ($row) { return $row[0]; }, $rows);
-}
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// populate_password_types() used to live here with its own hardcoded list of
-// password types. It had no callers left: the pages offering a password type
-// build their select box out of $valid_passwordTypes (see
-// common/includes/validation.php), narrowed down through
-// dalo_filter_password_types(). Keeping a second list around only invited the
-// two to drift apart, so it was dropped.
-?>
+function get_payment_types() { return _dalo_sb_col('CONFIG_DB_TBL_DALOPAYMENTTYPES', 'value'); }
+function get_realms() { return _dalo_sb_col('CONFIG_DB_TBL_DALOREALMS', 'realmname'); }
+function get_online_users() { return _dalo_sb_col('CONFIG_DB_TBL_RADACCT', 'username', "AcctStopTime IS NULL OR AcctStopTime='0000-00-00 00:00:00'"); }
+function get_users($TBL_KEY = 'CONFIG_DB_TBL_RADCHECK') { return _dalo_sb_col(_dalo_sb_user_tbl($TBL_KEY), 'username'); }
+function has_users($TBL_KEY = 'CONFIG_DB_TBL_RADCHECK') { $k = _dalo_sb_user_tbl($TBL_KEY); return count(dalo_selectbox_rows(fn(PDO $p, $c) => 'SELECT 1 FROM ' . dalo_selectbox_table($p, $c, $k) . ' LIMIT 1')) > 0; }
+function get_nas_names() { return _dalo_sb_col('CONFIG_DB_TBL_RADNAS', 'nasname', '', false); }
+function get_plans() { return _dalo_sb_col('CONFIG_DB_TBL_DALOBILLINGPLANS', 'planName', "planActive='yes'"); }
+function get_ratenames() { return _dalo_sb_col('CONFIG_DB_TBL_DALOBILLINGRATES', 'rateName'); }
+function get_groups_that_have_users() { return _dalo_sb_col('CONFIG_DB_TBL_RADUSERGROUP', 'groupname'); }
+function get_users_that_have_groups() { return _dalo_sb_col('CONFIG_DB_TBL_RADUSERGROUP', 'username'); }
+function get_operators() { return _dalo_sb_col('CONFIG_DB_TBL_DALOOPERATORS', 'username'); }
+function get_attributes() { return _dalo_sb_col('CONFIG_DB_TBL_DALODICTIONARY', 'attribute'); }
+function get_vendors() { return _dalo_sb_col('CONFIG_DB_TBL_DALODICTIONARY', 'Vendor'); }
+function get_hotspots() { return _dalo_sb_col('CONFIG_DB_TBL_DALOHOTSPOTS', 'name'); }
+function get_batch_names() { return _dalo_sb_col('CONFIG_DB_TBL_DALOBATCHHISTORY', 'batch_name'); }

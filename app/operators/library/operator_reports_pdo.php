@@ -4,8 +4,7 @@ if (strpos($_SERVER['PHP_SELF'] ?? '', '/library/operator_reports_pdo.php') !== 
     http_response_code(404); exit;
 }
 require_once __DIR__ . '/accounting_advanced_pdo.php';
-require_once __DIR__ . '/report_export_batch.php';
-require_once __DIR__ . '/report_export_reports.php';
+require_once __DIR__ . '/report_export.php';
 
 function dalo_operator_users_from_where($source, $filters, $config) {
     $rc = dalo_export_table($config, 'CONFIG_DB_TBL_RADCHECK');

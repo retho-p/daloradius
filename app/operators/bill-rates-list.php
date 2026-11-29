@@ -1,182 +1,25 @@
-<?php 
-/*
- *********************************************************************************************************
- * daloRADIUS - RADIUS Web Platform
- * Copyright (C) 2007 - Liran Tal <liran@lirantal.com> All Rights Reserved.
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or (at your option) any later version.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
- *********************************************************************************************************
- *
- * Authors:    Liran Tal <liran@lirantal.com>
- *             Filippo Lauria <filippo.lauria@iit.cnr.it>
- *
- *********************************************************************************************************
- */
+<?php
+require_once __DIR__ . '/library/page_engine.php';
+require_once __DIR__ . '/library/billing_rates_pdo.php';
 
-    include("library/checklogin.php");
-    $operator = $_SESSION['operator_user'];
-
-    include('library/check_operator_perm.php');
-    include_once('../common/includes/config_read.php');
-    include_once("lang/main.php");
-    include("../common/includes/layout.php");
-
-    // init logging variables
-    $log = "visited page: ";
-    $logQuery = "performed query on page: ";
-    $logDebugSQL = "";
-
-    // set session's page variable
-    $_SESSION['PREV_LIST_PAGE'] = $_SERVER['REQUEST_URI'];
-
-    $cols = array(
-                    "id" => t('all','ID'), 
-                    "ratename" => t('all','RateName'), 
-                    "ratetype" => t('all','RateType'),
-                    "ratecost" => t('all','RateCost')
-                 );
-    
-    $colspan = count($cols);
-    $half_colspan = intval($colspan / 2);
-                 
-    $param_cols = array();
-    foreach ($cols as $k => $v) { if (!is_int($k)) { $param_cols[$k] = $v; } }
-    
-    // whenever possible we use a whitelist approach
-    $orderBy = (array_key_exists('orderBy', $_GET) && is_string($_GET['orderBy']) &&
-                in_array($_GET['orderBy'], array_keys($param_cols)))
-             ? $_GET['orderBy'] : array_keys($param_cols)[0];
-
-    $orderType = (array_key_exists('orderType', $_GET) && is_string($_GET['orderType']) &&
-                  in_array(strtolower($_GET['orderType']), array( "desc", "asc" )))
-               ? strtolower($_GET['orderType']) : "asc";
-
-    // print HTML prologue
-    $title = t('Intro','billrateslist.php');
-    $help = t('helpPage','billrateslist');
-    
-    print_html_prologue($title, $langCode);
-
-    // start printing content
-    print_title_and_help($title, $help);
-
-    require_once 'library/billing_rates_pdo.php';
-    include('include/management/pages_common.php');
-    $numrows = 0; $rate_rows = array(); $pdo = null;
-    try {
+dalo_render_list_page([
+    'intro' => 'billrateslist.php', 'help' => 'billrateslist',
+    'checkbox_name' => 'ratename[]', 'del_action' => 'bill-rates-del.php', 'escape_all' => true,
+    'cols' => fn() => ['id' => t('all', 'ID'), 'ratename' => t('all', 'RateName'), 'ratetype' => t('all', 'RateType'), 'ratecost' => t('all', 'RateCost')],
+    'prepare' => function () {
+        global $configValues;
         $pdo = dalo_catalog_read_open($configValues);
-        $table = dalo_read_table($pdo, $configValues, 'CONFIG_DB_TBL_DALOBILLINGRATES');
-        $numrows = (int)dalo_catalog_read_rows($pdo, "SELECT COUNT(id) FROM $table")[0][0];
-        if ($numrows > 0) {
-            include('include/management/pages_numbering.php');
-            $drawNumberLinks = strtolower($configValues['CONFIG_IFACE_TABLES_LISTING_NUM']) == 'yes' && $maxPage > 1;
-            $rate_rows = dalo_catalog_read_rows($pdo, "SELECT id,rateName,rateType,rateCost FROM $table ORDER BY $orderBy $orderType LIMIT :offset,:limit",
-                array(':offset'=>(int)$offset, ':limit'=>(int)$rowsPerPage));
-        }
-    } catch (Throwable $error) { $numrows = 0; dalo_rate_failure($error); }
-    finally { $pdo = null; }
-    if ($numrows > 0) {
-        $per_page_numrows = count($rate_rows);
-
-        // this can be passed as form attribute and 
-        // printTableFormControls function parameter
-        $action = "bill-rates-del.php";
-        
-        // we prepare the "controls bar" (aka the table prologue bar)
-        $params = array(
-                            'num_rows' => $numrows,
-                            'rows_per_page' => $rowsPerPage,
-                            'page_num' => $pageNum,
-                            'order_by' => $orderBy,
-                            'order_type' => $orderType,
-                        );
-        
-        $descriptors = array();
-        $descriptors['start'] = array( 'common_controls' => 'ratename[]', );
-        $descriptors['center'] = array( 'draw' => $drawNumberLinks, 'params' => $params );
-        print_table_prologue($descriptors);
-        
-        $form_descriptor = array( 'form' => array( 'action' => $action, 'method' => 'POST', 'name' => 'listall' ), );
-        
-        // print table top
-        print_table_top($form_descriptor);
-
-        // second line of table header
-        printTableHead($cols, $orderBy, $orderType);
-
-        // closes table header, opens table body
-        print_table_middle();
-   
-        // table content
-        $count = 0;
-        foreach ($rate_rows as $row) {
-            $raw_rate_name = (string)$row[1];
-            $rowlen = count($row);
-        
-            // escape row elements
-            for ($i = 0; $i < $rowlen; $i++) {
-                $row[$i] = htmlspecialchars($row[$i] ?? '', ENT_QUOTES, 'UTF-8');
-            }
-            
-            list($id, $rateName, $rateType, $rateCost) = $row;
-            
-            $tooltip = array(
-                                'subject' => $rateName,
-                                'actions' => array(),
-                            );
-            $tooltip['actions'][] = array( 'href' => sprintf('bill-rates-edit.php?ratename=%s', urlencode($raw_rate_name), ), 'label' => t('button','EditRate'), );
-            $tooltip['actions'][] = array( 'href' => sprintf('bill-rates-del.php?ratename=%s', urlencode($raw_rate_name), ), 'label' => t('button','RemoveRate'), );
-            
-            // create tooltip
-            $tooltip = get_tooltip_list_str($tooltip);
-
-            // create checkbox
-            $d = array( 'name' => 'ratename[]', 'value' => $raw_rate_name, 'label' => $id );
-            $checkbox = get_checkbox_str($d);
-
-            // build table row
-            $table_row = array( $checkbox, $tooltip, $rateType, $rateCost );
-
-            // print table row
-            print_table_row($table_row);
-            
-            $count++;
-            
-        }
-
-        // close tbody,
-        // print tfoot
-        // and close table + form (if any)
-        $table_foot = array(
-                                'num_rows' => $numrows,
-                                'rows_per_page' => $per_page_numrows,
-                                'colspan' => $colspan,
-                                'multiple_pages' => $drawNumberLinks
-                           );
-
-        $descriptor = array( 'table_foot' => $table_foot );
-        print_table_bottom($descriptor);
-
-        // get and print "links"
-        $links = setupLinks_str($pageNum, $maxPage, $orderBy, $orderType);
-        printLinks($links, $drawNumberLinks);
-
-    } else {
-        $failureMsg = $failureMsg ?? "Nothing to display";
-        include_once("include/management/actionMessages.php");
-    }
-    
-
-    
-    include('include/config/logging.php');
-    
-    print_footer_and_html_epilogue();
-?>
+        return ['pdo' => $pdo, 'tbl' => dalo_read_table($pdo, $configValues, 'CONFIG_DB_TBL_DALOBILLINGRATES')];
+    },
+    'count' => fn($c) => (int)dalo_catalog_read_rows($c['pdo'], "SELECT COUNT(id) FROM {$c['tbl']}")[0][0],
+    'rows' => fn($c, $ob, $ot, $off, $lim) => dalo_catalog_read_rows($c['pdo'], "SELECT id,rateName,rateType,rateCost FROM {$c['tbl']} ORDER BY $ob $ot LIMIT :offset,:limit", [':offset' => $off, ':limit' => $lim]),
+    'on_error' => fn($e) => dalo_rate_failure($e),
+    'render_row' => function ($r, $c, $i, $raw) {
+        $rawN = (string)$raw[1];
+        $tt = get_tooltip_list_str(['subject' => $r[1], 'actions' => [
+            ['href' => 'bill-rates-edit.php?ratename=' . urlencode($rawN), 'label' => t('button', 'EditRate')],
+            ['href' => 'bill-rates-del.php?ratename=' . urlencode($rawN), 'label' => t('button', 'RemoveRate')],
+        ]]);
+        return [get_checkbox_str(['name' => 'ratename[]', 'value' => $rawN, 'label' => $r[0]]), $tt, $r[2], $r[3]];
+    },
+]);
