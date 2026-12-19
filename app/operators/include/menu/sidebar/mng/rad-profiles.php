@@ -39,13 +39,13 @@ $menu_options = get_groups();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewProfile'), 'href' =>'mng-rad-profiles-new.php',
-                         'icon' => 'plus-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsAdd.png', ), );
+                         'icon' => 'plus-circle-fill', );
 
 if (count($menu_options) > 0) {
     array_unshift($menu_options, "");
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ListProfiles'), 'href' => 'mng-rad-profiles-list.php',
-                             'icon' => 'list-ul', 'img' => array( 'src' => 'static/images/icons/groupsList.png', ), );
+                             'icon' => 'list-ul', );
 
     $components = array();
     $components[] = array(
@@ -58,13 +58,13 @@ if (count($menu_options) > 0) {
                           );
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditProfile'), 'action' => 'mng-rad-profiles-edit.php', 'method' => 'GET',
-                             'icon' => 'pencil-square', 'img' => array( 'src' => 'static/images/icons/groupsEdit.png', ), 'form_components' => $components, );
+                             'icon' => 'pencil-square', 'form_components' => $components, );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','DuplicateProfile'), 'href' =>'mng-rad-profiles-duplicate.php',
-                             'icon' => 'gear', 'img' => array( 'src' => 'static/images/icons/groupsEdit.png', ), );
+                             'icon' => 'gear', );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveProfile'), 'href' =>'mng-rad-profiles-del.php',
-                             'icon' => 'x-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsRemove.png', ), );
+                             'icon' => 'x-circle-fill', );
 }
 
 $sections = array();

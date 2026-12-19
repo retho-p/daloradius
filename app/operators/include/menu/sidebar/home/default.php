@@ -33,9 +33,9 @@ include_once('../common/includes/config_read.php');
 // define descriptors
 $descriptors1 = array();
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ServerStatus'), 'href' => 'rep-stat-server.php', 
-                         'icon' => 'pc', 'img' => array( 'src' => 'static/images/icons/reportsStatus.png', ), );
+                         'icon' => 'pc', );
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','LastConnectionAttempts'), 'href' => 'rep-lastconnect.php',
-                         'icon' => 'clock-history', 'img' => array( 'src' => 'static/images/icons/userList.gif', ), );
+                         'icon' => 'clock-history', );
 
 $descriptors2 = array();
 $descriptors2[] = array( 'type' => 'link', 'label' => t('button','RadiusLog'), 'href' => 'rep-logs-radius.php',

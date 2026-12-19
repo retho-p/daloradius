@@ -40,11 +40,11 @@ $menu_groupnames = get_groups_that_have_users();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewUserGroup'), 'href' =>'mng-rad-usergroup-new.php',
-                         'icon' => 'person-fill-add', 'img' => array( 'src' => 'static/images/icons/userNew.gif', ), );
+                         'icon' => 'person-fill-add', );
 
 if (count($menu_usernames) > 0) {
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ListUserGroup'), 'href' => 'mng-rad-usergroup-list.php',
-                             'icon' => 'person-lines-fill', 'img' => array( 'src' => 'static/images/icons/userList.gif', ), );
+                             'icon' => 'person-lines-fill', );
 
     $components = array();
     $components[] = array(
@@ -65,7 +65,7 @@ if (count($menu_usernames) > 0) {
     $id0 = "id_" . rand();
     $components[0]['id'] = $id0;
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','ListUsersGroup'), 'action' => 'mng-rad-usergroup-list-user.php', 'method' => 'GET',
-                             'icon' => 'person-lines-fill', 'img' => array( 'src' => 'static/images/icons/userList.gif', ), 'form_components' => $components, );
+                             'icon' => 'person-lines-fill', 'form_components' => $components, );
 
     $components[] = array(
                             "id" => 'random',
@@ -92,10 +92,10 @@ if (count($menu_usernames) > 0) {
                                       );
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditUserGroup'), 'action' => 'mng-rad-usergroup-edit.php', 'method' => 'GET',
-                             'icon' => 'pencil-square', 'img' => array( 'src' => 'static/images/icons/userList.gif', ), 'form_components' => $components, );
+                             'icon' => 'pencil-square', 'form_components' => $components, );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveUserGroup'), 'href' => 'mng-rad-usergroup-del.php',
-                             'icon' => 'person-fill-x', 'img' => array( 'src' => 'static/images/icons/userRemove.gif', ), );
+                             'icon' => 'person-fill-x', );
 }
 
 $sections = array();

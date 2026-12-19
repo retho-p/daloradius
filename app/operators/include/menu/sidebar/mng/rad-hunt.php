@@ -39,13 +39,13 @@ $menu_options = get_huntgroups();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewHG'), 'href' =>'mng-rad-hunt-new.php',
-                         'icon' => 'plus-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsAdd.png', ), );
+                         'icon' => 'plus-circle-fill', );
 
 if (count($menu_options) > 0) {
     array_unshift($menu_options, "");
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ListHG'), 'href' => 'mng-rad-hunt-list.php',
-                             'icon' => 'list-ul', 'img' => array( 'src' => 'static/images/icons/groupsList.png', ), );
+                             'icon' => 'list-ul', );
 
     $components = array();
     $components[] = array(
@@ -60,10 +60,10 @@ if (count($menu_options) > 0) {
                           );
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditHG'), 'action' => 'mng-rad-hunt-edit.php', 'method' => 'GET',
-                             'icon' => 'pencil-square', 'img' => array( 'src' => 'static/images/icons/groupsEdit.png', ), 'form_components' => $components, );
+                             'icon' => 'pencil-square', 'form_components' => $components, );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveHG'), 'href' => 'mng-rad-hunt-del.php',
-                             'icon' => 'x-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsRemove.png', ), );
+                             'icon' => 'x-circle-fill', );
 }
 
 

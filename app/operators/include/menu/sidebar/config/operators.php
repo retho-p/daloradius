@@ -38,14 +38,14 @@ $menu_datalist = get_operators();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewOperator'), 'href' =>'config-operators-new.php',
-                         'icon' => 'person-fill-add', 'img' => array( 'src' => 'static/images/icons/userNew.gif', ), );
+                         'icon' => 'person-fill-add', );
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('sidebar', 'TwoFactorAuthentication'), 'href' =>'config-operator-2fa.php',
-                         'icon' => 'shield-lock', 'img' => array( 'src' => 'static/images/icons/userEdit.gif', ), );
+                         'icon' => 'shield-lock', );
 
 if (count($menu_datalist) > 0) {
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ListOperators'), 'href' => 'config-operators-list.php',
-                             'icon' => 'person-lines-fill', 'img' => array( 'src' => 'static/images/icons/userList.gif', ), );
+                             'icon' => 'person-lines-fill', );
 
     $components = array();
     $components[] = array(
@@ -59,10 +59,10 @@ if (count($menu_datalist) > 0) {
                           );
     
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditOperator'), 'action' => 'config-operators-edit.php', 'method' => 'GET',
-                             'icon' => 'person-fill-gear', 'img' => array( 'src' => 'static/images/icons/userEdit.gif', ), 'form_components' => $components, );
+                             'icon' => 'person-fill-gear', 'form_components' => $components, );
                              
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveOperator'), 'href' => 'config-operators-del.php',
-                             'icon' => 'person-fill-x', 'img' => array( 'src' => 'static/images/icons/userRemove.gif', ), );
+                             'icon' => 'person-fill-x', );
 }
 
 

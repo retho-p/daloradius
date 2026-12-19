@@ -41,7 +41,7 @@ $menu_attributes = get_attributes();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewVendorAttribute'), 'href' =>'mng-rad-attributes-new.php',
-                         'icon' => 'plus-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsAdd.png', ), );
+                         'icon' => 'plus-circle-fill', );
 
 if (count($menu_vendors) > 0 && count($menu_attributes) > 0) {
     array_unshift($menu_vendors, "");
@@ -59,7 +59,7 @@ if (count($menu_vendors) > 0 && count($menu_attributes) > 0) {
                           );
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','ListAttributesforVendor'), 'action' => 'mng-rad-attributes-list.php', 'method' => 'GET',
-                             'icon' => 'list-ul', 'img' => array( 'src' => 'static/images/icons/groupsList.png', ), 'form_components' => $components, );
+                             'icon' => 'list-ul', 'form_components' => $components, );
 
         $components[] = array(
                             "name" => "attribute",
@@ -79,7 +79,7 @@ if (count($menu_vendors) > 0 && count($menu_attributes) > 0) {
     $components[1]['id'] = $id1;
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditVendorAttribute'), 'action' => 'mng-rad-attributes-edit.php', 'method' => 'GET',
-                             'icon' => 'pencil-square', 'img' => array( 'src' => 'static/images/icons/groupsEdit.png', ), 'form_components' => $components, );
+                             'icon' => 'pencil-square', 'form_components' => $components, );
 
     $components = array();
     $components[] = array(
@@ -100,12 +100,12 @@ if (count($menu_vendors) > 0 && count($menu_attributes) > 0) {
                              'icon' => 'search', 'form_components' => $components, );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveVendorAttribute'), 'href' => 'mng-rad-attributes-del.php',
-                             'icon' => 'x-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsRemove.png', ), );
+                             'icon' => 'x-circle-fill', );
 }
 
 $descriptors2 = array();
 $descriptors2[] = array( 'type' => 'link', 'label' => t('button','ImportVendorDictionary'), 'href' =>'mng-rad-attributes-import.php',
-                         'icon' => 'upload', 'img' => array( 'src' => 'static/images/icons/groupsAdd.png', ), );
+                         'icon' => 'upload', );
 
 $sections = array();
 $sections[] = array( 'title' => t('sidebar', 'AttributesManagement'), 'descriptors' => $descriptors1 );

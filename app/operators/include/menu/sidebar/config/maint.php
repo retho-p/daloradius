@@ -30,9 +30,9 @@ if (strpos($_SERVER['PHP_SELF'], '/include/menu/sidebar/config/maint.php') !== f
 // define descriptors
 $descriptors1 = array();
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','TestUserConnectivity'), 'href' => 'config-maint-test-user.php',
-                         'icon' => 'person-exclamation', 'img' => array( 'src' => 'static/images/icons/configMaintenance.png' ), );
+                         'icon' => 'person-exclamation', );
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','DisconnectUser'), 'href' => 'config-maint-disconnect-user.php',
-                         'icon' => 'person-x', 'img' => array( 'src' => 'static/images/icons/configMaintenance.png' ), );
+                         'icon' => 'person-x', );
 
 $sections = array();
 $sections[] = array( 'title' => t('sidebar', 'GlobalSettings'), 'descriptors' => $descriptors1 );

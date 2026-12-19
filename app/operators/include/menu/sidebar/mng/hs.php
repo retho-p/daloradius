@@ -39,11 +39,11 @@ $menu_datalist = get_hotspots();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewHotspot'), 'href' =>'mng-hs-new.php',
-                         'icon' => 'plus-circle-fill', 'img' => array( 'src' => 'static/images/icons/userNew.gif', ), );
+                         'icon' => 'plus-circle-fill', );
 
 if (count($menu_datalist) > 0) {
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ListHotspots'), 'href' => 'mng-hs-list.php',
-                             'icon' => 'list-ul', 'img' => array( 'src' => 'static/images/icons/userList.gif', ), );
+                             'icon' => 'list-ul', );
 
     $components = array();
     $components[] = array(
@@ -62,10 +62,10 @@ if (count($menu_datalist) > 0) {
                           );
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditHotspot'), 'action' => 'mng-hs-edit.php', 'method' => 'GET',
-                             'icon' => 'pencil-square', 'img' => array( 'src' => 'static/images/icons/userEdit.gif', ), 'form_components' => $components, );
+                             'icon' => 'pencil-square', 'form_components' => $components, );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveHotspot'), 'href' => 'mng-hs-del.php',
-                             'icon' => 'x-circle-fill', 'img' => array( 'src' => 'static/images/icons/userRemove.gif', ), );
+                             'icon' => 'x-circle-fill', );
 }
 
 

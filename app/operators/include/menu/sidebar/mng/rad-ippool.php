@@ -39,13 +39,13 @@ $menu_options = get_ippools();
 $descriptors1 = array();
 
 $descriptors1[] = array( 'type' => 'link', 'label' => t('button','NewIPPool'), 'href' =>'mng-rad-ippool-new.php',
-                         'icon' => 'plus-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsAdd.png', ), );
+                         'icon' => 'plus-circle-fill', );
 
 if (count($menu_options) > 0) {
     array_unshift($menu_options, "");
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','ListIPPools'), 'href' => 'mng-rad-ippool-list.php',
-                             'icon' => 'list-ul', 'img' => array( 'src' => 'static/images/icons/groupsList.png', ), );
+                             'icon' => 'list-ul', );
 
     $components = array();
     $components[] = array(
@@ -59,10 +59,10 @@ if (count($menu_options) > 0) {
                           );
 
     $descriptors1[] = array( 'type' => 'form', 'title' => t('button','EditIPPool'), 'action' => 'mng-rad-ippool-edit.php', 'method' => 'GET',
-                             'icon' => 'pencil-square', 'img' => array( 'src' => 'static/images/icons/groupsEdit.png', ), 'form_components' => $components, );
+                             'icon' => 'pencil-square', 'form_components' => $components, );
 
     $descriptors1[] = array( 'type' => 'link', 'label' => t('button','RemoveIPPool'), 'href' => 'mng-rad-ippool-del.php',
-                             'icon' => 'x-circle-fill', 'img' => array( 'src' => 'static/images/icons/groupsRemove.png', ), );
+                             'icon' => 'x-circle-fill', );
 }
 
 
